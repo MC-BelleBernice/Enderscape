@@ -1,8 +1,10 @@
 package net.bunten.enderscape.manager;
 
 import net.bunten.enderscape.Enderscape;
+import net.bunten.enderscape.registry.EnderscapeDamageTypes;
 import net.bunten.enderscape.registry.EnderscapeDataAttachments;
 import net.bunten.enderscape.registry.EnderscapeMobEffects;
+import net.bunten.enderscape.registry.tag.EnderscapeDamageTypeTags;
 import net.bunten.enderscape.registry.tag.EnderscapeEntityTags;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -119,7 +121,7 @@ public class VoidManager {
     }
 
     public static boolean allowLivingEntityDamage(LivingEntity entity, DamageSource source, float amount) {
-        if (entity.hasEffect(EnderscapeMobEffects.VOID_RESISTANCE) && source.getMsgId().contains("void")) {
+        if (source.is(EnderscapeDamageTypeTags.IS_VOID) && !source.is(EnderscapeDamageTypes.OUTER_VOID) && entity.hasEffect(EnderscapeMobEffects.VOID_RESISTANCE)) {
             return false;
         }
         return true;

@@ -1,6 +1,7 @@
 package net.bunten.enderscape.effect;
 
 import net.bunten.enderscape.manager.VoidManager;
+import net.bunten.enderscape.registry.EnderscapeDamageTypes;
 import net.bunten.enderscape.registry.tag.EnderscapeEntityTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -21,9 +22,8 @@ public class VoidPurificationEffect extends MobEffect {
 
     @Override
     public boolean applyEffectTick(LivingEntity entity, int amplification) {
-        if (entity.getType().is(EnderscapeEntityTags.HURT_BY_VOID_PURIFICATION)) {
-            // Full void purification damage type lands with damage-type datapack port.
-            entity.hurt(entity.damageSources().magic(), 4.0F);
+        if (entity.getType().is(EnderscapeEntityTags.HURT_BY_VOID_PURIFICATION) && !entity.level().isClientSide()) {
+            entity.hurt(entity.damageSources().source(EnderscapeDamageTypes.VOID_PURIFICATION), 4.0F);
             return true;
         }
 
