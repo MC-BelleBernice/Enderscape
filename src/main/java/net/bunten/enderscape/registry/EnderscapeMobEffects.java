@@ -3,8 +3,10 @@ package net.bunten.enderscape.registry;
 import net.bunten.enderscape.Enderscape;
 import net.bunten.enderscape.effect.LowGravityEffect;
 import net.bunten.enderscape.effect.StunnedEffect;
+import net.bunten.enderscape.effect.VoidCorruptionEffect;
+import net.bunten.enderscape.effect.VoidPurificationEffect;
+import net.bunten.enderscape.effect.VoidResistanceEffect;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
@@ -23,6 +25,9 @@ public class EnderscapeMobEffects {
     );
 
     public static final Holder<MobEffect> STUNNED = register("stunned", StunnedEffect::new);
+    public static final Holder<MobEffect> VOID_CORRUPTION = register("void_corruption", VoidCorruptionEffect::new);
+    public static final Holder<MobEffect> VOID_RESISTANCE = register("void_resistance", VoidResistanceEffect::new);
+    public static final Holder<MobEffect> VOID_PURIFICATION = register("void_purification", VoidPurificationEffect::new);
 
     private static Holder<MobEffect> register(String name, Supplier<MobEffect> effect) {
         return RegistryHelper.registerForHolder(BuiltInRegistries.MOB_EFFECT, Enderscape.id(name), effect);

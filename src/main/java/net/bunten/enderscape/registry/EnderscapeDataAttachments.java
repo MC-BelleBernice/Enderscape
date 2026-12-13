@@ -1,5 +1,6 @@
 package net.bunten.enderscape.registry;
 
+import com.mojang.serialization.Codec;
 import net.bunten.enderscape.Enderscape;
 import net.bunten.enderscape.entity.DashJumpUser;
 import net.bunten.enderscape.entity.DashJumpUserData;
@@ -34,6 +35,42 @@ public class EnderscapeDataAttachments {
     public static final Supplier<AttachmentType<EndTrialSpawnableData>> END_TRIAL_SPAWNABLE_DATA = register("end_trial_spawnable_data", () -> AttachmentType
             .builder(() -> new EndTrialSpawnableData(false))
             .serialize(EndTrialSpawnableData.CODEC)
+            .build()
+    );
+
+    public static final Supplier<AttachmentType<Float>> VOIDED_HEALTH = register("voided_health", () -> AttachmentType
+            .builder(() -> 0.0F)
+            .serialize(Codec.FLOAT)
+            .build()
+    );
+    public static final Supplier<AttachmentType<Integer>> VOID_TICKS = register("void_ticks", () -> AttachmentType
+            .builder(() -> 0)
+            .serialize(Codec.INT)
+            .build()
+    );
+    public static final Supplier<AttachmentType<Integer>> VOID_TICK_DOWN_DELAY = register("void_tick_down_delay", () -> AttachmentType
+            .builder(() -> 0)
+            .serialize(Codec.INT)
+            .build()
+    );
+    public static final Supplier<AttachmentType<Integer>> VOID_IMMUNITY_TICKS = register("void_immunity_ticks", () -> AttachmentType
+            .builder(() -> 0)
+            .serialize(Codec.INT)
+            .build()
+    );
+    public static final Supplier<AttachmentType<Integer>> OUTER_VOID_TICKS = register("outer_void_ticks", () -> AttachmentType
+            .builder(() -> 0)
+            .serialize(Codec.INT)
+            .build()
+    );
+    public static final Supplier<AttachmentType<Integer>> OUTER_VOID_TICK_REMOVAL_DELAY = register("outer_void_tick_removal_delay", () -> AttachmentType
+            .builder(() -> 0)
+            .serialize(Codec.INT)
+            .build()
+    );
+    public static final Supplier<AttachmentType<Integer>> VOID_DESTRUCTION_TICKS = register("void_destruction_ticks", () -> AttachmentType
+            .builder(() -> 0)
+            .serialize(Codec.INT)
             .build()
     );
     
