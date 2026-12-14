@@ -16,6 +16,8 @@ public class EnderscapeMusic {
         return new Music(Enderscape.registerSoundEventHolder("music.enderscape.structure." + name), 0, 6000, false);
     }
 
+    public static final Holder<SoundEvent> MAGNIA_RADIO_FALLBACK = Enderscape.registerSoundEventHolder("magnia_radio.fallback");
+
     public static final Holder<SoundEvent> MUSIC_DISC_GLARE = Enderscape.registerSoundEventHolder("music_disc.glare");
     public static final Holder<SoundEvent> MUSIC_DISC_DECAY = Enderscape.registerSoundEventHolder("music_disc.decay");
     public static final Holder<SoundEvent> MUSIC_DISC_BLISS = Enderscape.registerSoundEventHolder("music_disc.bliss");

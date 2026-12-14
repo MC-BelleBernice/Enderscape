@@ -1,0 +1,202 @@
+[
+  {
+    "Label": "ow_forceload",
+    "Command": "forceload add 0 0",
+    "Response": "No chunks were marked for force loading\n"
+  },
+  {
+    "Label": "ow_platform",
+    "Command": "fill -2 63 -2 2 63 2 minecraft:stone",
+    "Response": "No blocks were filled\n"
+  },
+  {
+    "Label": "kill_old",
+    "Command": "kill @e[tag=es_feat_probe]",
+    "Response": "No entity was found\n"
+  },
+  {
+    "Label": "rustle_summon",
+    "Command": "summon enderscape:rustle 0 64 0 {Tags:[\"es_feat_probe\",\"es_rustle\"],PersistenceRequired:1b,NoAI:0b}",
+    "Response": "Summoned new Rustle\n"
+  },
+  {
+    "Label": "rustle_sleeping",
+    "Command": "data get entity @e[tag=es_rustle,limit=1] Sleeping",
+    "Response": "Rustle has the following entity data: 0b\n"
+  },
+  {
+    "Label": "rustle_sheared",
+    "Command": "data get entity @e[tag=es_rustle,limit=1] Sheared",
+    "Response": "Rustle has the following entity data: 0b\n"
+  },
+  {
+    "Label": "rustle_from_bucket",
+    "Command": "data get entity @e[tag=es_rustle,limit=1] FromBucket",
+    "Response": "Rustle has the following entity data: 0b\n"
+  },
+  {
+    "Label": "rustle_inventory",
+    "Command": "data get entity @e[tag=es_rustle,limit=1] Inventory",
+    "Response": "Rustle has the following entity data: []\n"
+  },
+  {
+    "Label": "rustle_brain",
+    "Command": "data get entity @e[tag=es_rustle,limit=1] Brain",
+    "Response": "Rustle has the following entity data: {memories: {}}\n"
+  },
+  {
+    "Label": "rustle_full",
+    "Command": "data get entity @e[tag=es_rustle,limit=1]",
+    "Response": "Rustle has the following entity data: {Brain: {memories: {}}, \"neoforge:attachments\": {\"enderscape:void_tick_down_delay\": 0, \"enderscape:outer_void_tick_removal_delay\": 0, \"enderscape:voided_health\": 0.0f, \"enderscape:outer_void_ticks\": 0, \"enderscape:void_destruction_ticks\": 0, \"enderscape:void_immunity_ticks\": 0, \"enderscape:void_ticks\": 0, \"enderscape:last_position\": [0.5d, 64.0d, 0.5d]}, HurtByTimestamp: 0, Invulnerable: 0b, FallFlying: 0b, ForcedAge: 0, PortalCooldown: 0, AbsorptionAmount: 0.0f, FallDistance: 0.0f, InLove: 0, DeathTime: 0s, HandDropChances: [0.085f, 0.085f], PersistenceRequired: 1b, UUID: [I; -2062542380, 1337936862, -1760574118, -1607482238], Tags: [\"es_feat_probe\", \"es_rustle\"], Age: 0, Motion: [0.0d, -0.0784000015258789d, 0.0d], FromBucket: 0b, Health: 9.0f, LeftHanded: 0b, Air: 300s, OnGround: 0b, Rotation: [0.0f, 0.0f], HandItems: [{}, {}], ArmorDropChances: [0.085f, 0.085f, 0.085f, 0.085f], Sleeping: 0b, Pos: [0.5d, 64.0d, 0.5d], Fire: -1s, ArmorItems: [{}, {}, {}, {}], CanPickUpLoot: 0b, attributes: [{id: \"minecraft:generic.movement_speed\", base: 0.13d}, {id: \"minecraft:generic.oxygen_bonus\", base: 0.0d}, {id: \"enderscape:stealth\", base: 1.0d}], Sheared: 0b, HurtTime: 9s, Inventory: []}\n"
+  },
+  {
+    "Label": "rustle_feed_merge",
+    "Command": "data merge entity @e[tag=es_rustle,limit=1] {Inventory:[{id:\"enderscape:murublight_cap\",count:1b}]}",
+    "Response": "Modified entity data of Rustle\n"
+  },
+  {
+    "Label": "rustle_inv_after",
+    "Command": "data get entity @e[tag=es_rustle,limit=1] Inventory",
+    "Response": "Rustle has the following entity data: [{count: 1, id: \"enderscape:murublight_cap\"}]\n"
+  },
+  {
+    "Label": "rustle_brain_after",
+    "Command": "data get entity @e[tag=es_rustle,limit=1] Brain",
+    "Response": "Rustle has the following entity data: {memories: {\"enderscape:rustle_is_converting\": {value: 1b}}}\n"
+  },
+  {
+    "Label": "rustle_sleeping_after",
+    "Command": "data get entity @e[tag=es_rustle,limit=1] Sleeping",
+    "Response": "Rustle has the following entity data: 0b\n"
+  },
+  {
+    "Label": "rustle_summon_item",
+    "Command": "summon minecraft:item 0 64 1 {Tags:[\"es_feat_probe\",\"es_rustle_item\"],Item:{id:\"enderscape:murublight_cap\",count:1},PickupDelay:0s,Age:0s}",
+    "Response": "Summoned new Murublight Cap\n"
+  },
+  {
+    "Label": "rustle_after_wait_inv",
+    "Command": "data get entity @e[tag=es_rustle,limit=1] Inventory",
+    "Response": "Rustle has the following entity data: []\n"
+  },
+  {
+    "Label": "rustle_silk_nearby",
+    "Command": "execute as @e[type=item,nbt={Item:{id:\"enderscape:rustle_silk\"}},distance=..8] run data get entity @s Item",
+    "Response": ""
+  },
+  {
+    "Label": "rustle_brain_wait",
+    "Command": "data get entity @e[tag=es_rustle,limit=1] Brain",
+    "Response": "Rustle has the following entity data: {memories: {\"enderscape:rustle_hair_regrowth_cooldown\": {value: 5951}}}\n"
+  },
+  {
+    "Label": "end_forceload",
+    "Command": "execute in minecraft:the_end run forceload add 0 0",
+    "Response": "No chunks were marked for force loading\n"
+  },
+  {
+    "Label": "end_platform",
+    "Command": "execute in minecraft:the_end run fill -2 60 -2 2 60 2 minecraft:end_stone",
+    "Response": "Successfully filled 25 block(s)\n"
+  },
+  {
+    "Label": "haven_setblock",
+    "Command": "execute in minecraft:the_end run setblock 0 61 0 enderscape:end_haven_core",
+    "Response": "Changed the block at 0, 61, 0\n"
+  },
+  {
+    "Label": "haven_be_nbt",
+    "Command": "execute in minecraft:the_end run data get block 0 61 0",
+    "Response": "0, 61, 0 has the following block data: {x: 0, y: 61, z: 0, id: \"enderscape:end_haven_core\"}\n"
+  },
+  {
+    "Label": "haven_state_inactive",
+    "Command": "execute in minecraft:the_end if block 0 61 0 enderscape:end_haven_core[state=inactive] run say HAVEN_INACTIVE",
+    "Response": ""
+  },
+  {
+    "Label": "haven_set_active",
+    "Command": "execute in minecraft:the_end run setblock 0 61 0 enderscape:end_haven_core[state=active]",
+    "Response": "Changed the block at 0, 61, 0\n"
+  },
+  {
+    "Label": "haven_be_after_fuel",
+    "Command": "execute in minecraft:the_end run data get block 0 61 0",
+    "Response": "0, 61, 0 has the following block data: {x: 0, y: 61, z: 0, id: \"enderscape:end_haven_core\"}\n"
+  },
+  {
+    "Label": "haven_state_active",
+    "Command": "execute in minecraft:the_end if block 0 61 0 enderscape:end_haven_core[state=active] run say HAVEN_ACTIVE",
+    "Response": ""
+  },
+  {
+    "Label": "radio_setblock",
+    "Command": "setblock 1 64 0 enderscape:magnia_radio[enabled=true,is_playing=false,powered=false,facing=north]",
+    "Response": "Changed the block at 1, 64, 0\n"
+  },
+  {
+    "Label": "radio_be_t0",
+    "Command": "data get block 1 64 0",
+    "Response": "1, 64, 0 has the following block data: {x: 1, ticks_until_song: -1L, y: 64, z: 0, id: \"enderscape:magnia_radio\"}\n"
+  },
+  {
+    "Label": "radio_ticks_t0",
+    "Command": "data get block 1 64 0 ticks_until_song",
+    "Response": "1, 64, 0 has the following block data: -1L\n"
+  },
+  {
+    "Label": "radio_enabled_check",
+    "Command": "execute if block 1 64 0 enderscape:magnia_radio[enabled=true] run say RADIO_ENABLED",
+    "Response": ""
+  },
+  {
+    "Label": "radio_playing_t0",
+    "Command": "execute if block 1 64 0 enderscape:magnia_radio[is_playing=true] run say RADIO_PLAYING_T0",
+    "Response": ""
+  },
+  {
+    "Label": "radio_be_t8",
+    "Command": "data get block 1 64 0",
+    "Response": "1, 64, 0 has the following block data: {ticks_since_song_started: 100L, x: 1, ticks_until_song: 120L, y: 64, z: 0, id: \"enderscape:magnia_radio\"}\n"
+  },
+  {
+    "Label": "radio_ticks_t8",
+    "Command": "data get block 1 64 0 ticks_until_song",
+    "Response": "1, 64, 0 has the following block data: 120L\n"
+  },
+  {
+    "Label": "radio_playing_t8",
+    "Command": "execute if block 1 64 0 enderscape:magnia_radio[is_playing=true] run say RADIO_PLAYING_T8",
+    "Response": ""
+  },
+  {
+    "Label": "radio_playing_false_t8",
+    "Command": "execute if block 1 64 0 enderscape:magnia_radio[is_playing=false] run say RADIO_NOT_PLAYING_T8",
+    "Response": ""
+  },
+  {
+    "Label": "radio_song_tag",
+    "Command": "data get block 1 64 0 MagniaRadioSong",
+    "Response": "Found no elements matching MagniaRadioSong\n"
+  },
+  {
+    "Label": "radio_be_t12",
+    "Command": "data get block 1 64 0",
+    "Response": "1, 64, 0 has the following block data: {ticks_since_song_started: 180L, x: 1, ticks_until_song: 120L, y: 64, z: 0, id: \"enderscape:magnia_radio\"}\n"
+  },
+  {
+    "Label": "radio_ticks_t12",
+    "Command": "data get block 1 64 0 ticks_until_song",
+    "Response": "1, 64, 0 has the following block data: 120L\n"
+  },
+  {
+    "Label": "radio_playing_t12",
+    "Command": "execute if block 1 64 0 enderscape:magnia_radio[is_playing=true] run say RADIO_PLAYING_T12",
+    "Response": ""
+  },
+  {
+    "Label": "radio_playing_false_t12",
+    "Command": "execute if block 1 64 0 enderscape:magnia_radio[is_playing=false] run say RADIO_NOT_PLAYING_T12",
+    "Response": ""
+  }
+]

@@ -34,6 +34,13 @@ public class EnderscapeMobEffects {
     }
 
     public static boolean isStunned(Entity entity) {
-        return entity instanceof LivingEntity living && !living.isSpectator() && living.hasEffect(EnderscapeMobEffects.STUNNED);
+        if (!(entity instanceof LivingEntity living) || living.isSpectator()) {
+            return false;
+        }
+        if (living.hasEffect(EnderscapeMobEffects.STUNNED)) {
+            return true;
+        }
+        // Client prediction: stun_ticks syncs before/alongside the effect packet.
+        return living.level().isClientSide() && living.getData(EnderscapeDataAttachments.STUN_TICKS.get()) > 0;
     }
 }

@@ -4,15 +4,27 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.bunten.enderscape.EnderscapeConfig;
+import net.bunten.enderscape.manager.DashJumpManager;
+import net.bunten.enderscape.manager.ElytraManager;
+import net.bunten.enderscape.manager.MiscEntityManager;
+import net.bunten.enderscape.manager.VoidManager;
 import net.bunten.enderscape.entity.DashJumpUser;
 import net.bunten.enderscape.entity.EndTrialSpawnable;
 import net.bunten.enderscape.entity.magnia.MagniaMoveable;
 import net.bunten.enderscape.entity.magnia.MagniaProperties;
+import net.bunten.enderscape.item.ItemStackContext;
 import net.bunten.enderscape.item.component.EntityMagnet;
+import net.bunten.enderscape.item.component.FueledTool;
+import net.bunten.enderscape.item.component.StunAttack;
 import net.bunten.enderscape.particle.DashJumpShockwaveParticleOptions;
 import net.bunten.enderscape.registry.*;
+import net.bunten.enderscape.registry.tag.EnderscapeDamageTypeTags;
 import net.bunten.enderscape.registry.tag.EnderscapeEntityTags;
+import net.bunten.enderscape.registry.tag.EnderscapeFluidTags;
 import net.bunten.enderscape.registry.tag.EnderscapeItemTags;
+import net.bunten.enderscape.registry.tag.EnderscapeMobEffectTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -25,6 +37,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -41,13 +54,15 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import static net.bunten.enderscape.registry.EnderscapeEnchantments.hasRebound;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends Entity implements MagniaMoveable, DashJumpUser, EndTrialSpawnable {
 
     @Unique
     private Vec3 Enderscape$deltaMovementAtStartOfTravel;
+
+    @Unique
+    private boolean Enderscape$wasFallFlyingAtStartOfTravel;
 
     @Shadow public abstract boolean isFallFlying();
 
@@ -63,16 +78,13 @@ public abstract class LivingEntityMixin extends Entity implements MagniaMoveable
     private final LivingEntity mob = (LivingEntity) (Object) this;
 
     @Unique
-    private int Enderscape$elytraGroundTicks = 0;
-
-    @Unique
     @Override
     public MagniaProperties createMagniaProperties() {
         return new MagniaProperties(
                 entity -> true,
-                entity -> entity.getType().is(EnderscapeEntityTags.AFFECTED_BY_MAGNIA) ? 0.05F : 0.01F * MagniaMoveable.getMagnetismFactor(entity),
-                entity -> entity.getType().is(EnderscapeEntityTags.AFFECTED_BY_MAGNIA) ? 0.05F : 0.02F * MagniaMoveable.getMagnetismFactor(entity),
-                DEFAULT_MAGNIA_PREDICATE,
+                entity -> entity instanceof IronGolem ? 0.075F : entity.getType().is(EnderscapeEntityTags.AFFECTED_BY_MAGNIA) ? 0.05F : 0.01F * MagniaMoveable.getMagnetismFactor(entity),
+                entity -> entity instanceof IronGolem ? 0.075F : entity.getType().is(EnderscapeEntityTags.AFFECTED_BY_MAGNIA) ? 0.05F : 0.02F * MagniaMoveable.getMagnetismFactor(entity),
+                entity -> entity.isAlive() && DEFAULT_MAGNIA_PREDICATE.test(entity) && !(entity instanceof Player player && player.getAbilities().flying),
                 entity -> {
                     if (entity instanceof LivingEntity living && !(entity instanceof Player)) {
                         AttributeInstance gravity = living.getAttribute(Attributes.GRAVITY);
@@ -131,6 +143,18 @@ public abstract class LivingEntityMixin extends Entity implements MagniaMoveable
         if (EnderscapeMobEffects.isStunned(mob)) info.setReturnValue(false);
     }
 
+    @Inject(method = "isImmobile", at = @At("RETURN"), cancellable = true)
+    public void Enderscape$isImmobile(CallbackInfoReturnable<Boolean> info) {
+        if (EnderscapeMobEffects.isStunned(mob)) info.setReturnValue(true);
+    }
+
+    @Inject(method = "updatingUsingItem", at = @At("HEAD"))
+    private void Enderscape$cancelItemUsing(CallbackInfo info) {
+        if (EnderscapeMobEffects.isStunned(mob) && mob.isUsingItem()) {
+            mob.stopUsingItem();
+        }
+    }
+
     @Inject(at = @At("TAIL"), method = "defineSynchedData")
     public void Enderscape$addAdditionalSaveData(SynchedEntityData.Builder builder, CallbackInfo ci) {
         defineMagniaData(builder);
@@ -144,18 +168,8 @@ public abstract class LivingEntityMixin extends Entity implements MagniaMoveable
         return vec3;
     }
 
-    @ModifyArg(method = "travel", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;moveRelative(FLnet/minecraft/world/phys/Vec3;)V", ordinal = 1), order = 0)
-    private Vec3 Enderscape$modify1(Vec3 vec3) {
-        return Enderscape$tryCancelMovementVec(vec3);
-    }
-
-    @ModifyArg(method = "travel", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;moveRelative(FLnet/minecraft/world/phys/Vec3;)V", ordinal = 1), order = 1)
-    private Vec3 Enderscape$modify2(Vec3 vec3) {
-        return Enderscape$tryCancelMovementVec(vec3);
-    }
-
-    @ModifyArg(method = "travel", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;handleRelativeFrictionAndCalculateMovement(Lnet/minecraft/world/phys/Vec3;F)Lnet/minecraft/world/phys/Vec3;", ordinal = 0))
-    private Vec3 Enderscape$modify3(Vec3 vec3) {
+    @ModifyVariable(method = "travel", at = @At("HEAD"), argsOnly = true)
+    private Vec3 Enderscape$cancelStunnedTravel(Vec3 vec3) {
         return Enderscape$tryCancelMovementVec(vec3);
     }
 
@@ -168,26 +182,34 @@ public abstract class LivingEntityMixin extends Entity implements MagniaMoveable
 
     @Inject(at = @At("TAIL"), method = "canStandOnFluid", cancellable = true)
     public void Enderscape$canStandOnFluid(FluidState state, CallbackInfoReturnable<Boolean> info) {
-        if (isFallFlying() && hasRebound(level(), getItemBySlot(EquipmentSlot.CHEST)) && getDeltaMovement().y() > -0.9) info.setReturnValue(true);
+        if (state.is(EnderscapeFluidTags.VOID_LACHRYMA) && mob.getType().is(EnderscapeEntityTags.VOID_LACHRYMA_WALKABLE_MOBS)) {
+            info.setReturnValue(true);
+        }
+        if (ElytraManager.canReboundFromFluid(mob)) info.setReturnValue(true);
     }
 
-    @WrapOperation(method = "hurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;broadcastEntityEvent(Lnet/minecraft/world/entity/Entity;B)V"))
-    private void Enderscape$redirectShieldDamageSound(Level level, Entity entity, byte b, Operation<Void> original) {
-        if (entity instanceof LivingEntity living && living.getUseItem().is(EnderscapeItemTags.RUBBLE_SHIELDS)) {
-            level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), EnderscapeItemSounds.RUBBLE_SHIELD_BLOCK, entity.getSoundSource(), 2, 1);
-        } else {
-            original.call(level, entity, b);
-        }
+    @ModifyReturnValue(method = "getJumpPower(F)F", at = @At("RETURN"))
+    private float Enderscape$changeJumpStrength(float original, float multiplier) {
+        return mob.isFallFlying() && ElytraManager.hasGlidingJumpStrength(mob)
+                ? (float) EnderscapeAttributes.getBounceHeight(mob) * multiplier * getBlockJumpFactor() + mob.getJumpBoostPower()
+                : original;
+    }
+
+    // Required for Rebound: 1.21.1 has no canGlide; updateFallFlying inlines onGround and would stop flight immediately.
+    @WrapOperation(method = "updateFallFlying", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;onGround()Z"))
+    private boolean Enderscape$updateFallFlyingOnGround(LivingEntity instance, Operation<Boolean> original) {
+        return ElytraManager.shouldDisallowFallFlying(instance, original.call(instance));
     }
 
     @Inject(method = "updateFallFlying", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;canElytraFly(Lnet/minecraft/world/entity/LivingEntity;)Z", shift = At.Shift.BEFORE))
     private void Enderscape$updateFallFlying(CallbackInfo info) {
-        if (onGround()) {
-            if (Enderscape$elytraGroundTicks < 10 && mob.isFallFlying()) {
-                ItemStack stack = mob.getItemBySlot(EquipmentSlot.CHEST);
-                if (stack.isDamageableItem() && stack.getDamageValue() < stack.getMaxDamage()) stack.hurtAndBreak(1, mob, mob.getEquipmentSlotForItem(stack));
-            }
-            Enderscape$elytraGroundTicks++;
+        ElytraManager.tickEntityOnGround(mob);
+    }
+
+    @Inject(method = "actuallyHurt", at = @At("HEAD"))
+    private void Enderscape$applyStun(DamageSource source, float amount, CallbackInfo info) {
+        if (amount > 0.0F && source.is(EnderscapeDamageTypes.STUN_ATTACK) && level() instanceof ServerLevel server) {
+            StunAttack.applyStun(server, mob, source);
         }
     }
 
@@ -195,7 +217,9 @@ public abstract class LivingEntityMixin extends Entity implements MagniaMoveable
     private void Enderscape$take(Entity entity, int i, CallbackInfo ci) {
         if (isAlive() && !isSpectator() && MagniaMoveable.wasMovedByMagnia(entity) && mob instanceof Player player) {
             ItemStack stack = EntityMagnet.getFirstUsableMagnet(player.getInventory());
-            if (!stack.isEmpty() && EntityMagnet.is(stack)) stack.hurtAndBreak(1, mob, mob.getEquipmentSlotForItem(stack));
+            if (!stack.isEmpty() && EntityMagnet.is(stack)) {
+                FueledTool.useFuelOrDamage(new ItemStackContext(stack, level(), mob), 1, mob.getEquipmentSlotForItem(stack));
+            }
         }
     }
 
@@ -206,6 +230,9 @@ public abstract class LivingEntityMixin extends Entity implements MagniaMoveable
 
     @Inject(at = @At("TAIL"), method = "tick")
     private void Enderscape$tailTick(CallbackInfo info) {
+        MiscEntityManager.tickTail(mob);
+        DashJumpManager.tickCharging(mob);
+        ElytraManager.tickEntityAtTail(mob);
         MagniaMoveable.tickMagniaCooldown(mob);
 
         if (Enderscape$hasDriftPhysics() && !Enderscape$shouldCancelDriftPhysics()) {
@@ -213,8 +240,6 @@ public abstract class LivingEntityMixin extends Entity implements MagniaMoveable
             double maxSpeed = 2, frictionMod = Math.min(1, 0.96 + Math.max(0, (Math.hypot(vel.x, vel.z) - maxSpeed) / maxSpeed) * 0.5);
             mob.setDeltaMovement(vel.x / frictionMod, vel.y, vel.z / frictionMod);
         }
-
-        if (!isFallFlying() && Enderscape$elytraGroundTicks > 0) Enderscape$elytraGroundTicks--;
 
         if (DashJumpUser.dashed(mob)) {
             Vec3 vel = mob.position().subtract(new Vec3(xOld, yOld, zOld)).scale(-1.0F);
@@ -233,13 +258,13 @@ public abstract class LivingEntityMixin extends Entity implements MagniaMoveable
             level().addParticle(EnderscapeParticles.DASH_JUMP_SPARKS.get(), getRandomX(1.0) - (vel.x / 2), getRandomY() - (vel.y / 2), getRandomZ(1.0) - (vel.z / 2), x, y, z);
 
             DashJumpUser.setDashTicks(mob, ticks - 1);
-            if (ticks <= 0 || (ticks < 50 && vel.lengthSqr() < 0.6)) DashJumpUser.setDashed(mob, false);
+            if (ticks <= 0 || (ticks < 50 && vel.lengthSqr() < 0.3)) DashJumpUser.setDashed(mob, false);
         }
     }
 
-    @ModifyReturnValue(method = "createLivingAttributes", at = @At(value = "RETURN"))
-    private static AttributeSupplier.Builder Enderscape$createLivingAttributes(AttributeSupplier.Builder builder) {
-        return builder.add(EnderscapeAttributes.BACKSTAB_DAMAGE).add(EnderscapeAttributes.STEALTH);
+    @Inject(method = "createLivingAttributes", at = @At("RETURN"))
+    private static void Enderscape$createLivingAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> info) {
+        info.getReturnValue().add(EnderscapeAttributes.BACKSTAB_DAMAGE).add(EnderscapeAttributes.BOUNCE_STRENGTH).add(EnderscapeAttributes.STEALTH);
     }
 
     @ModifyVariable(method = "getVisibilityPercent", at = @At(value = "STORE"), ordinal = 0)
@@ -247,45 +272,25 @@ public abstract class LivingEntityMixin extends Entity implements MagniaMoveable
         return original * EnderscapeAttributes.getStealthMultiplier(mob);
     }
 
-    @WrapOperation(
-            method = "travel",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/LivingEntity;onGround()Z",
-                    ordinal = 1
-            )
-    )
-    private boolean Enderscape$travel(LivingEntity instance, Operation<Boolean> original) {
-        return hasRebound(level(), instance.getItemBySlot(EquipmentSlot.CHEST)) ? Enderscape$elytraGroundTicks >= 10 && isFallFlying() : original.call(instance);
-    }
-
-    @WrapOperation(
-            method = "updateFallFlying",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/LivingEntity;onGround()Z"
-            )
-    )
-    private boolean Enderscape$updateFallFlying(LivingEntity instance, Operation<Boolean> original) {
-        return hasRebound(level(), instance.getItemBySlot(EquipmentSlot.CHEST)) ? Enderscape$elytraGroundTicks >= 10 && isFallFlying() : original.call(instance);
-    }
-
+    // 1.21.1 has no handleFallFlyingCollisions; mirror 3.0.7 by only firing on fall-fly land/collision
+    // with the same pre/post horizontal-distance args vanilla uses for wall-impact severity.
     @Inject(method = "travel", at = @At(value = "HEAD"))
     private void Enderscape$travelHead(Vec3 vec3, CallbackInfo ci) {
         Enderscape$deltaMovementAtStartOfTravel = getDeltaMovement();
+        Enderscape$wasFallFlyingAtStartOfTravel = isFallFlying();
     }
 
-    @Inject(
-            method = "travel",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/LivingEntity;move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V",
-                    shift = At.Shift.AFTER,
-                    ordinal = 2
-            )
-    )
+    @Inject(method = "travel", at = @At("TAIL"))
     private void Enderscape$travelShiftAfter(Vec3 vec3, CallbackInfo ci) {
-        if (onGround() && mob.getDeltaMovement().lengthSqr() > 0.4 && !hasRebound(level(), getItemBySlot(EquipmentSlot.CHEST))) Enderscape$playLandingEffects(Enderscape$deltaMovementAtStartOfTravel.horizontalDistance(), getDeltaMovement().horizontalDistance());
+        if (Enderscape$deltaMovementAtStartOfTravel != null
+                && Enderscape$wasFallFlyingAtStartOfTravel
+                && (horizontalCollision || onGround())) {
+            ElytraManager.tryPlayLandingEffects(
+                    mob,
+                    Enderscape$deltaMovementAtStartOfTravel.horizontalDistance(),
+                    getDeltaMovement().horizontalDistance()
+            );
+        }
     }
 
     @Inject(at = @At("HEAD"), method = "makePoofParticles", cancellable = true)
@@ -304,22 +309,6 @@ public abstract class LivingEntityMixin extends Entity implements MagniaMoveable
     }
 
     @Unique
-    private void Enderscape$playLandingEffects(double start, double last) {
-        mob.level().playSound(null, mob.getX(), mob.getY(), mob.getZ(), EnderscapeItemSounds.ELYTRA_LAND, SoundSource.PLAYERS, 1, 1);
-
-        if (level() instanceof ServerLevel server) {
-            double difference = start - last;
-            float severity = (float)(difference * 10.0 - 3.0);
-
-            Vec3 pos = position();
-            int count = (int) (Mth.clamp(mob.getDeltaMovement().lengthSqr() * 40, 5, 100) + (fallDistance + severity) * 5);
-
-            server.sendParticles(ParticleTypes.POOF, pos.x, pos.y + 0.2, pos.z, count, 0, 0, 0, 0.3);
-            server.sendParticles(ParticleTypes.EXPLOSION, pos.x, pos.y + 0.2, pos.z, 1, 0, 0, 0, 0.3);
-        }
-    }
-
-    @Unique
     protected boolean Enderscape$hasDriftPhysics() {
         return mob.getItemBySlot(EquipmentSlot.LEGS).is(EnderscapeItems.DRIFT_LEGGINGS.get()) || mob.hasEffect(EnderscapeMobEffects.LOW_GRAVITY);
     }
@@ -331,9 +320,17 @@ public abstract class LivingEntityMixin extends Entity implements MagniaMoveable
         if (mob.onGround()) return true;
         if (mob.isFallFlying()) return true;
         if (mob.isPassenger()) return true;
-        if (mob.isInWaterOrBubble()) return true;
+        // 3.0.7 LowGravityManager.isInLiquid(); also cancel in void lachryma (custom fluid).
+        if (mob.isInLiquid() || mob.level().getFluidState(mob.blockPosition()).is(EnderscapeFluidTags.VOID_LACHRYMA)) return true;
         if (mob.hasEffect(MobEffects.LEVITATION)) return true;
         if (mob instanceof Player player && player.getAbilities().flying) return true;
         return false;
+    }
+
+    @Inject(method = "canBeAffected", at = @At("HEAD"), cancellable = true)
+    private void Enderscape$blockVoidCorruptionOnImmune(MobEffectInstance newEffect, CallbackInfoReturnable<Boolean> cir) {
+        if (newEffect.is(EnderscapeMobEffects.VOID_CORRUPTION) && mob.getType().is(EnderscapeEntityTags.VOID_IMMUNE)) {
+            cir.setReturnValue(false);
+        }
     }
 }

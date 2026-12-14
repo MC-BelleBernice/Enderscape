@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "enderscape:cut_shadoline"
+  },
+  "result": {
+    "id": "enderscape:cut_shadoline_stairs"
+  }
+}

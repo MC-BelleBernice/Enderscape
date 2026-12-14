@@ -16,6 +16,11 @@ public class EnderscapeBlockSounds {
     public static final SoundEvent BLINKLIGHT_VINES_BLINK = register("blinklight_vines.blink");
     public static final SoundEvent BLINKLIGHT_VINES_INBETWEEN = register("blinklight_vines.inbetween");
     public static final SoundEvent BLISTERED_MAGNIA_POWER_OFF = register("blistered_magnia.power_off");
+    public static final SoundEvent BULB_FLOWER_ACTIVATE = register("bulb_flower.activate");
+    public static final SoundEvent BULB_FLOWER_CHARGE = register("bulb_flower.charge");
+    public static final SoundEvent BULB_FLOWER_DEACTIVATE = register("bulb_flower.deactivate");
+    public static final SoundEvent BULB_FLOWER_SPARK = register("bulb_flower.spark");
+    public static final SoundEvent BULB_LANTERN_SPARK = register("bulb_lantern.spark");
     public static final SoundEvent BLISTERED_MAGNIA_POWER_ON = register("blistered_magnia.power_on");
     public static final SoundEvent CELESTIAL_BUTTON_CLICK_OFF = register("celestial_button.click_off");
     public static final SoundEvent CELESTIAL_BUTTON_CLICK_ON = register("celestial_button.click_on");
@@ -45,6 +50,9 @@ public class EnderscapeBlockSounds {
     public static final SoundEvent END_VAULT_INSERT_ITEM_FAIL = register("end_vault.insert_item_fail");
     public static final SoundEvent END_VAULT_OPEN_SHUTTER = register("end_vault.open_shutter");
     public static final SoundEvent END_VAULT_REJECT_REWARDED_PLAYER = register("end_vault.reject_rewarded_player");
+    public static final SoundEvent END_HAVEN_CORE_ACTIVATE = register("end_haven_core.activate");
+    public static final SoundEvent END_HAVEN_CORE_AMBIENT = register("end_haven_core.ambient");
+    public static final SoundEvent END_HAVEN_CORE_SET_SPAWN = register("end_haven_core.set_spawn");
     public static final SoundEvent MAGNIA_RADIO_AMBIENT = register("magnia_radio.ambient");
     public static final SoundEvent MAGNIA_RADIO_POWER_OFF = register("magnia_radio.power_off");
     public static final SoundEvent MAGNIA_RADIO_POWER_ON = register("magnia_radio.power_on");
@@ -82,6 +90,9 @@ public class EnderscapeBlockSounds {
     public static final SoundEvent VOID_SHALE_SHATTER_LOW = register("void_shale.shatter_low");
     public static final SoundEvent VOID_SHALE_SHATTER_MEDIUM = register("void_shale.shatter_medium");
     public static final SoundEvent[] VOID_SHALE_SHATTER_SOUNDS = { SoundEvents.EMPTY, VOID_SHALE_SHATTER_LOW, VOID_SHALE_SHATTER_MEDIUM, VOID_SHALE_SHATTER_HIGH};
+    public static final SoundEvent VOID_FIRE_AMBIENT = register("void_fire.ambient");
+    public static final SoundEvent VOID_LACHRYMA_AMBIENT = register("void_lachryma.ambient");
+    public static final SoundEvent VOID_LACHRYMA_FREEZE_WATER = register("void_lachryma.freeze_water");
 
     private static SoundEvent register(String name) {
         return Enderscape.registerSoundEvent("block." + name);

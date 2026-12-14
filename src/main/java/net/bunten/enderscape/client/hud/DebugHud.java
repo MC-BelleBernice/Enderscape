@@ -7,11 +7,18 @@ import net.bunten.enderscape.Enderscape;
 import net.bunten.enderscape.EnderscapeConfig;
 import net.bunten.enderscape.client.EnderscapeClient;
 import net.bunten.enderscape.client.mixin.MusicManagerAccess;
+import net.bunten.enderscape.manager.EndHavenManager;
+import net.bunten.enderscape.manager.VoidManager;
+import net.bunten.enderscape.sound.StructureMusicHandler;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.server.IntegratedServer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -48,7 +55,9 @@ public class DebugHud extends HudElement {
         LinkedHashMap<List<String>, Boolean> map = new LinkedHashMap<>();
         map.put(getClientInfo(), config.debugHudClientInfo);
         map.put(getMusicInfo(), config.debugHudMusicInfo);
+        map.put(getStructureMusicInfo(), config.debugHudMusicInfo);
         map.put(getPlayerInfo(), config.debugHudPlayerInfo);
+        map.put(getAttachmentInfo(), config.debugHudPlayerInfo);
         return map;
     }
 
@@ -119,6 +128,61 @@ public class DebugHud extends HudElement {
             list.add("  fallDistance: " + (int) player.fallDistance);
 
             list.add("  XY Rotation: " + (int) Mth.wrapDegrees(player.getXRot()) + " / " + (int) Mth.wrapDegrees(player.getYRot()));
+        }
+
+        return list;
+    }
+
+    private List<String> getStructureMusicInfo() {
+        List<String> list = Lists.newArrayList();
+
+        list.add("Structure Music");
+        list.add("  Client structure: " + EnderscapeClient.structureMusicLocation.map(ResourceLocation::toString).orElse("none"));
+        list.add("  Client music: " + EnderscapeClient.structureMusic
+                .map(music -> shorten(music.getEvent().value().getLocation().getPath(), "."))
+                .orElse("none"));
+
+        IntegratedServer server = Minecraft.getInstance().getSingleplayerServer();
+        if (server != null) {
+            list.add("  Global structure update timer: " + (StructureMusicHandler.structureChangeTimer / 20));
+            list.add(ChatFormatting.UNDERLINE + "  All Players");
+
+            server.getAllLevels().forEach(level -> level.players().forEach(player -> {
+                if (!(player instanceof ServerPlayer serverPlayer)) return;
+
+                String value = "";
+                boolean addedTimers = false;
+
+                if (StructureMusicHandler.playerTimers.containsKey(serverPlayer)) {
+                    value += ": " + (StructureMusicHandler.playerTimers.get(serverPlayer) / 20);
+                    addedTimers = true;
+                }
+
+                if (StructureMusicHandler.playerStructures.containsKey(serverPlayer)) {
+                    String prefix = addedTimers ? " | " : ": ";
+                    value += prefix + StructureMusicHandler.playerStructures.get(serverPlayer);
+                }
+
+                if (!value.isEmpty()) {
+                    list.add("    " + serverPlayer.getGameProfile().getName() + value);
+                }
+            }));
+        }
+
+        return list;
+    }
+
+    private List<String> getAttachmentInfo() {
+        LocalPlayer player = Minecraft.getInstance().player;
+        List<String> list = Lists.newArrayList();
+
+        list.add("Attachments");
+
+        if (Minecraft.getInstance().level != null && player != null) {
+            list.add("  enderscape:void_ticks: " + VoidManager.getVoidTicks(player));
+            list.add("  enderscape:end_haven_respawn: " + EndHavenManager.havenRespawnPos(player)
+                    .map(Object::toString)
+                    .orElse("empty"));
         }
 
         return list;

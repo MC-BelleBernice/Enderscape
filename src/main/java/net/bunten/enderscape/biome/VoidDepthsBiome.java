@@ -28,7 +28,8 @@ public class VoidDepthsBiome {
                 .addFeature(UNDERGROUND_ORES, EnderscapePlacedFeatures.CEILING_NEBULITE_ORE)
                 .addFeature(VEGETAL_DECORATION, EnderscapePlacedFeatures.UNCOMMON_CHORUS_PLANTS)
                 .addFeature(VEGETAL_DECORATION, EnderscapePlacedFeatures.UNCOMMON_CHORUS_SPROUTS)
-                .addFeature(VEGETAL_DECORATION, EnderscapePlacedFeatures.MURUBLIGHT_BRACKET);
+                .addFeature(VEGETAL_DECORATION, EnderscapePlacedFeatures.MURUBLIGHT_BRACKET)
+                .addFeature(VEGETAL_DECORATION, EnderscapePlacedFeatures.VOID_FIRE_ON_VOID_SHALE);
 
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
         return new Biome.BiomeBuilder()

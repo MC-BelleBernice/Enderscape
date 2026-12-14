@@ -1,0 +1,131 @@
+{
+  "Verdict": {
+    "pig_gained_void_ticks": true,
+    "pig_void_ticks_value": 6,
+    "living_not_discarded": true,
+    "item_destroyed": true,
+    "overall_pass": true
+  },
+  "Results": [
+    {
+      "Label": "locate_void_depths",
+      "Command": "execute in minecraft:the_end run locate biome enderscape:void_depths",
+      "Response": "The nearest enderscape:void_depths is at [256, -36, -224] (363 blocks away)\n"
+    },
+    {
+      "Label": "forceload",
+      "Command": "execute in minecraft:the_end run forceload add 240 -240 272 -208",
+      "Response": "No chunks were marked for force loading\n"
+    },
+    {
+      "Label": "platform",
+      "Command": "execute in minecraft:the_end run fill 254 -37 -226 258 -37 -222 minecraft:end_stone",
+      "Response": "No blocks were filled\n"
+    },
+    {
+      "Label": "kill_old",
+      "Command": "execute in minecraft:the_end run kill @e[tag=es_vt_probe]",
+      "Response": "Killed 2 entities\n"
+    },
+    {
+      "Label": "summon_pig_gain",
+      "Command": "execute in minecraft:the_end run summon minecraft:pig 256 -36 -224 {Tags:[\"es_vt_probe\",\"es_vt_pig_gain\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Silent:1b,Invulnerable:1b}",
+      "Response": "Summoned new Pig\n"
+    },
+    {
+      "Label": "baseline_pig_ticks",
+      "Command": "execute in minecraft:the_end run data get entity @e[tag=es_vt_pig_gain,limit=1] \"neoforge:attachments\".\"enderscape:void_ticks\"",
+      "Response": "Found no elements matching \"neoforge:attachments\".\"enderscape:void_ticks\"\n"
+    },
+    {
+      "Label": "after_pig_ticks",
+      "Command": "execute in minecraft:the_end run data get entity @e[tag=es_vt_pig_gain,limit=1] \"neoforge:attachments\".\"enderscape:void_ticks\"",
+      "Response": "Pig has the following entity data: 6\n"
+    },
+    {
+      "Label": "after_pig_present",
+      "Command": "execute in minecraft:the_end run data get entity @e[tag=es_vt_pig_gain,limit=1] Health",
+      "Response": "Pig has the following entity data: 10.0f\n"
+    },
+    {
+      "Label": "summon_pig_max",
+      "Command": "execute in minecraft:the_end run summon minecraft:pig 256 -36 -224 {Tags:[\"es_vt_probe\",\"es_vt_pig_max\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Silent:1b,Invulnerable:1b}",
+      "Response": "Summoned new Pig\n"
+    },
+    {
+      "Label": "set_pig_max_ticks",
+      "Command": "execute in minecraft:the_end run data modify entity @e[tag=es_vt_pig_max,limit=1] \"neoforge:attachments\".\"enderscape:void_ticks\" set value 90",
+      "Response": "Modified entity data of Pig\n"
+    },
+    {
+      "Label": "set_pig_destr_high",
+      "Command": "execute in minecraft:the_end run data modify entity @e[tag=es_vt_pig_max,limit=1] \"neoforge:attachments\".\"enderscape:void_destruction_ticks\" set value 1200",
+      "Response": "Modified entity data of Pig\n"
+    },
+    {
+      "Label": "confirm_pig_max_ticks",
+      "Command": "execute in minecraft:the_end run data get entity @e[tag=es_vt_pig_max,limit=1] \"neoforge:attachments\".\"enderscape:void_ticks\"",
+      "Response": "Pig has the following entity data: 90\n"
+    },
+    {
+      "Label": "confirm_pig_destr",
+      "Command": "execute in minecraft:the_end run data get entity @e[tag=es_vt_pig_max,limit=1] \"neoforge:attachments\".\"enderscape:void_destruction_ticks\"",
+      "Response": "Pig has the following entity data: 1200\n"
+    },
+    {
+      "Label": "living_after_max",
+      "Command": "execute in minecraft:the_end run data get entity @e[tag=es_vt_pig_max,limit=1] Health",
+      "Response": "Pig has the following entity data: 10.0f\n"
+    },
+    {
+      "Label": "living_after_ticks",
+      "Command": "execute in minecraft:the_end run data get entity @e[tag=es_vt_pig_max,limit=1] \"neoforge:attachments\".\"enderscape:void_ticks\"",
+      "Response": "Pig has the following entity data: 90\n"
+    },
+    {
+      "Label": "living_after_destr",
+      "Command": "execute in minecraft:the_end run data get entity @e[tag=es_vt_pig_max,limit=1] \"neoforge:attachments\".\"enderscape:void_destruction_ticks\"",
+      "Response": "Pig has the following entity data: 1200\n"
+    },
+    {
+      "Label": "living_count",
+      "Command": "execute in minecraft:the_end run execute as @e[tag=es_vt_pig_max] run data get entity @s UUID",
+      "Response": "Pig has the following entity data: [I; -1029742651, -1049604579, -1368087294, 1087080220]\n"
+    },
+    {
+      "Label": "summon_item",
+      "Command": "execute in minecraft:the_end run summon minecraft:item 256 -36 -224 {Tags:[\"es_vt_probe\",\"es_vt_item\"],NoGravity:1b,Age:-32768,PickupDelay:32767,Item:{id:\"minecraft:dirt\",count:1}}",
+      "Response": "Summoned new Dirt\n"
+    },
+    {
+      "Label": "set_item_ticks",
+      "Command": "execute in minecraft:the_end run data modify entity @e[tag=es_vt_item,limit=1] \"neoforge:attachments\".\"enderscape:void_ticks\" set value 90",
+      "Response": "Modified entity data of Dirt\n"
+    },
+    {
+      "Label": "set_item_destr",
+      "Command": "execute in minecraft:the_end run data modify entity @e[tag=es_vt_item,limit=1] \"neoforge:attachments\".\"enderscape:void_destruction_ticks\" set value 1200",
+      "Response": "Modified entity data of Dirt\n"
+    },
+    {
+      "Label": "confirm_item_ticks",
+      "Command": "execute in minecraft:the_end run data get entity @e[tag=es_vt_item,limit=1] \"neoforge:attachments\".\"enderscape:void_ticks\"",
+      "Response": "Dirt has the following entity data: 90\n"
+    },
+    {
+      "Label": "confirm_item_present",
+      "Command": "execute in minecraft:the_end run data get entity @e[tag=es_vt_item,limit=1] Item",
+      "Response": "Dirt has the following entity data: {count: 1, id: \"minecraft:dirt\"}\n"
+    },
+    {
+      "Label": "item_after",
+      "Command": "execute in minecraft:the_end run data get entity @e[tag=es_vt_item,limit=1] Item",
+      "Response": "No entity was found\n"
+    },
+    {
+      "Label": "item_count_try",
+      "Command": "execute in minecraft:the_end run execute as @e[tag=es_vt_item] run data get entity @s UUID",
+      "Response": ""
+    }
+  ]
+}

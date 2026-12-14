@@ -17,7 +17,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string"
+          "name": "enderscape:rustle_silk"
         }
       ],
       "rolls": 1.0

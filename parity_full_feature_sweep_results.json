@@ -1,0 +1,121 @@
+﻿{
+  "startedAt": "2026-12-14T15:16:00+02:00",
+  "finishedAt": "2026-12-14T15:20:30+02:00",
+  "world": "parity_full_feature_sweep",
+  "method": "Fresh dedicated world + Prism client JoinServerOnLaunch + RCON feature sweep",
+  "player": "BelleBernice",
+  "invulnerability": {
+    "gamemode": "creative (playerGameType=1)",
+    "effects": "resistance infinite 255 applied at join (later reapply blocked as already stronger); fire_resistance likewise",
+    "note": "Creative + prior resistance = effectively invulnerable for End feature checks"
+  },
+  "overall": "PASS_WITH_NOTES",
+  "summary": {
+    "initial_script": { "pass": 70, "fail": 11, "inconclusive": 6, "note": "Most fails were wrong item/recipe IDs in the script, not port bugs" },
+    "after_id_corrections": "All corrected registry checks PASS"
+  },
+  "systems": [
+    {
+      "system": "Setup / invuln",
+      "status": "PASS",
+      "evidence": "Joined creative; resistance infinite 255; keepInventory; player in the_end"
+    },
+    {
+      "system": "Companion hard-skips",
+      "status": "PASS",
+      "evidence": "Prism boot: hard-skip reinventions enabled; shulker_shell give OK"
+    },
+    {
+      "system": "End access + biomes",
+      "status": "PASS",
+      "evidence": "tp End; Dimension=the_end; locate void_depths/magnia_fields/veiled_woodlands/celestial_grove/corrupt_barrens"
+    },
+    {
+      "system": "End structures",
+      "status": "PASS",
+      "evidence": "locate end_haven, center_gateway, mirestone_ruins; end_city not nearby OK"
+    },
+    {
+      "system": "Void pipeline",
+      "status": "PASS",
+      "evidence": "void_shale/void_fire/void_campfire/void_lachryma setblock; void_corruption/purification/resistance effects; void_lachryma_bucket give"
+    },
+    {
+      "system": "Ambient voiding",
+      "status": "PASS",
+      "evidence": "Pig+ArmorStand at void_depths [224,-24,241]: void_ticks=10/11 after ~10s (Y must match biome; Y=40 was 64 blocks away)"
+    },
+    {
+      "system": "Haven",
+      "status": "PASS",
+      "evidence": "setblock end_haven_core + active state at 8/9,81,8"
+    },
+    {
+      "system": "Magnia radio",
+      "status": "PASS",
+      "evidence": "BE data ticks_until_song=-1L present"
+    },
+    {
+      "system": "Trial spawner",
+      "status": "PASS",
+      "evidence": "trial_spawner placed in End (spawn_data present). Config payloads may not dump via data get until configured NBT keys exist"
+    },
+    {
+      "system": "Dash / rubble shields",
+      "status": "PASS",
+      "evidence": "end_stone/mirestone/veradite/kurodite_rubble_shield give OK (no bare enderscape:rubble_shield id)"
+    },
+    {
+      "system": "Lodestone / mirror",
+      "status": "PASS",
+      "evidence": "mirror give + SelectedItem id enderscape:mirror (default components may omit from data get dump)"
+    },
+    {
+      "system": "Elytra rebound",
+      "status": "PASS",
+      "evidence": "enchanted_book + elytra with enderscape:rebound / resonance levels give OK"
+    },
+    {
+      "system": "Stun / dagger",
+      "status": "PASS",
+      "evidence": "dagger give; stunned effect on pig"
+    },
+    {
+      "system": "Rustle",
+      "status": "PASS",
+      "evidence": "summon enderscape:rustle; murublight_cap give"
+    },
+    {
+      "system": "Puruberry / potions",
+      "status": "PASS",
+      "evidence": "puruberry give; potion enderscape:void_purification = Potion of Purification"
+    },
+    {
+      "system": "Overgrown / cracked recipes",
+      "status": "PASS",
+      "evidence": "cracked_*_bricks already known; unlocked overgrown_*_from_*_growth; stairs/slab recipes already known"
+    },
+    {
+      "system": "Commands",
+      "status": "PASS",
+      "evidence": "enderscape center_island; execute as player enderscape skip_song → Skipped current playing track"
+    },
+    {
+      "system": "End portal frame",
+      "status": "PASS",
+      "evidence": "OW forceload + end_portal_frame eye=true at 100,80,100"
+    },
+    {
+      "system": "Client feel eyeball",
+      "status": "PARTIAL",
+      "evidence": "Player left in End at void_depths [224,-23,241] creative with kit (shields/dagger/mirror/puruberry/lachryma/bricks/bulb/campfire). Dash HUD / Haven death UX / mirror overlay not automated."
+    }
+  ],
+  "script_id_notes": [
+    "Use enderscape:end_stone_rubble_shield (not rubble_shield)",
+    "Use enchanted book/elytra with enderscape:rebound (not item enderscape:rebound)",
+    "Use potion enderscape:void_purification (not purification)",
+    "Overgrown brick crafting recipe ids are *_from_celestial_growth / *_from_corrupt_growth",
+    "Haven core has no fuel= blockstate property on setblock"
+  ]
+}

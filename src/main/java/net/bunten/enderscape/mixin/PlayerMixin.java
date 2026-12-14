@@ -1,21 +1,35 @@
 package net.bunten.enderscape.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.bunten.enderscape.EnderscapeConfig;
 import net.bunten.enderscape.entity.magnia.MagniaMoveable;
+import net.bunten.enderscape.manager.ElytraManager;
+import net.bunten.enderscape.manager.VoidManager;
 import net.bunten.enderscape.item.ItemStackContext;
 import net.bunten.enderscape.item.component.*;
 import net.bunten.enderscape.particle.MagniaParticleOptions;
 import net.bunten.enderscape.registry.EnderscapeCriteria;
+import net.bunten.enderscape.registry.EnderscapeDamageTypes;
+import net.bunten.enderscape.registry.EnderscapeDataAttachments;
 import net.bunten.enderscape.registry.EnderscapeDataComponents;
+import net.bunten.enderscape.registry.EnderscapeEntitySounds;
 import net.bunten.enderscape.registry.EnderscapeItemSounds;
+import net.bunten.enderscape.registry.EnderscapeMobEffects;
+import net.bunten.enderscape.registry.tag.EnderscapeDamageTypeTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -43,20 +57,52 @@ public abstract class PlayerMixin extends LivingEntity {
 
     @Shadow public abstract @NotNull ItemStack getWeaponItem();
 
-    @Unique
-    private int Enderscape$airTicks = 0;
-
     protected PlayerMixin(EntityType<? extends LivingEntity> type, Level world) {
         super(type, world);
+    }
+
+    @ModifyArg(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"), index = 0)
+    private DamageSource Enderscape$stunAttackSource(DamageSource original) {
+        Player player = (Player) (Object) this;
+        if (player.hasData(EnderscapeDataAttachments.PERFORMING_STUN_ATTACK.get())) {
+            return level().damageSources().source(EnderscapeDamageTypes.STUN_ATTACK, player);
+        }
+        return original;
+    }
+
+    /**
+     * Player overrides {@code actuallyHurt}; LivingEntityVoidMixin never runs for players.
+     * Match Fabric 3.0.7: convert void damage into voided_health here.
+     */
+    @WrapOperation(method = "actuallyHurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;setHealth(F)V"))
+    private void Enderscape$convertVoidDamage(Player instance, float health, Operation<Void> original, @Local(argsOnly = true) DamageSource source) {
+        original.call(instance, VoidManager.convertVoidDamage(instance, source, health));
+    }
+
+    @ModifyReturnValue(method = "wantsToStopRiding", at = @At("RETURN"))
+    public boolean Enderscape$cancelDismount(boolean original) {
+        return original && !EnderscapeMobEffects.isStunned((Player) (Object) this);
+    }
+
+    @WrapOperation(method = "interactOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;interact(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;"))
+    public InteractionResult Enderscape$overrideEntityInteract(Entity entity, Player user, InteractionHand hand, Operation<InteractionResult> original) {
+        if (entity instanceof LivingEntity && StunAttack.is(user.getItemInHand(hand))) {
+            return InteractionResult.PASS;
+        }
+        return original.call(entity, user, hand);
     }
 
     @Inject(at = @At("HEAD"), method = "tick")
     public void Enderscape$tick(CallbackInfo info) {
         Enderscape$tickMagniaAttractorItemMovement();
+        ElytraManager.tickPlayerAtTail((Player) (Object) this);
+    }
 
-        Enderscape$airTicks = (!onGround() && !isInWater()) ? Enderscape$airTicks + 1 : 0;
-
-        if (isFallFlying() && isShiftKeyDown() && EnderscapeConfig.getInstance().elytraSneakToStopGliding) ((Player) (Object) this).stopFallFlying();
+    @Inject(at = @At("RETURN"), method = "getHurtSound", cancellable = true)
+    public void Enderscape$getHurtSound(DamageSource source, CallbackInfoReturnable<SoundEvent> info) {
+        if (source.is(EnderscapeDamageTypeTags.VOIDS_HEALTH)) {
+            info.setReturnValue(EnderscapeEntitySounds.PLAYER_HURT_VOID.get());
+        }
     }
 
     @Unique
@@ -166,6 +212,8 @@ public abstract class PlayerMixin extends LivingEntity {
                     Entity item = entry.getKey();
                     int cooldown = entry.getValue();
 
+                    if (item.isRemoved()) return true;
+
                     if (!totalRange.contains(item.position())) {
                         if (cooldown >= 20) {
                             MagniaMoveable.setMovedByMagnia(item, false);
@@ -178,6 +226,9 @@ public abstract class PlayerMixin extends LivingEntity {
 
                     return false;
                 });
+            } else {
+                Enderscape$magniaTrackedEntities.keySet().forEach(item -> MagniaMoveable.setMovedByMagnia(item, false));
+                Enderscape$magniaTrackedEntities.clear();
             }
 
             Enderscape$pullTickCounters.entrySet().removeIf(entry -> !MagniaMoveable.wasMovedByMagnia(entry.getKey()));
@@ -205,7 +256,7 @@ public abstract class PlayerMixin extends LivingEntity {
                 int ticks = Enderscape$pullTickCounters.getOrDefault(entity, 0) + 1;
 
                 if (ticks >= 40) {
-                    stack.hurtAndBreak(1, this, getEquipmentSlotForItem(stack));
+                    FueledTool.useFuelOrDamage(context, 1, getEquipmentSlotForItem(stack));
                     ticks = 0;
                 }
 
@@ -218,21 +269,22 @@ public abstract class PlayerMixin extends LivingEntity {
         if (context.user() instanceof ServerPlayer server) EnderscapeCriteria.PULL_ENTITY.trigger(server, entity);
     }
 
-    @Inject(at = @At("HEAD"), method = "tryToStartFallFlying", cancellable = true)
-    public void Enderscape$tryToStartFallFlying(CallbackInfoReturnable<Boolean> cir) {
-        if (Enderscape$airTicks < 1) cir.setReturnValue(false);
+    // 1.21.1 stand-in for 3.0.7 LivingEntity.canGlide onGround wrap: Rebound ground window.
+    @WrapOperation(method = "tryToStartFallFlying", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;onGround()Z"))
+    private boolean Enderscape$tryToStartFallFlyingOnGround(Player instance, Operation<Boolean> original) {
+        return ElytraManager.shouldDisallowFallFlying(instance, original.call(instance));
     }
 
     @Inject(at = @At("TAIL"), method = "startFallFlying")
     public void Enderscape$startFallFlying(CallbackInfo info) {
-        if (EnderscapeConfig.getInstance().elytraAddOpenCloseSounds && level().isClientSide() && getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA)) playSound(EnderscapeItemSounds.ELYTRA_START_GLIDING, 1, Mth.nextFloat(getRandom(), 0.8F, 1.2F));
-        level().broadcastEntityEvent(this, (byte) -68);
+        ElytraManager.onStartFallFlying((Player) (Object) this);
     }
 
     @Inject(at = @At("TAIL"), method = "stopFallFlying")
     public void Enderscape$stopFallFlying(CallbackInfo info) {
-        if (EnderscapeConfig.getInstance().elytraAddOpenCloseSounds && getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA)) playSound(EnderscapeItemSounds.ELYTRA_STOP_GLIDING, 1, Mth.nextFloat(getRandom(), 0.8F, 1.2F));
+        ElytraManager.onStopFallFlying((Player) (Object) this);
     }
+
 
     @Inject(at = @At("HEAD"), method = "jumpFromGround")
     public void Enderscape$jumpFromGround(CallbackInfo info) {

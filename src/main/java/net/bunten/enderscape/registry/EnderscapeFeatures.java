@@ -24,6 +24,7 @@ public abstract class EnderscapeFeatures {
     public static final Supplier<Feature<VeiledLeafPileConfig>> VEILED_LEAF_PILE = register("veiled_leaf_pile", () -> new VeiledLeafPileFeature(VeiledLeafPileConfig.CODEC));
     public static final Supplier<Feature<VeiledTreeConfig>> VEILED_TREE = register("veiled_tree", () -> new VeiledTreeFeature(VeiledTreeConfig.CODEC));
     public static final Supplier<Feature<VoidShaleConfig>> VOID_SHALE = register("void_shale", () -> new VoidShaleFeature(VoidShaleConfig.CODEC));
+    public static final Supplier<Feature<VoidLakeConfig>> VOID_LAKE = register("void_lake", () -> new VoidLakeFeature(VoidLakeConfig.CODEC));
 
     private static <T extends Feature<?>> Supplier<T> register(String name, Supplier<T> entry) {
         return RegistryHelper.register(BuiltInRegistries.FEATURE, Enderscape.id(name), entry);

@@ -3,6 +3,7 @@ package net.bunten.enderscape.client.mixin;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.bunten.enderscape.EnderscapeConfig;
 import net.bunten.enderscape.biome.util.BiomeParameters;
+import net.bunten.enderscape.client.manager.ClientsideVoidManager;
 import net.bunten.enderscape.client.world.EnderscapeSkybox;
 import net.bunten.enderscape.util.RGBA;
 import net.minecraft.client.Camera;
@@ -25,6 +26,11 @@ public class FogRendererMixin {
 
     @Inject(method = "setupColor", at = @At("RETURN"))
     private static void setupColor(Camera camera, float f, ClientLevel level, int i, float g, CallbackInfo ci) {
+        if (ClientsideVoidManager.cameraInVoidLachryma()) {
+            RenderSystem.clearColor(6.0F / 255.0F, 0.0F, 12.0F / 255.0F, 0.0F);
+            RenderSystem.setShaderFogColor(6.0F / 255.0F, 0.0F, 12.0F / 255.0F);
+        }
+
         BiomeManager manager = level.getBiomeManager();
         Vec3 pos = camera.getPosition().subtract(2, 2, 2).scale(0.25);
         float gamma = EnderscapeSkybox.gammaFactor();
@@ -39,6 +45,17 @@ public class FogRendererMixin {
     @Inject(at = @At("RETURN"), method = "setupFog(Lnet/minecraft/client/Camera;Lnet/minecraft/client/renderer/FogRenderer$FogMode;FZF)V")
     private static void afterSetupFog(Camera camera, FogRenderer.FogMode mode, float viewDistance, boolean thickFog, float partialTick, CallbackInfo info) {
         ClientLevel level = Minecraft.getInstance().level;
+
+        if (ClientsideVoidManager.cameraInVoidLachryma()) {
+            if (camera.getEntity().isSpectator()) {
+                RenderSystem.setShaderFogStart(-8.0F);
+                RenderSystem.setShaderFogEnd(viewDistance * 0.5F);
+            } else {
+                RenderSystem.setShaderFogStart(0.25F);
+                RenderSystem.setShaderFogEnd(1.0F);
+            }
+            return;
+        }
 
         if (EnderscapeConfig.getInstance().skyboxAddDynamicFogDensity && level != null && level.dimension() == Level.END && mode == FogRenderer.FogMode.FOG_TERRAIN && !thickFog) {
             float fogStart = (viewDistance * 30.0F * 0.01F) / EnderscapeSkybox.fogStartDensity, fogEnd = viewDistance * 95.0F * 0.01F / EnderscapeSkybox.fogEndDensity;

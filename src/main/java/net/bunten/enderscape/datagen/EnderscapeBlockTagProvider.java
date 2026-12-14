@@ -28,6 +28,8 @@ public class EnderscapeBlockTagProvider  extends BlockTagsProvider {
         tag(CELESTIAL_CHANTERELLE_MATURES_ON).add(CELESTIAL_OVERGROWTH.get());
         tag(CELESTIAL_CORRUPTS_ON).add(CORRUPT_OVERGROWTH.get());
         tag(CELESTIAL_GROVE_VEGETATION_PLANTABLE_ON).addTag(OVERGROWTH_BLOCKS).addTag(BlockTags.DIRT).add(END_STONE, MIRESTONE.get(), VEILED_END_STONE.get());
+        tag(SUPPORTS_BULB_FLOWER).addTag(CELESTIAL_GROVE_VEGETATION_PLANTABLE_ON);
+        tag(POWERS_BULB_FLOWER).add(CELESTIAL_OVERGROWTH.get());
         tag(CELESTIAL_STEMS).add(CELESTIAL_STEM.get(), STRIPPED_CELESTIAL_STEM.get(), CELESTIAL_HYPHAE.get(), STRIPPED_CELESTIAL_HYPHAE.get());
 
         tag(CELESTIAL_WOOD_BLOCKS).addTag(CELESTIAL_STEMS).add(
@@ -58,6 +60,8 @@ public class EnderscapeBlockTagProvider  extends BlockTagsProvider {
         tag(ETCHED_REPULSIVE_MAGNIA_BLOCKS).add(ETCHED_REPULSIVE_MAGNIA.get(), ETCHED_REPULSIVE_MAGNIA_STAIRS.get(), ETCHED_REPULSIVE_MAGNIA_SLAB.get(), ETCHED_REPULSIVE_MAGNIA_WALL.get());
         tag(FLANGER_BERRY_VINE_PLANTABLE_ON).addTag(CHANTERELLE_CAP_BLOCKS);
         tag(FLANGER_BERRY_VINE_SUPPORTS).add(FLANGER_BERRY_FLOWER.get(), UNRIPE_FLANGER_BERRY_BLOCK.get(), RIPE_FLANGER_BERRY_BLOCK.get());
+        tag(SUPPORTS_PURUBERRY_VINE).addTag(CHANTERELLE_CAP_BLOCKS);
+        tag(PURUBERRY_VINE_SUPPORTS).add(PURUBERRY_FLOWER.get(), UNRIPE_PURUBERRY_BLOCK.get(), RIPE_PURUBERRY_BLOCK.get());
 
         tag(KURODITE_BLOCKS).add(
                 CHISELED_KURODITE.get(),
@@ -86,9 +90,14 @@ public class EnderscapeBlockTagProvider  extends BlockTagsProvider {
                 CHISELED_MIRESTONE.get(),
                 MIRESTONE.get(),
                 MIRESTONE_BRICKS.get(),
+                CRACKED_MIRESTONE_BRICKS.get(),
                 MIRESTONE_BRICK_SLAB.get(),
                 MIRESTONE_BRICK_STAIRS.get(),
                 MIRESTONE_BRICK_WALL.get(),
+                OVERGROWN_MIRESTONE_BRICKS.get(),
+                OVERGROWN_MIRESTONE_BRICK_SLAB.get(),
+                OVERGROWN_MIRESTONE_BRICK_STAIRS.get(),
+                OVERGROWN_MIRESTONE_BRICK_WALL.get(),
                 MIRESTONE_SLAB.get(),
                 MIRESTONE_STAIRS.get(),
                 MIRESTONE_WALL.get(),
@@ -121,6 +130,11 @@ public class EnderscapeBlockTagProvider  extends BlockTagsProvider {
 
         tag(NEW_END_STONE_BLOCKS).add(
                 CHISELED_END_STONE.get(),
+                CRACKED_END_STONE_BRICKS.get(),
+                OVERGROWN_END_STONE_BRICKS.get(),
+                OVERGROWN_END_STONE_BRICK_SLAB.get(),
+                OVERGROWN_END_STONE_BRICK_STAIRS.get(),
+                OVERGROWN_END_STONE_BRICK_WALL.get(),
                 END_STONE_SLAB.get(),
                 END_STONE_STAIRS.get(),
                 END_STONE_WALL.get(),
@@ -158,6 +172,7 @@ public class EnderscapeBlockTagProvider  extends BlockTagsProvider {
         );
 
         tag(VEILED_LOGS).add(VEILED_LOG.get(), STRIPPED_VEILED_LOG.get(), VEILED_WOOD.get(), STRIPPED_VEILED_WOOD.get());
+        tag(VEILED_LOG_REPLACEABLE).addTag(BlockTags.SCULK_REPLACEABLE).addTag(BlockTags.REPLACEABLE);
         tag(VEILED_SAPLING_MATURES_ON).add(VEILED_END_STONE.get());
         tag(VEILED_WOODLANDS_VEGETATION_PLANTABLE_ON).add(END_STONE, VEILED_END_STONE.get(), CELESTIAL_OVERGROWTH.get());
 
@@ -200,11 +215,11 @@ public class EnderscapeBlockTagProvider  extends BlockTagsProvider {
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .addTag(CELESTIAL_WOOD_BLOCKS).addTag(MURUBLIGHT_WOOD_BLOCKS).addTag(VEILED_WOOD_BLOCKS)
-                .add(VEILED_VINES.get(), FLANGER_BERRY_VINE.get(), BLINKLIGHT_VINES_BODY.get(), BLINKLIGHT_VINES_HEAD.get(), VOID_CAMPFIRE.get());
+                .add(VEILED_VINES.get(), FLANGER_BERRY_VINE.get(), PURUBERRY_VINE.get(), BLINKLIGHT_VINES_BODY.get(), BLINKLIGHT_VINES_HEAD.get(), VOID_CAMPFIRE.get());
 
         tag(BlockTags.MINEABLE_WITH_HOE)
                 .addTag(CHANTERELLE_CAP_BLOCKS)
-                .add(VEILED_LEAF_PILE.get(), RIPE_FLANGER_BERRY_BLOCK.get(), UNRIPE_FLANGER_BERRY_BLOCK.get(), FLANGER_BERRY_FLOWER.get(), VEILED_LEAVES.get());
+                .add(VEILED_LEAF_PILE.get(), RIPE_FLANGER_BERRY_BLOCK.get(), UNRIPE_FLANGER_BERRY_BLOCK.get(), FLANGER_BERRY_FLOWER.get(), RIPE_PURUBERRY_BLOCK.get(), UNRIPE_PURUBERRY_BLOCK.get(), PURUBERRY_FLOWER.get(), VEILED_LEAVES.get());
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .addTag(
@@ -253,15 +268,22 @@ public class EnderscapeBlockTagProvider  extends BlockTagsProvider {
                 .addTag(SHADOLINE_BLOCKS)
                 .addTag(VERADITE_BLOCKS);
 
+        tag(BlockTags.ENDERMAN_HOLDABLE).add(CHORUS_SPROUTS.get(), WISP_GROWTH.get(), CELESTIAL_CHANTERELLE.get(), MURUBLIGHT_CHANTERELLE.get());
+        tag(BlockTags.SCULK_REPLACEABLE)
+                .add(VEILED_END_STONE.get(), BLISTERED_MAGNIA.get(), VOID_SHALE.get())
+                .addTag(BASE_STONE_END)
+                .addTag(OVERGROWTH_BLOCKS)
+                .addTag(MAGNIA_BLOCKS);
+
         tag(BlockTags.BEACON_BASE_BLOCKS).add(NEBULITE_BLOCK.get());
         tag(BlockTags.CAMPFIRES).add(VOID_CAMPFIRE.get());
         tag(BlockTags.CEILING_HANGING_SIGNS).add(VEILED_HANGING_SIGN.get(), CELESTIAL_HANGING_SIGN.get(), MURUBLIGHT_HANGING_SIGN.get());
-        tag(BlockTags.CLIMBABLE).add(BLINKLIGHT_VINES_BODY.get(), BLINKLIGHT_VINES_HEAD.get(), FLANGER_BERRY_VINE.get(), MURUBLIGHT_BRACKET.get(), VEILED_VINES.get());
+        tag(BlockTags.CLIMBABLE).add(BLINKLIGHT_VINES_BODY.get(), BLINKLIGHT_VINES_HEAD.get(), FLANGER_BERRY_VINE.get(), PURUBERRY_VINE.get(), MURUBLIGHT_BRACKET.get(), VEILED_VINES.get());
         tag(BlockTags.COMBINATION_STEP_SOUND_BLOCKS).add(VEILED_LEAF_PILE.get());
         tag(BlockTags.FALL_DAMAGE_RESETTING).add(VEILED_LEAF_PILE.get());
         tag(BlockTags.FEATURES_CANNOT_REPLACE).add(END_TRIAL_SPAWNER.get(), END_VAULT.get());
         tag(BlockTags.FENCE_GATES).add(VEILED_FENCE_GATE.get(), CELESTIAL_FENCE_GATE.get(), MURUBLIGHT_FENCE_GATE.get());
-        tag(BlockTags.FLOWERS).add(WISP_FLOWER.get(), FLANGER_BERRY_FLOWER.get());
+        tag(BlockTags.FLOWERS).add(WISP_FLOWER.get(), FLANGER_BERRY_FLOWER.get(), PURUBERRY_FLOWER.get());
 
         tag(BlockTags.FLOWER_POTS).add(
                 POTTED_ALLURING_MAGNIA_SPROUT.get(),
@@ -294,9 +316,11 @@ public class EnderscapeBlockTagProvider  extends BlockTagsProvider {
                 CELESTIAL_SLAB.get(),
                 DUSK_PURPUR_SLAB.get(),
                 END_STONE_SLAB.get(),
+                OVERGROWN_END_STONE_BRICK_SLAB.get(),
                 KURODITE_BRICK_SLAB.get(),
                 KURODITE_SLAB.get(),
                 MIRESTONE_BRICK_SLAB.get(),
+                OVERGROWN_MIRESTONE_BRICK_SLAB.get(),
                 MIRESTONE_SLAB.get(),
                 MURUBLIGHT_BRICK_SLAB.get(),
                 MURUBLIGHT_SLAB.get(),
@@ -319,9 +343,11 @@ public class EnderscapeBlockTagProvider  extends BlockTagsProvider {
                 CELESTIAL_STAIRS.get(),
                 DUSK_PURPUR_STAIRS.get(),
                 END_STONE_STAIRS.get(),
+                OVERGROWN_END_STONE_BRICK_STAIRS.get(),
                 KURODITE_BRICK_STAIRS.get(),
                 KURODITE_STAIRS.get(),
                 MIRESTONE_BRICK_STAIRS.get(),
+                OVERGROWN_MIRESTONE_BRICK_STAIRS.get(),
                 MIRESTONE_STAIRS.get(),
                 MURUBLIGHT_BRICK_STAIRS.get(),
                 MURUBLIGHT_STAIRS.get(),
@@ -345,9 +371,11 @@ public class EnderscapeBlockTagProvider  extends BlockTagsProvider {
                 CELESTIAL_BRICK_WALL.get(),
                 DUSK_PURPUR_WALL.get(),
                 END_STONE_WALL.get(),
+                OVERGROWN_END_STONE_BRICK_WALL.get(),
                 KURODITE_BRICK_WALL.get(),
                 KURODITE_WALL.get(),
                 MIRESTONE_BRICK_WALL.get(),
+                OVERGROWN_MIRESTONE_BRICK_WALL.get(),
                 MIRESTONE_WALL.get(),
                 MURUBLIGHT_BRICK_WALL.get(),
                 POLISHED_END_STONE_WALL.get(),

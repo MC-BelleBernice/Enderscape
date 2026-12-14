@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "enderscape:polished_kurodite"
+  },
+  "result": {
+    "id": "enderscape:polished_kurodite_wall"
+  }
+}

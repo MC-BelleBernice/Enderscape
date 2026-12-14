@@ -52,7 +52,8 @@
     [
       "enderscape:uncommon_chorus_plants",
       "enderscape:uncommon_chorus_sprouts",
-      "enderscape:murublight_bracket"
+      "enderscape:murublight_bracket",
+      "enderscape:void_fire_on_void_shale"
     ]
   ],
   "has_precipitation": false,

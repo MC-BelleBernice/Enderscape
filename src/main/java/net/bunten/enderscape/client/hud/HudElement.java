@@ -27,6 +27,8 @@ public abstract class HudElement {
 
     public void tick() {}
 
+    public void reset() {}
+
     protected final int white(float alpha) {
         return (Mth.floor(alpha * 255.0) << 24) | (Mth.floor(255.0) << 16) | (Mth.floor(255.0) << 8) | Mth.floor(255.0);
     }

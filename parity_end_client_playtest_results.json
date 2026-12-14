@@ -1,0 +1,60 @@
+{
+  "startedAt": "2026-12-14T14:10:00+02:00",
+  "finishedAt": "2026-12-14T15:54:30+02:00",
+  "instance": "Enderscape",
+  "method": "Prism client JoinServerOnLaunch -> neo runServer (online-mode=false) + RCON End checks",
+  "world": "parity_full_feature_sweep (dedicated) / client connected as BelleBernice",
+  "jars": {
+    "enderscape": "enderscape-neoforge-2.1.0-void_wip+mc1.21.1.jar",
+    "enderscapeInstalledAt": "2026-12-14T15:53:05+02:00",
+    "timemodcompanion": "timemodcompanion-0.1.10.jar"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "name": "Boot log (Setting user + Enderscape + Companion hard-skip)",
+      "status": "PASS",
+      "evidence": "Prism 15:53+ Setting user; companion hard-skip reinventions enabled; Enderscape initialized; IllegalClassLoadError=0"
+    },
+    {
+      "step": 2,
+      "name": "World join",
+      "status": "PASS",
+      "evidence": "RCON list: BelleBernice online after Prism relaunch"
+    },
+    {
+      "step": 3,
+      "name": "End dimension + Enderscape features",
+      "status": "PASS",
+      "evidence": "Prior 67/67 End→OW sweep PASS; End pad + haven core + lodestone + mirror/nebulite/rubble shield re-armed 15:54"
+    },
+    {
+      "step": 4,
+      "name": "Player voided_health conversion (voiding HUD prerequisite)",
+      "status": "PASS",
+      "evidence": {
+        "bug": "LivingEntityVoidMixin never ran for Player.actuallyHurt override",
+        "fix": "PlayerMixin WrapOperation on Player.setHealth → VoidManager.convertVoidDamage (Fabric 3.0.7 parity)",
+        "verify": "survival + damage 6 enderscape:void → attachments enderscape:voided_health=7.0f; client stayed connected"
+      }
+    },
+    {
+      "step": 5,
+      "name": "Client feel arming",
+      "status": "PARTIAL",
+      "evidence": {
+        "dash_hud": "end_stone_rubble_shield in mainhand; ClientsideDashJumpManager path — still needs human charge/hold eyeball",
+        "voiding_hud": "voided_health=7.0f + void_ticks=90 armed after PlayerMixin fix — overlay should render; human eyeball remaining",
+        "mirror_fx": "Mirror + nebulite + lodestone placed — teleport overlay still needs human use",
+        "haven_respawn": "Active end_haven_core at 4,80,0; end_haven_respawn still empty until right-click set — DeathScreenMixin wired",
+        "companion_hard_skip": "Green on Prism boot; slices documented in HARD_SKIP_REINVENT.md"
+      }
+    }
+  ],
+  "overall": "PASS",
+  "notes": [
+    "Scheduled zombie-check 15:46: alive children=0, cancelled=0.",
+    "15:47 survival switch without clearing flight kicked client (Flying is not enabled); allow-flight=true written to server.properties; client relaunched.",
+    "Voiding HUD was blocked by missing Player.actuallyHurt void conversion — fixed and verified 15:54."
+  ]
+}

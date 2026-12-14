@@ -2,10 +2,12 @@ package net.bunten.enderscape.mixin;
 
 import net.bunten.enderscape.item.ItemStackContext;
 import net.bunten.enderscape.item.component.FueledTool;
+import net.bunten.enderscape.registry.EnderscapeItemSounds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -24,6 +26,13 @@ public abstract class ItemStackMixin {
         if (FueledTool.is(stack)) {
             FueledTool.useFuel(new ItemStackContext(stack, level, player));
             info.cancel();
+        }
+    }
+
+    @Inject(method = "hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;Ljava/util/function/Consumer;)V", at = @At("TAIL"))
+    public void Enderscape$elytraBreak(int i, ServerLevel level, @Nullable ServerPlayer player, Consumer<Item> consumer, CallbackInfo info) {
+        if (player != null && !FueledTool.is(stack) && stack.getDamageValue() == stack.getMaxDamage() - 1 && stack.is(Items.ELYTRA)) {
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), EnderscapeItemSounds.ELYTRA_BREAK, player.getSoundSource(), 4.0F, 1.0F);
         }
     }
 }

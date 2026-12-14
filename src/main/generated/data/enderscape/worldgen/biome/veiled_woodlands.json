@@ -34,7 +34,9 @@
   },
   "features": [
     [],
-    [],
+    [
+      "enderscape:common_void_lakes"
+    ],
     [],
     [],
     [
@@ -59,8 +61,9 @@
       "enderscape:common_dry_end_growth",
       "enderscape:veiled_trees",
       "enderscape:veiled_woodlands_vegetation",
-      "enderscape:wisp_flower_patches",
-      "enderscape:murublight_bracket"
+      "enderscape:wisp_flowers",
+      "enderscape:murublight_bracket",
+      "enderscape:void_fire_on_void_shale"
     ]
   ],
   "has_precipitation": false,

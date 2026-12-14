@@ -22,10 +22,10 @@ import static net.bunten.enderscape.util.BlockUtil.replace;
 
 public class LargeCelestialChanterelleGenerator {
 
-    public static final WeightedStateProvider FLANGER_BERRIES = new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
-            .add(EnderscapeBlocks.FLANGER_BERRY_FLOWER.get().defaultBlockState(), 1)
-            .add(EnderscapeBlocks.UNRIPE_FLANGER_BERRY_BLOCK.get().defaultBlockState(), 1)
-            .add(EnderscapeBlocks.RIPE_FLANGER_BERRY_BLOCK.get().defaultBlockState(), 1)
+    public static final WeightedStateProvider PURUBERRIES = new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+            .add(EnderscapeBlocks.PURUBERRY_FLOWER.get().defaultBlockState(), 1)
+            .add(EnderscapeBlocks.UNRIPE_PURUBERRY_BLOCK.get().defaultBlockState(), 1)
+            .add(EnderscapeBlocks.RIPE_PURUBERRY_BLOCK.get().defaultBlockState(), 1)
     );
 
     public static boolean tryGenerate(LevelAccessor level, BlockPos origin, RandomSource random, LargeCelestialChanterelleConfig config) {
@@ -77,7 +77,7 @@ public class LargeCelestialChanterelleGenerator {
 
             for (int offset = -4; offset < 4; offset++) {
                 BlockPos testPos = pos.above(offset);
-                if (level.getBlockState(testPos).isAir() && level.getBlockState(testPos.above()).is(EnderscapeBlockTags.FLANGER_BERRY_VINE_PLANTABLE_ON)) {
+                if (level.getBlockState(testPos).isAir() && level.getBlockState(testPos.above()).is(EnderscapeBlockTags.SUPPORTS_PURUBERRY_VINE)) {
                     pos = testPos;
                     break;
                 }
@@ -95,7 +95,7 @@ public class LargeCelestialChanterelleGenerator {
     }
 
     private static boolean canVineGrow(LevelAccessor level, BlockPos pos) {
-        return level.isEmptyBlock(pos) && level.isEmptyBlock(pos.below()) && level.getBlockState(pos.above()).is(EnderscapeBlockTags.FLANGER_BERRY_VINE_PLANTABLE_ON);
+        return level.isEmptyBlock(pos) && level.isEmptyBlock(pos.below()) && level.getBlockState(pos.above()).is(EnderscapeBlockTags.SUPPORTS_PURUBERRY_VINE);
     }
 
     private static void generateVine(LevelAccessor level, RandomSource random, BlockPos start, int radius) {
@@ -105,10 +105,10 @@ public class LargeCelestialChanterelleGenerator {
         for (int i = 0; i <= length; i++) {
             if (level.isEmptyBlock(mutable)) {
                 if (i == length || !level.isEmptyBlock(mutable.below())) {
-                    replace(level, mutable, FLANGER_BERRIES.getState(random, mutable));
+                    replace(level, mutable, PURUBERRIES.getState(random, mutable));
                     break;
                 } else {
-                    replace(level, mutable, EnderscapeBlocks.FLANGER_BERRY_VINE.get().defaultBlockState().setValue(StateProperties.ATTACHED, true).setValue(AbstractVineBlock.AGE, AbstractVineBlock.MAX_AGE));
+                    replace(level, mutable, EnderscapeBlocks.PURUBERRY_VINE.get().defaultBlockState().setValue(StateProperties.ATTACHED, true).setValue(AbstractVineBlock.AGE, AbstractVineBlock.MAX_AGE));
                 }
 
                 mutable.move(Direction.DOWN);

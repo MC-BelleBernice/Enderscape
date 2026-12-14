@@ -1,6 +1,7 @@
 package net.bunten.enderscape.mixin;
 
 import net.bunten.enderscape.entity.EndTrialSpawnable;
+import net.bunten.enderscape.manager.VoidManager;
 import net.bunten.enderscape.registry.EnderscapeBlocks;
 import net.bunten.enderscape.registry.EnderscapeMobEffects;
 import net.minecraft.core.BlockPos;
@@ -18,6 +19,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MobMixin extends LivingEntity {
     protected MobMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
+    }
+
+    @Inject(method = "isSunBurnTick", at = @At("RETURN"), cancellable = true)
+    public void Enderscape$doNotBurnInVoidLachryma(CallbackInfoReturnable<Boolean> info) {
+        if (VoidManager.inVoidLachryma(this)) info.setReturnValue(false);
     }
 
     @Inject(method = "finalizeSpawn", at = @At("TAIL"))

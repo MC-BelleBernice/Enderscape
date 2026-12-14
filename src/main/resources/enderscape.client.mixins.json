@@ -4,18 +4,28 @@
     "compatibilityLevel": "JAVA_21",
     "client": [
         "AbstractClientPlayerMixin",
+        "DeathScreenMixin",
         "ClientPacketListenerMixin",
+        "ClientLevelDataMixin",
         "EndEffectsMixin",
+        "EndermanRendererMixin",
         "EndermiteRendererMixin",
         "EntityRenderDispatcherMixin",
         "FogRendererMixin",
         "GameRendererMixin",
+        "GuiMixin",
         "KeyboardInputMixin",
         "LevelRendererMixin",
         "LightTextureMixin",
+        "LivingEntityRendererMixin",
+        "LocalPlayerMixin",
         "MinecraftMixin",
+        "MouseHandlerMixin",
+        "WinScreenMixin",
         "MusicManagerAccess",
-        "PortalParticleMixin"
+        "PortalParticleMixin",
+        "ClientLevelMixin",
+        "HumanoidArmorLayerMixin"
     ],
     "injectors": {
         "defaultRequire": 1

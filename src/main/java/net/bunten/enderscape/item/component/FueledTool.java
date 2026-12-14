@@ -25,6 +25,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
@@ -175,6 +176,17 @@ public record FueledTool(
         } else throw new IllegalStateException(stack.getItem() + " missing component of " + FUELED_TOOL);
     }
 
+
+    public static void useFuelOrDamage(ItemStackContext context, int durabilityDamageAmount, EquipmentSlot slot) {
+        ItemStack stack = context.stack();
+        LivingEntity user = context.user();
+
+        if (FueledTool.is(stack)) {
+            FueledTool.useFuel(context);
+        } else {
+            stack.hurtAndBreak(durabilityDamageAmount, user, slot);
+        }
+    }
 
     public static boolean useFuel(ItemStackContext context) {
         ItemStack stack = context.stack();

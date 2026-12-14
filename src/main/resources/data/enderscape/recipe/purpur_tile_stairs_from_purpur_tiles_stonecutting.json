@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "enderscape:purpur_tiles"
+  },
+  "result": {
+    "id": "enderscape:purpur_tile_stairs"
+  }
+}

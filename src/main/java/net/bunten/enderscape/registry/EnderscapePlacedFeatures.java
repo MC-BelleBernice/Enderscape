@@ -10,6 +10,7 @@ import net.minecraft.data.worldgen.features.EndFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -70,6 +71,13 @@ public class EnderscapePlacedFeatures {
     public static final ResourceKey<PlacedFeature> VEILED_TREES = register("veiled_trees");
     public static final ResourceKey<PlacedFeature> VEILED_WOODLANDS_VEGETATION = register("veiled_woodlands_vegetation");
     public static final ResourceKey<PlacedFeature> VERADITE = register("veradite");
+    public static final ResourceKey<PlacedFeature> VOID_FIRE_ON_VOID_SHALE = register("void_fire_on_void_shale");
+    public static final ResourceKey<PlacedFeature> COMMON_VOID_FIRE_ON_VOID_SHALE = register("common_void_fire_on_void_shale");
+    public static final ResourceKey<PlacedFeature> VOID_FIRE_ON_KURODITE = register("void_fire_on_kurodite");
+    public static final ResourceKey<PlacedFeature> VOID_LAKES = register("void_lakes");
+    public static final ResourceKey<PlacedFeature> COMMON_VOID_LAKES = register("common_void_lakes");
+    public static final ResourceKey<PlacedFeature> UNCOMMON_VOID_LAKES = register("uncommon_void_lakes");
+    public static final ResourceKey<PlacedFeature> VERY_COMMON_VOID_LAKES = register("very_common_void_lakes");
     public static final ResourceKey<PlacedFeature> VOID_SHALE = register("void_shale");
     public static final ResourceKey<PlacedFeature> VOID_SHALE_BLOBS = register("void_shale_blobs");
     public static final ResourceKey<PlacedFeature> WISP_FLOWER_PATCHES = register("wisp_flower_patches");
@@ -206,6 +214,15 @@ public class EnderscapePlacedFeatures {
                 BiomeFilter.biome(),
                 InSquarePlacement.spread()
         );
+
+        registerVoidFire(context, VOID_FIRE_ON_VOID_SHALE, 10, EnderscapeBlocks.VOID_SHALE.get());
+        registerVoidFire(context, COMMON_VOID_FIRE_ON_VOID_SHALE, 40, EnderscapeBlocks.VOID_SHALE.get());
+        registerVoidFire(context, VOID_FIRE_ON_KURODITE, 10, EnderscapeBlocks.KURODITE.get());
+
+        registerVoidLakes(context, VOID_LAKES, 60);
+        registerVoidLakes(context, COMMON_VOID_LAKES, 20);
+        registerVoidLakes(context, UNCOMMON_VOID_LAKES, 120);
+        registerVoidLakes(context, VERY_COMMON_VOID_LAKES, 5);
 
         PlacementUtils.register(context, VOID_SHALE, get(context, EnderscapeConfiguredFeatures.VOID_SHALE),
                 FULL_RANGE,
@@ -551,6 +568,36 @@ public class EnderscapePlacedFeatures {
                 EnvironmentScanPlacement.scanningFor(Direction.UP, allOf(hasSturdyFace(Direction.DOWN), matchesBlocks(EnderscapeBlocks.CORRUPT_OVERGROWTH.get())), ONLY_IN_AIR_PREDICATE, 12),
                 BlockPredicateFilter.forPredicate(matchesBlocks(new Vec3i(0, -1, 0), AIR)),
                 RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
+                BiomeFilter.biome()
+        );
+    }
+
+    private static void registerVoidFire(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, int count, Block ground) {
+        PlacementUtils.register(context, key, get(context, EnderscapeConfiguredFeatures.VOID_FIRE),
+                FULL_RANGE,
+                CountOnEveryLayerPlacement.of(count),
+                EnvironmentScanPlacement.scanningFor(Direction.DOWN, matchesBlocks(ground), ONLY_IN_AIR_PREDICATE, 12),
+                RandomOffsetPlacement.vertical(ConstantInt.of(1)),
+                BiomeFilter.biome()
+        );
+    }
+
+    private static void registerVoidLakes(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, int rarity) {
+        PlacementUtils.register(context, key, get(context, EnderscapeConfiguredFeatures.VOID_LAKE),
+                FULL_RANGE,
+                CountOnEveryLayerPlacement.of(1),
+                RarityFilter.onAverageOnceEvery(rarity),
+                EnvironmentScanPlacement.scanningFor(
+                        Direction.DOWN,
+                        anyOf(
+                                matchesTag(net.bunten.enderscape.registry.tag.EnderscapeBlockTags.BASE_STONE_END),
+                                matchesTag(net.bunten.enderscape.registry.tag.EnderscapeBlockTags.MAGNIA_BLOCKS),
+                                matchesTag(net.bunten.enderscape.registry.tag.EnderscapeBlockTags.OVERGROWTH_BLOCKS),
+                                matchesBlocks(VEILED_END_STONE.get())
+                        ),
+                        ONLY_IN_AIR_PREDICATE,
+                        24
+                ),
                 BiomeFilter.biome()
         );
     }

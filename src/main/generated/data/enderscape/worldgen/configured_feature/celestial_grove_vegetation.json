@@ -18,7 +18,8 @@
           "data": {
             "Name": "enderscape:bulb_flower",
             "Properties": {
-              "facing": "up"
+              "facing": "up",
+              "phase": "powerless"
             }
           },
           "weight": 1

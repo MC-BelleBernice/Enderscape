@@ -1,0 +1,103 @@
+{
+  "timestamp": "2026-12-14T03:49:50",
+  "verdicts": {
+    "bounce_strength_attribute_exists": "PASS",
+    "bounce_baseline_is_zero": "PASS",
+    "bounce_after_rebound_elytra": "PASS",
+    "bounce_after_rebound_boots": "EXPECTED_NO_EFFECT (rebound slots=chest/elytra)",
+    "bounce_attribute_base_set": "PASS",
+    "lodestone_teleportation_maximum_range_is_attribute": "NOT_AN_ATTRIBUTE"
+  },
+  "results": [
+    {
+      "Label": "cleanup",
+      "Command": "/kill @e[tag=es_bounce_attr]",
+      "Response": "No entity was found\n"
+    },
+    {
+      "Label": "forceload",
+      "Command": "/forceload add 10 10",
+      "Response": "No chunks were marked for force loading\n"
+    },
+    {
+      "Label": "summon_zombie",
+      "Command": "/summon minecraft:zombie 10 80 10 {Tags:[\"es_bounce_attr\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Invulnerable:1b}",
+      "Response": "Summoned new Zombie\n"
+    },
+    {
+      "Label": "bounce_get_baseline",
+      "Command": "/attribute @e[tag=es_bounce_attr,limit=1] enderscape:bounce_strength get",
+      "Response": "Value of attribute Bounce Strength for entity Zombie is 0.0\n"
+    },
+    {
+      "Label": "bounce_base_get",
+      "Command": "/attribute @e[tag=es_bounce_attr,limit=1] enderscape:bounce_strength base get",
+      "Response": "Base value of attribute Bounce Strength for entity Zombie is 0.0\n"
+    },
+    {
+      "Label": "equip_rebound_elytra",
+      "Command": "/item replace entity @e[tag=es_bounce_attr,limit=1] armor.chest with minecraft:elytra[minecraft:enchantments={levels:{\"enderscape:rebound\":1}}]",
+      "Response": "Replaced a slot on Zombie with [Elytra]\n"
+    },
+    {
+      "Label": "chest_item_check",
+      "Command": "/data get entity @e[tag=es_bounce_attr,limit=1] ArmorItems[2]",
+      "Response": "Zombie has the following entity data: {components: {\"minecraft:enchantments\": {levels: {\"enderscape:rebound\": 1}}}, count: 1, id: \"minecraft:elytra\"}\n"
+    },
+    {
+      "Label": "bounce_get_after_elytra",
+      "Command": "/attribute @e[tag=es_bounce_attr,limit=1] enderscape:bounce_strength get",
+      "Response": "Value of attribute Bounce Strength for entity Zombie is 0.44999998807907104\n"
+    },
+    {
+      "Label": "clear_chest",
+      "Command": "/item replace entity @e[tag=es_bounce_attr,limit=1] armor.chest with minecraft:air",
+      "Response": "Replaced a slot on Zombie with [Air]\n"
+    },
+    {
+      "Label": "bounce_get_after_clear",
+      "Command": "/attribute @e[tag=es_bounce_attr,limit=1] enderscape:bounce_strength get",
+      "Response": "Value of attribute Bounce Strength for entity Zombie is 0.0\n"
+    },
+    {
+      "Label": "equip_rebound_boots",
+      "Command": "/item replace entity @e[tag=es_bounce_attr,limit=1] armor.feet with minecraft:iron_boots[minecraft:enchantments={levels:{\"enderscape:rebound\":1}}]",
+      "Response": "Replaced a slot on Zombie with [Iron Boots]\n"
+    },
+    {
+      "Label": "feet_item_check",
+      "Command": "/data get entity @e[tag=es_bounce_attr,limit=1] ArmorItems[0]",
+      "Response": "Zombie has the following entity data: {components: {\"minecraft:enchantments\": {levels: {\"enderscape:rebound\": 1}}}, count: 1, id: \"minecraft:iron_boots\"}\n"
+    },
+    {
+      "Label": "bounce_get_after_boots",
+      "Command": "/attribute @e[tag=es_bounce_attr,limit=1] enderscape:bounce_strength get",
+      "Response": "Value of attribute Bounce Strength for entity Zombie is 0.0\n"
+    },
+    {
+      "Label": "bounce_base_set",
+      "Command": "/attribute @e[tag=es_bounce_attr,limit=1] enderscape:bounce_strength base set 1.25",
+      "Response": "Base value for attribute Bounce Strength for entity Zombie set to 1.25\n"
+    },
+    {
+      "Label": "bounce_get_after_base_set",
+      "Command": "/attribute @e[tag=es_bounce_attr,limit=1] enderscape:bounce_strength get",
+      "Response": "Value of attribute Bounce Strength for entity Zombie is 1.25\n"
+    },
+    {
+      "Label": "lodestone_attr_get",
+      "Command": "/attribute @e[tag=es_bounce_attr,limit=1] enderscape:lodestone_teleportation_maximum_range get",
+      "Response": "Can't find element 'enderscape:lodestone_teleportation_maximum_range' of type 'minecraft:attribute'\n...imum_range get<--[HERE]\n"
+    },
+    {
+      "Label": "lodestone_attr_base_get",
+      "Command": "/attribute @e[tag=es_bounce_attr,limit=1] enderscape:lodestone_teleportation_maximum_range base get",
+      "Response": "Can't find element 'enderscape:lodestone_teleportation_maximum_range' of type 'minecraft:attribute'\n...imum_range base get<--[HERE]\n"
+    },
+    {
+      "Label": "cleanup_final",
+      "Command": "/kill @e[tag=es_bounce_attr]",
+      "Response": "Killed Zombie\n"
+    }
+  ]
+}

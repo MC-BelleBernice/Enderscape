@@ -62,6 +62,9 @@ public class DrifterAI {
             EnderscapeSensors.NEAREST_PLAYERS
     );
 
+    /** Hard leash radius via {@link net.minecraft.world.entity.Mob#restrictTo} (1.21.1; 3.0.7 {@code setHomeTo}). */
+    public static final int HOME_RADIUS = 64;
+
     public static GlobalPos getHome(Drifter mob) {
         return mob.getBrain().getMemory(EnderscapeMemory.HOME).get();
     }
@@ -74,6 +77,8 @@ public class DrifterAI {
             });
         }
         mob.getBrain().setMemory(EnderscapeMemory.HOME, value);
+        // 3.0.7 setHomeTo → 1.21.1 Mob.restrictTo; wander AirAndWaterRandomPos honors isWithinRestriction
+        mob.restrictTo(value.pos(), HOME_RADIUS);
     }
 
     public static Brain<?> makeBrain(Brain<Drifter> brain) {

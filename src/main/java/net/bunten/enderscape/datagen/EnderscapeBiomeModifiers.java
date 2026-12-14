@@ -7,12 +7,14 @@ import net.bunten.enderscape.registry.EnderscapeEntities;
 import net.bunten.enderscape.registry.EnderscapePlacedFeatures;
 import net.bunten.enderscape.registry.RegistryHelper;
 import net.bunten.enderscape.registry.tag.EnderscapeBiomeTags;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.EndPlacements;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -39,6 +41,7 @@ public class EnderscapeBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_GLOBAL_FEATURES = registerKey("add_global_features");
     public static final ResourceKey<BiomeModifier> ADD_NEW_BARENS_SPAWNS = registerKey("add_new_barens_spawns");
     public static final ResourceKey<BiomeModifier> ADD_NEW_BARENS_FEATURES = registerKey("add_new_barens_features");
+    public static final ResourceKey<BiomeModifier> ADD_BARRENS_VOID_LAKES = registerKey("add_barrens_void_lakes");
     public static final ResourceKey<BiomeModifier> ADD_ENDERSCAPE_CHORUS_SPROUTS = registerKey("add_enderscape_chorus_sprouts");
     public static final ResourceKey<BiomeModifier> ADD_ENDERSCAPE_CHORUS_PLANTS = registerKey("add_enderscape_chorus_plants");
     public static final ResourceKey<BiomeModifier> REMOVE_MINECRAFT_CHORUS_PLANTS = registerKey("remove_minecraft_chorus_plants");
@@ -63,13 +66,14 @@ public class EnderscapeBiomeModifiers {
     public void bootstrap(BootstrapContext<BiomeModifier> context) {
         var biomeLookup = context.lookup(Registries.BIOME);
         var placedFeatureLookup = context.lookup(Registries.PLACED_FEATURE);
+        // NeoForge 21.1.162+: UniversalLookup implements RegistryLookup, exposed via BootstrapContext#registryLookup.
+        HolderLookup.RegistryLookup<Biome> biomeRegistryLookup = context.registryLookup(Registries.BIOME).orElseThrow();
 
         context.register(MODIFY_END_AMBIENCE, ModifyEndAmbianceModification.INSTANCE);
         context.register(ADD_GLOBAL_FEATURES, new BiomeModifiers.AddFeaturesBiomeModifier(
                 new AndHolderSet<>(
                         biomeLookup.getOrThrow(BiomeTags.IS_END),
-                        // This is null. Hopefully it will not break stuff
-                        new NotHolderSet<>(null, biomeLookup.getOrThrow(EnderscapeBiomeTags.EXCLUDED_FROM_GLOBAL_FEATURE_ADDITIONS))
+                        new NotHolderSet<>(biomeRegistryLookup, biomeLookup.getOrThrow(EnderscapeBiomeTags.EXCLUDED_FROM_GLOBAL_FEATURE_ADDITIONS))
                 ),
                 HolderSet.direct(
                         placedFeatureLookup.getOrThrow(EnderscapePlacedFeatures.VOID_SHALE),
@@ -96,9 +100,15 @@ public class EnderscapeBiomeModifiers {
                 biomeLookup.getOrThrow(EnderscapeBiomeTags.HAS_BARRENS_ADDITIONS),
                 HolderSet.direct(
                         placedFeatureLookup.getOrThrow(EnderscapePlacedFeatures.DRY_END_GROWTH),
-                        placedFeatureLookup.getOrThrow(EnderscapePlacedFeatures.MURUBLIGHT_BRACKET)
+                        placedFeatureLookup.getOrThrow(EnderscapePlacedFeatures.MURUBLIGHT_BRACKET),
+                        placedFeatureLookup.getOrThrow(EnderscapePlacedFeatures.VOID_FIRE_ON_VOID_SHALE)
                 ),
                 GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+        context.register(ADD_BARRENS_VOID_LAKES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                biomeLookup.getOrThrow(EnderscapeBiomeTags.HAS_BARRENS_ADDITIONS),
+                HolderSet.direct(placedFeatureLookup.getOrThrow(EnderscapePlacedFeatures.VOID_LAKES)),
+                GenerationStep.Decoration.LAKES
         ));
         context.register(ADD_ENDERSCAPE_CHORUS_SPROUTS, new BiomeModifiers.AddFeaturesBiomeModifier(
                 HolderSet.direct(biomeLookup.getOrThrow(Biomes.END_MIDLANDS), biomeLookup.getOrThrow(Biomes.END_HIGHLANDS)),

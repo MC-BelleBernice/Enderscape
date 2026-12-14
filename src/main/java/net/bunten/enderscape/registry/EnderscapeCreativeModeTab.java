@@ -1,6 +1,7 @@
 package net.bunten.enderscape.registry;
 
 import net.bunten.enderscape.Enderscape;
+import net.bunten.enderscape.EnderscapeConfig;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
@@ -12,6 +13,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.decoration.Painting;
 import net.minecraft.world.entity.decoration.PaintingVariant;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.Item;
@@ -37,6 +39,7 @@ import static net.minecraft.world.item.Items.*;
 public class EnderscapeCreativeModeTab {
 
     public static final Holder<CreativeModeTab> ENDERSCAPE = RegistryHelper.registerForHolder(BuiltInRegistries.CREATIVE_MODE_TAB, Enderscape.id("enderscape"), () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.enderscape")).icon(NEBULITE.get()::getDefaultInstance).displayItems((parameters, output) -> {
+        if (!EnderscapeConfig.getInstance().creativeTabEnabled) return;
 
         output.accept(ENDERMAN_SPAWN_EGG);
         output.accept(ENDERMITE_SPAWN_EGG);
@@ -65,8 +68,10 @@ public class EnderscapeCreativeModeTab {
         output.accept(ENDER_CHEST);
         output.accept(SHULKER_BOX);
         output.accept(getEndCityBannerInstance(parameters.holders().lookupOrThrow(Registries.BANNER_PATTERN)));
+        output.accept(getPainting(parameters, EnderscapePaintingVariants.FALLEN_STAR));
         output.accept(getPainting(parameters, EnderscapePaintingVariants.GRAPE_STATIC));
         output.accept(END_TRIAL_SPAWNER.get());
+        output.accept(END_HAVEN_CORE.get());
         output.accept(getEndVaultInstance());
         output.accept(END_CITY_KEY.get());
 
@@ -80,6 +85,7 @@ public class EnderscapeCreativeModeTab {
         output.accept(MIRESTONE_RUBBLE_SHIELD.get());
         output.accept(KURODITE_RUBBLE_SHIELD.get());
         output.accept(RUSTLE_BUCKET.get());
+        output.accept(RUSTLE_SILK.get());
         output.accept(DRIFT_JELLY_BOTTLE.get());
         output.accept(DRIFT_JELLY_BLOCK.get());
         output.accept(DRIFT_LEGGINGS.get());
@@ -89,11 +95,22 @@ public class EnderscapeCreativeModeTab {
             output.accept(PotionContents.createItemStack(SPLASH_POTION, EnderscapePotions.LOW_GRAVITY));
             output.accept(PotionContents.createItemStack(LINGERING_POTION, EnderscapePotions.LOW_GRAVITY));
             output.accept(PotionContents.createItemStack(TIPPED_ARROW, EnderscapePotions.LOW_GRAVITY));
+            output.accept(PotionContents.createItemStack(POTION, EnderscapePotions.VOID_PURIFICATION));
+            output.accept(PotionContents.createItemStack(SPLASH_POTION, EnderscapePotions.VOID_PURIFICATION));
+            output.accept(PotionContents.createItemStack(LINGERING_POTION, EnderscapePotions.VOID_PURIFICATION));
+            output.accept(PotionContents.createItemStack(TIPPED_ARROW, EnderscapePotions.VOID_PURIFICATION));
         });
 
         output.accept(DAGGER.get());
         output.accept(MAGNIA_ATTRACTOR.get());
         output.accept(MIRROR.get());
+        if (EnderscapeConfig.getInstance().includeColoredMirrorsInCreativeTabs) {
+            for (DyeColor color : DyeColor.values()) {
+                ItemStack mirror = MIRROR.get().getDefaultInstance();
+                mirror.set(EnderscapeDataComponents.DYE_COLOR, color);
+                output.accept(mirror);
+            }
+        }
         output.accept(ELYTRA);
 
         output.accept(MUSIC_DISC_GLARE.get());
@@ -111,9 +128,14 @@ public class EnderscapeCreativeModeTab {
         output.accept(POLISHED_END_STONE_PRESSURE_PLATE.get());
         output.accept(POLISHED_END_STONE_BUTTON.get());
         output.accept(END_STONE_BRICKS);
+        output.accept(CRACKED_END_STONE_BRICKS.get());
         output.accept(END_STONE_BRICK_STAIRS);
         output.accept(END_STONE_BRICK_SLAB);
         output.accept(END_STONE_BRICK_WALL);
+        output.accept(OVERGROWN_END_STONE_BRICKS.get());
+        output.accept(OVERGROWN_END_STONE_BRICK_STAIRS.get());
+        output.accept(OVERGROWN_END_STONE_BRICK_SLAB.get());
+        output.accept(OVERGROWN_END_STONE_BRICK_WALL.get());
         output.accept(CHISELED_END_STONE.get());
 
         output.accept(VERADITE.get());
@@ -143,9 +165,14 @@ public class EnderscapeCreativeModeTab {
         output.accept(POLISHED_MIRESTONE_PRESSURE_PLATE.get());
         output.accept(POLISHED_MIRESTONE_BUTTON.get());
         output.accept(MIRESTONE_BRICKS.get());
+        output.accept(CRACKED_MIRESTONE_BRICKS.get());
         output.accept(MIRESTONE_BRICK_STAIRS.get());
         output.accept(MIRESTONE_BRICK_SLAB.get());
         output.accept(MIRESTONE_BRICK_WALL.get());
+        output.accept(OVERGROWN_MIRESTONE_BRICKS.get());
+        output.accept(OVERGROWN_MIRESTONE_BRICK_STAIRS.get());
+        output.accept(OVERGROWN_MIRESTONE_BRICK_SLAB.get());
+        output.accept(OVERGROWN_MIRESTONE_BRICK_WALL.get());
         output.accept(CHISELED_MIRESTONE.get());
 
         output.accept(KURODITE.get());
@@ -178,8 +205,10 @@ public class EnderscapeCreativeModeTab {
         output.accept(REPULSIVE_MAGNIA_SPROUT.get());
         output.accept(BLISTERED_MAGNIA.get());
         output.accept(POLARIZED_MAGNIA.get());
+        output.accept(MAGNIA_RADIO.get());
 
         output.accept(VOID_SHALE.get());
+        output.accept(VOID_LACHRYMA_BUCKET.get());
         output.accept(VOID_TORCH_ITEM.get());
         output.accept(VOID_LANTERN.get());
         output.accept(VOID_CAMPFIRE.get());
@@ -268,6 +297,10 @@ public class EnderscapeCreativeModeTab {
         output.accept(FLANGER_BERRY_FLOWER.get());
         output.accept(UNRIPE_FLANGER_BERRY_BLOCK.get());
         output.accept(RIPE_FLANGER_BERRY_BLOCK.get());
+        output.accept(PURUBERRY.get());
+        output.accept(PURUBERRY_FLOWER.get());
+        output.accept(UNRIPE_PURUBERRY_BLOCK.get());
+        output.accept(RIPE_PURUBERRY_BLOCK.get());
 
         output.accept(CELESTIAL_CHANTERELLE.get());
         output.accept(CELESTIAL_CAP.get());
@@ -327,6 +360,13 @@ public class EnderscapeCreativeModeTab {
 
     @SubscribeEvent
     public static void modifyCreativeModeTabListener(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey().location().equals(Enderscape.id("enderscape"))) {
+            // Mod tab contents come from displayItems (gated by creativeTabEnabled).
+            return;
+        }
+
+        if (!EnderscapeConfig.getInstance().includeItemsInVanillaCreativeTabs) return;
+
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
 
             addAfter(event, END_STONE,
@@ -342,7 +382,14 @@ public class EnderscapeCreativeModeTab {
                     POLISHED_END_STONE_BUTTON
             );
 
+            addAfter(event, END_STONE_BRICKS, CRACKED_END_STONE_BRICKS);
+
             addAfter(event, END_STONE_BRICK_WALL,
+                    OVERGROWN_END_STONE_BRICKS,
+                    OVERGROWN_END_STONE_BRICK_STAIRS,
+                    OVERGROWN_END_STONE_BRICK_SLAB,
+                    OVERGROWN_END_STONE_BRICK_WALL,
+
                     VERADITE,
                     VERADITE_STAIRS,
                     VERADITE_SLAB,
@@ -371,9 +418,14 @@ public class EnderscapeCreativeModeTab {
                     POLISHED_MIRESTONE_PRESSURE_PLATE,
                     POLISHED_MIRESTONE_BUTTON,
                     MIRESTONE_BRICKS,
+                    CRACKED_MIRESTONE_BRICKS,
                     MIRESTONE_BRICK_STAIRS,
                     MIRESTONE_BRICK_SLAB,
                     MIRESTONE_BRICK_WALL,
+                    OVERGROWN_MIRESTONE_BRICKS,
+                    OVERGROWN_MIRESTONE_BRICK_STAIRS,
+                    OVERGROWN_MIRESTONE_BRICK_SLAB,
+                    OVERGROWN_MIRESTONE_BRICK_WALL,
 
                     KURODITE,
                     KURODITE_STAIRS,
@@ -535,20 +587,23 @@ public class EnderscapeCreativeModeTab {
             addAfter(event, JACK_O_LANTERN,
                     FLANGER_BERRY_FLOWER,
                     UNRIPE_FLANGER_BERRY_BLOCK,
-                    RIPE_FLANGER_BERRY_BLOCK
+                    RIPE_FLANGER_BERRY_BLOCK,
+                    PURUBERRY_FLOWER,
+                    UNRIPE_PURUBERRY_BLOCK,
+                    RIPE_PURUBERRY_BLOCK
             );
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             addBefore(event, REDSTONE_TORCH, VOID_TORCH_ITEM);
             addBefore(event, CHAIN, VOID_LANTERN, BULB_LANTERN);
             addBefore(event, END_ROD, SHADOLINE_CHAIN, END_LAMP);
-            addBefore(event, CRYING_OBSIDIAN, POLARIZED_MAGNIA, BLINKLAMP);
+            addBefore(event, CRYING_OBSIDIAN, POLARIZED_MAGNIA, MAGNIA_RADIO, BLINKLAMP);
             addBefore(event, ANVIL, VOID_CAMPFIRE);
             addBefore(event, CHEST, VEILED_SIGN_ITEM, VEILED_HANGING_SIGN_ITEM, CELESTIAL_SIGN_ITEM, CELESTIAL_HANGING_SIGN_ITEM, MURUBLIGHT_SIGN_ITEM, MURUBLIGHT_HANGING_SIGN_ITEM);
             event.insertBefore(INFESTED_STONE.getDefaultInstance(), getEndVaultInstance(), PARENT_AND_SEARCH_TABS);
             event.insertBefore(SKELETON_SKULL.getDefaultInstance(), getEndCityBannerInstance(event.getParameters().holders().lookupOrThrow(Registries.BANNER_PATTERN)), PARENT_AND_SEARCH_TABS);
         } else if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
             addBefore(event, PISTON, BLINKLIGHT);
-            addAfter(event, CAULDRON, BLISTERED_MAGNIA, POLARIZED_MAGNIA, NEBULITE_BLOCK, ALLURING_MAGNIA, REPULSIVE_MAGNIA, FLANGER_BERRY);
+            addAfter(event, CAULDRON, BLISTERED_MAGNIA, POLARIZED_MAGNIA, MAGNIA_RADIO, NEBULITE_BLOCK, ALLURING_MAGNIA, REPULSIVE_MAGNIA, FLANGER_BERRY, PURUBERRY);
             addAfter(event, REDSTONE_LAMP, BLINKLAMP);
             addAfter(event, BIG_DRIPLEAF, ALLURING_MAGNIA_SPROUT, REPULSIVE_MAGNIA_SPROUT);
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
@@ -562,12 +617,12 @@ public class EnderscapeCreativeModeTab {
             addBefore(event, TURTLE_HELMET, SHADOLINE_HELMET, SHADOLINE_CHESTPLATE, SHADOLINE_LEGGINGS, SHADOLINE_BOOTS);
             addAfter(event, TURTLE_HELMET, DRIFT_LEGGINGS);
         } else if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
-            addBefore(event, CARROT, FLANGER_BERRY, MURUBLIGHT_BRACKET_ITEM);
+            addBefore(event, CARROT, FLANGER_BERRY, PURUBERRY, MURUBLIGHT_BRACKET_ITEM);
             addBefore(event, PUMPKIN_PIE, CHORUS_CAKE_ROLL_ITEM);
             addAfter(event, HONEY_BOTTLE, DRIFT_JELLY_BOTTLE);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             addBefore(event, SHULKER_SHELL, RUBBLE_CHITIN);
-            addBefore(event, ECHO_SHARD, DRIFT_JELLY_BOTTLE);
+            addBefore(event, ECHO_SHARD, RUSTLE_SILK, DRIFT_JELLY_BOTTLE);
             addBefore(event, EMERALD, RAW_SHADOLINE);
             addBefore(event, STICK, NEBULITE, SHADOLINE_INGOT);
             addBefore(event, IRON_INGOT, SHADOLINE_NUGGET);

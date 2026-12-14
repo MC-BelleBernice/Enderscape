@@ -12,6 +12,9 @@ public class EnderscapeBiomeTags {
     public static final TagKey<Biome> HAS_GATEWAYS = register("has_structure/gateways");
     public static final TagKey<Biome> HAS_MIRESTONE_RUINS = register("has_structure/mirestone_ruins");
     public static final TagKey<Biome> OVERRIDES_DEFAULT_AMBIENCE = register("enderscape/overrides_default_ambience");
+    public static final TagKey<Biome> DEEP_VOID_BIOMES = register("deep_void_biomes");
+    public static final TagKey<Biome> SKY_VOID_BIOMES = register("sky_void_biomes");
+    public static final TagKey<Biome> VOID_BIOMES = register("void_biomes");
 
     public static final TagKey<Biome> DOES_NOT_SPAWN_END_STONE_RUBBLEMITES = register("does_not_spawn_end_stone_rubblemites");
     public static final TagKey<Biome> DOES_NOT_SPAWN_KURODITE_RUBBLEMITES = register("does_not_spawn_kurodite_rubblemites");

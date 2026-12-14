@@ -3,6 +3,7 @@ package net.bunten.enderscape.item;
 import net.bunten.enderscape.Enderscape;
 import net.bunten.enderscape.EnderscapeConfig;
 import net.bunten.enderscape.item.component.FueledTool;
+import net.bunten.enderscape.item.component.LodestoneTeleportation;
 import net.bunten.enderscape.item.component.value.LodestoneTeleportationVisuals;
 import net.bunten.enderscape.network.ClientboundTransdimensionalTravelSoundPayload;
 import net.bunten.enderscape.registry.*;
@@ -51,8 +52,6 @@ import java.util.Optional;
 import java.util.Set;
 
 import static net.bunten.enderscape.item.component.FueledTool.useFuel;
-import static net.bunten.enderscape.registry.EnderscapeDataComponents.DISTANCE_TO_INCREASE;
-import static net.bunten.enderscape.registry.EnderscapeDataComponents.INCREASE_WITH_DISTANCE;
 import static net.minecraft.core.component.DataComponents.LODESTONE_TRACKER;
 
 public class LodestoneTeleporter extends EnchantableItem {
@@ -75,7 +74,7 @@ public class LodestoneTeleporter extends EnchantableItem {
         if (FueledTool.is(stack) && user != null) {
             if (tracker.dimension() != tracker.linkedDimension()) {
                 return FueledTool.maxFuel(stack);
-            } else if (stack.get(INCREASE_WITH_DISTANCE) == true) {
+            } else if (LodestoneTeleportation.get(stack).rules().increaseCostWithDistance()) {
                 return 1 + (distanceBetweenPoints(user.blockPosition(), tracker.linkedPos()) / getTotalDistanceForCostIncrease(context));
             } else {
                 return 1;
@@ -105,13 +104,16 @@ public class LodestoneTeleporter extends EnchantableItem {
         LodestoneTrackerContext tracker = LodestoneTrackerContext.of(context);
 
         boolean isLinked = isLinked(context.stack());
-        boolean exceedsCost = FueledTool.fuelExceedsCost(context);
+        boolean withinRange = isWithinRange(tracker);
         boolean sameDimension = isSameDimension(tracker, tracker.linkedDimension());
 
-        return isLinked && exceedsCost && (sameDimension || (isTransdimensionalAllowed(tracker) && isSameCoordinateScale(tracker)));
+        return isLinked && withinRange && (sameDimension || (isTransdimensionalAllowed(tracker) && isSameCoordinateScale(tracker)));
     }
 
     public static boolean isTransdimensionalAllowed(LodestoneTrackerContext tracker) {
+        if (!LodestoneTeleportation.get(tracker.stack()).rules().restrictTransdimensional()) {
+            return true;
+        }
         return allowsTransdimensionalByDefault || isTransdimensionalAdditionallyAllowed(tracker.stack(), tracker.user());
     }
 
@@ -124,8 +126,16 @@ public class LodestoneTeleporter extends EnchantableItem {
         return wasLinkedBefore(stack);
     }
 
+    @Override
     public Component getName(ItemStack stack) {
-        return Component.translatable("item.enderscape.lodestone_teleportation.linked_prefix", Component.translatable(stack.getItem().getDescriptionId()));
+        Component name = Component.translatable(stack.getItem().getDescriptionId());
+        if (isLinked(stack) && LodestoneTeleportation.get(stack).nameHasPrefix()) {
+            name = Component.translatable("item.enderscape.lodestone_teleportation.linked_prefix", name);
+        }
+        if (stack.has(EnderscapeDataComponents.DYE_COLOR)) {
+            name = Component.translatable("item.enderscape.dye_color.prefix_" + stack.get(EnderscapeDataComponents.DYE_COLOR).getSerializedName(), name);
+        }
+        return name;
     }
 
     @Override
@@ -137,7 +147,7 @@ public class LodestoneTeleporter extends EnchantableItem {
 
         if (FueledTool.is(stack) && state.is(Blocks.LODESTONE)) {
             writeData(stack, pos, context.getLevel().dimension());
-            level.playSound(null, pos, EnderscapeItemSounds.MIRROR_LINK.value(), SoundSource.PLAYERS, 1, 1);
+            level.playSound(null, pos, LodestoneTeleportation.get(stack).sounds().link().value(), SoundSource.PLAYERS, 1, 1);
             return InteractionResult.SUCCESS_NO_ITEM_USED;
         }
 
@@ -210,7 +220,20 @@ public class LodestoneTeleporter extends EnchantableItem {
         return context.dimension() == dimension;
     }
 
+    public static boolean isWithinRange(LodestoneTrackerContext context) {
+        ItemStack stack = context.stack();
+
+        if (FueledTool.is(stack) && isSameDimension(context, context.linkedDimension())) {
+            boolean withinMaxFuel = FueledTool.fuelCost(context) <= FueledTool.maxFuel(stack);
+            boolean withinRange = distanceBetweenPoints(context.user().blockPosition(), context.linkedPos()) <= getMaximumRange(context);
+            return withinMaxFuel && withinRange;
+        } else {
+            return true;
+        }
+    }
+
     private static void doPreTeleportEffects(LodestoneTrackerContext context, Vec3 priorVec3, boolean sameDimension) {
+        LodestoneTeleportation teleportation = LodestoneTeleportation.get(context.stack());
         LivingEntity user = context.user();
 
         user.stopRiding();
@@ -218,22 +241,25 @@ public class LodestoneTeleporter extends EnchantableItem {
 
         if (user instanceof ServerPlayer player) {
             if (user.isFallFlying()) player.stopFallFlying();
-            EnderscapeServerNetworking.sendLodestoneTeleportationInfoPayload(player, sameDimension, LodestoneTeleportationVisuals.DEFAULT);
+            EnderscapeServerNetworking.sendLodestoneTeleportationInfoPayload(player, sameDimension, teleportation.visuals());
         }
 
-        context.serverLevel().sendParticles(LodestoneTeleportationVisuals.DEFAULT_TELEPORT_OUT_PARTICLE, priorVec3.x, priorVec3.y + 0.5, priorVec3.z, 50, 0.5, 1, 0.5, 0.1);
+        context.serverLevel().sendParticles(teleportation.visuals().resolvedTeleportOut(), priorVec3.x, priorVec3.y + 0.5, priorVec3.z, 50, 0.5, 1, 0.5, 0.1);
     }
 
     private static void teleportToLocation(LodestoneTrackerContext context, BlockPos destination, boolean transdimensional) {
+        LodestoneTeleportation teleportation = LodestoneTeleportation.get(context.stack());
         ServerLevel level = context.linkedLevel();
         Vec3 pos = destination.getBottomCenter();
 
         LivingEntity user = context.user();
-        user.teleportTo(level, pos.x, pos.y, pos.z, Set.of(), 0, 0);
-        if (user instanceof ServerPlayer player && transdimensional) player.connection.send(new ClientboundTransdimensionalTravelSoundPayload(EnderscapeItemSounds.MIRROR_TRANSDIMENSIONAL_TRAVEL.value().getLocation()));
+        user.teleportTo(level, pos.x, pos.y, pos.z, Set.of(), user.getYRot(), user.getXRot());
+        if (user instanceof ServerPlayer player && transdimensional) {
+            player.connection.send(new ClientboundTransdimensionalTravelSoundPayload(teleportation.sounds().transdimensionalTravel().value().getLocation()));
+        }
 
-        level.sendParticles(LodestoneTeleportationVisuals.DEFAULT_TELEPORT_IN_PARTICLE, pos.x, pos.y + 0.5, pos.z, 50, 0.5, 1, 0.5, 0.1);
-        level.playSound(null, pos.x, pos.y, pos.z, EnderscapeItemSounds.MIRROR_TELEPORT, user.getSoundSource(), 0.65F, 1);
+        level.sendParticles(teleportation.visuals().resolvedTeleportIn(), pos.x, pos.y + 0.5, pos.z, 50, 0.5, 1, 0.5, 0.1);
+        level.playSound(null, pos.x, pos.y, pos.z, teleportation.sounds().teleportSuccess(), user.getSoundSource(), 0.65F, 1);
         level.gameEvent(GameEvent.TELEPORT, user.position(), GameEvent.Context.of(user));
     }
 
@@ -262,13 +288,23 @@ public class LodestoneTeleporter extends EnchantableItem {
     }
 
     public static int getTotalDistanceForCostIncrease(ItemStackContext context) {
+        return getMaximumRange(context) / FueledTool.maxFuel(context.stack());
+    }
+
+    public static int getMaximumRange(ItemStackContext context) {
         ItemStack stack = context.stack();
-        return (int) getAddedDistanceToIncreaseCost(context.stack(), context.user(), stack.get(DISTANCE_TO_INCREASE));
+        return (int) modifyMaximumRangeViaEnchantments(stack, context.user(), LodestoneTeleportation.get(stack).rules().maximumRange());
     }
 
     public static float getAddedDistanceToIncreaseCost(ItemStack stack, LivingEntity user, float distanceToIncreaseCost) {
         MutableFloat mutable = new MutableFloat(distanceToIncreaseCost);
         EnchantmentHelper.runIterationOnItem(stack, (holder, i) -> holder.value().modifyUnfilteredValue(EnderscapeEnchantmentEffectComponents.LODESTONE_TELEPORTATION_DISTANCE_TO_INCREASE_COST.get(), user.getRandom(), i, mutable));
+        return Math.max(0.0F, mutable.floatValue());
+    }
+
+    public static float modifyMaximumRangeViaEnchantments(ItemStack stack, LivingEntity user, float original) {
+        MutableFloat mutable = new MutableFloat(original);
+        EnchantmentHelper.runIterationOnItem(stack, (holder, i) -> holder.value().modifyUnfilteredValue(EnderscapeEnchantmentEffectComponents.LODESTONE_TELEPORTATION_MAXIMUM_RANGE.get(), user.getRandom(), i, mutable));
         return Math.max(0.0F, mutable.floatValue());
     }
 
@@ -307,7 +343,7 @@ public class LodestoneTeleporter extends EnchantableItem {
                 }
 
                 if (config.mirrorTooltipDisplayDistance) {
-                    float step = stack.get(DISTANCE_TO_INCREASE) / 2.0F;
+                    float step = FueledTool.is(stack) ? getTotalDistanceForCostIncrease(context) / 2.0F : 250.0F;
                     int roundedDistance = (int) (Math.round(distanceBetweenPoints(user, linkedPos) / step) * step);
 
                     MutableComponent approximate = tooltip("distance.approximate_value", roundedDistance).withStyle(valueColor);
@@ -328,6 +364,17 @@ public class LodestoneTeleporter extends EnchantableItem {
                 list.add(tooltip("unshifted").withStyle(headerColor));
             }
         }
+
+        if (!list.contains(Component.empty())) {
+            list.add(Component.empty());
+        }
+        list.add(Component.translatable("item.modifiers.hand").withStyle(ChatFormatting.GRAY));
+
+        int maximumRangeValue = client.player != null
+                ? getMaximumRange(context)
+                : LodestoneTeleportation.get(stack).rules().maximumRange();
+        MutableComponent maximumRange = tooltip("distance.value", maximumRangeValue);
+        list.add(CommonComponents.space().append(tooltip("maximum_range", maximumRange)).withStyle(ChatFormatting.DARK_GREEN));
     }
 
     private static MutableComponent tooltip(String name, Object... objects) {

@@ -11,6 +11,7 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
@@ -23,17 +24,25 @@ public class NebuliteOreBlock extends DropExperienceBlock {
     public static void makeParticles(int amount, int range, Level world, BlockPos pos, RandomSource random) {
         for (int i = 0; i < amount; i++) {
             BlockPos pos2 = BlockUtil.random(pos, random, range, range, range);
-            if (world.getBlockState(pos2).isCollisionShapeFullBlock(world, pos2)) return;
-            float xs = (pos.getX() - pos2.getX()) * 0.04F;
-            float ys = (pos.getY() - pos2.getY()) * 0.04F;
-            float zs = (pos.getZ() - pos2.getZ()) * 0.04F;
-            world.addParticle(EnderscapeParticles.NEBULITE_ORE.get(), pos2.getX() + random.nextDouble(), pos2.getY() + random.nextDouble(), pos2.getZ() + random.nextDouble(), xs, ys, zs);
+            if (world.getBlockState(pos2).isCollisionShapeFullBlock(world, pos2)) {
+                return;
+            }
+
+            Vec3 center = Vec3.atCenterOf(pos);
+            Vec3 other = Vec3.atCenterOf(pos2);
+            double factor = 0.04F;
+            double xs = (center.x() - other.x()) * factor;
+            double ys = (center.y() - other.y()) * factor;
+            double zs = (center.z() - other.z()) * factor;
+            world.addParticle(EnderscapeParticles.NEBULITE_ORE.get(), other.x(), other.y(), other.z(), xs, ys, zs);
         }
     }
 
     @Override
     public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
-        EnderscapeServerNetworking.sendNebuliteOreSoundPayload(world, pos);
+        if (random.nextFloat() <= 0.5F) {
+            EnderscapeServerNetworking.sendNebuliteOreSoundPayload(world, pos);
+        }
     }
 
     @OnlyIn(Dist.CLIENT)

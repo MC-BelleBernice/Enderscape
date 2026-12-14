@@ -90,6 +90,10 @@ public class EnderscapeModifications {
             ((FireBlock) Blocks.FIRE).setFlammable(FLANGER_BERRY_FLOWER.get(), 60, 100);
             ((FireBlock) Blocks.FIRE).setFlammable(UNRIPE_FLANGER_BERRY_BLOCK.get(), 60, 100);
             ((FireBlock) Blocks.FIRE).setFlammable(RIPE_FLANGER_BERRY_BLOCK.get(), 60, 100);
+            ((FireBlock) Blocks.FIRE).setFlammable(PURUBERRY_VINE.get(), 60, 100);
+            ((FireBlock) Blocks.FIRE).setFlammable(PURUBERRY_FLOWER.get(), 60, 100);
+            ((FireBlock) Blocks.FIRE).setFlammable(UNRIPE_PURUBERRY_BLOCK.get(), 60, 100);
+            ((FireBlock) Blocks.FIRE).setFlammable(RIPE_PURUBERRY_BLOCK.get(), 60, 100);
             ((FireBlock) Blocks.FIRE).setFlammable(CELESTIAL_CHANTERELLE.get(), 60, 100);
             ((FireBlock) Blocks.FIRE).setFlammable(MURUBLIGHT_CHANTERELLE.get(), 60, 100);
 

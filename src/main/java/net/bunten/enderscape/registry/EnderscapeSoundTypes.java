@@ -36,10 +36,14 @@ public class EnderscapeSoundTypes {
     public static final SoundType END_STONE = registerSoundType("end_stone", 1, 1.3F);
     public static final SoundType END_STONE_BRICKS = registerSoundType("end_stone_bricks", 1, 1);
     public static final SoundType END_VAULT = registerSoundType("end_vault", 1, 1.2F);
+    public static final SoundType END_HAVEN_CORE = registerSoundType("end_haven_core", 1, 1.2F);
     public static final SoundType ETCHED_MAGNIA = registerSoundType("etched_magnia", 1, 1.2F);
     public static final SoundType FLANGER_BERRY_BLOCK = registerSoundType("flanger_berry_block", 1, 1.2F);
     public static final SoundType FLANGER_BERRY_VINE = registerSoundType("flanger_berry_vine", 1, 0.9F);
     public static final SoundType FLANGER_FLOWER = registerSoundType("flanger_flower", 1, 0.9F);
+    public static final SoundType PURUBERRY_BLOCK = registerSoundType("puruberry_block", 1, 1.2F);
+    public static final SoundType PURUBERRY_VINE = registerSoundType("puruberry_vine", 1, 0.9F);
+    public static final SoundType PURUBERRY_FLOWER = registerSoundType("puruberry_flower", 1, 0.9F);
     public static final SoundType KURODITE = registerSoundType("kurodite", 1, 1.0F);
     public static final SoundType KURODITE_BRICKS = registerSoundType("kurodite_bricks", 1, 1.0F);
     public static final SoundType MAGNIA_RADIO = registerSoundType("magnia_radio", 1, 1.2F);

@@ -61,7 +61,7 @@ public class EnderscapeItems {
             .add(Attributes.ARMOR, new AttributeModifier(Enderscape.id("drift_leggings_armor"), 4, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.LEGS)
             .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(Enderscape.id("drift_leggings_armor_toughness"), 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.LEGS)
             .add(Attributes.MOVEMENT_SPEED, new AttributeModifier(Enderscape.id("drift_leggings_movement_speed"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.LEGS)
-            .add(Attributes.SAFE_FALL_DISTANCE, new AttributeModifier(Enderscape.id("drift_leggings_safe_fall_distance"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.LEGS)
+            .add(Attributes.SAFE_FALL_DISTANCE, new AttributeModifier(Enderscape.id("drift_leggings_safe_fall_distance"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.LEGS)
             .add(Attributes.GRAVITY, new AttributeModifier(Enderscape.id("drift_leggings_gravity"), -0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.LEGS)
             .build();
 
@@ -125,6 +125,13 @@ public class EnderscapeItems {
     public static final Supplier<Item> RUSTLE_SPAWN_EGG = registerSpawnEgg(EnderscapeEntities.RUSTLE, 15131119, 11905990);
 
     public static final Supplier<Item> RUSTLE_BUCKET = registerItem("rustle_bucket", RustleBucketItem::new, new Item.Properties().stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY));
+    public static final Supplier<Item> RUSTLE_SILK = registerItem("rustle_silk", RustleSilkItem::new, new Item.Properties());
+
+    public static final Supplier<Item> VOID_LACHRYMA_BUCKET = registerItem(
+            "void_lachryma_bucket",
+            properties -> new BucketItem(EnderscapeFluids.VOID_LACHRYMA_SOURCE.get(), properties),
+            new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)
+    );
 
     public static final Supplier<Item> VEILED_HANGING_SIGN_ITEM = registerItem("veiled_hanging_sign", properties -> new HangingSignItem(EnderscapeBlocks.VEILED_HANGING_SIGN.get(), EnderscapeBlocks.VEILED_WALL_HANGING_SIGN.get(), properties), new Properties().stacksTo(16));
     public static final Supplier<Item> VEILED_SIGN_ITEM = registerItem("veiled_sign", properties -> new SignItem(properties, EnderscapeBlocks.VEILED_SIGN.get(), EnderscapeBlocks.VEILED_WALL_SIGN.get()), new Properties().stacksTo(16));
@@ -143,6 +150,7 @@ public class EnderscapeItems {
     );
 
     public static final Supplier<Item> FLANGER_BERRY = registerItem("flanger_berry", properties -> new ItemNameBlockItem(EnderscapeBlocks.FLANGER_BERRY_VINE.get(), properties), new Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(1.2F).build()));
+    public static final Supplier<Item> PURUBERRY = registerItem("puruberry", properties -> new ItemNameBlockItem(EnderscapeBlocks.PURUBERRY_VINE.get(), properties), new Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(1.0F).alwaysEdible().effect(() -> new MobEffectInstance(EnderscapeMobEffects.VOID_PURIFICATION, 15 * 20), 1.0F).build()));
     public static final Supplier<Item> MURUBLIGHT_BRACKET_ITEM = registerItem("murublight_bracket", properties -> new BlockItem(EnderscapeBlocks.MURUBLIGHT_BRACKET.get(), properties), new Properties().food(new FoodProperties.Builder().alwaysEdible().nutrition(4).saturationModifier(0.3F).effect(new MobEffectInstance(MobEffects.POISON, 200), 1.0F).build()));
 
     public static final Supplier<Item> VOID_TORCH_ITEM = registerItem("void_torch", properties -> new StandingAndWallBlockItem(EnderscapeBlocks.VOID_TORCH.get(), EnderscapeBlocks.VOID_WALL_TORCH.get(), properties, Direction.DOWN), new Properties());
@@ -155,6 +163,7 @@ public class EnderscapeItems {
     public static final Supplier<Item> SHADOLINE_INGOT = registerItem("shadoline_ingot");
     public static final Supplier<Item> SHADOLINE_NUGGET = registerItem("shadoline_nugget");
 
+    /** 3.0.7 uses {@code .useCooldown(3)}; 1.21.1 has no Properties.useCooldown — see {@link net.bunten.enderscape.item.RubbleShieldItem}. */
     public static final Properties RUBBLE_SHIELD_PROPERTIES = new Properties()
             .component(EnderscapeDataComponents.DASH_JUMP, DashJump.DEFAULT)
             .durability(336);
@@ -198,6 +207,7 @@ public class EnderscapeItems {
             )
             .component(EnderscapeDataComponents.THRESHOLD_COUNTER, ThresholdCounter.of(4))
             .component(EnderscapeDataComponents.BACKSTAB_ANGLE, EnderscapeAttributes.DEFAULT_BACKSTAB_ANGLE)
+            .component(EnderscapeDataComponents.STUN_ATTACK, StunAttack.DEFAULT)
             .component(
                     EnderscapeDataComponents.FUELED_TOOL,
                     FueledTool.Builder.create(5).fuelDisplay(
@@ -230,6 +240,7 @@ public class EnderscapeItems {
             .component(EnderscapeDataComponents.FUELED_TOOL, FueledTool.Builder.create(5).fuelDisplay(FuelDisplay.Builder.create().hud(FuelHud.DEFAULT)).build())
             .component(EnderscapeDataComponents.INCREASE_WITH_DISTANCE, true)
             .component(EnderscapeDataComponents.DISTANCE_TO_INCREASE, 500)
+            .component(EnderscapeDataComponents.LODESTONE_TELEPORTATION, LodestoneTeleportation.DEFAULT)
             .rarity(Rarity.RARE)
     );
 

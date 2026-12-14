@@ -1,8 +1,10 @@
 package net.bunten.enderscape.effect;
 
 import net.bunten.enderscape.manager.VoidManager;
+import net.bunten.enderscape.network.ClientboundHealthVoidPurifySoundPayload;
 import net.bunten.enderscape.registry.EnderscapeDamageTypes;
 import net.bunten.enderscape.registry.tag.EnderscapeEntityTags;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,6 +31,9 @@ public class VoidPurificationEffect extends MobEffect {
 
         if (VoidManager.hasVoidedHealth(entity)) {
             VoidManager.modifyVoidedHealth(entity, value -> value - 2);
+            if (entity instanceof ServerPlayer player) {
+                player.connection.send(new ClientboundHealthVoidPurifySoundPayload());
+            }
         } else if (entity.getType().is(EnderscapeEntityTags.HEALED_BY_VOID_PURIFICATION)) {
             entity.heal(1);
         }

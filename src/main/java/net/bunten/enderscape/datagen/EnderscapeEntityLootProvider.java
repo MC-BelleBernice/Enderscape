@@ -94,7 +94,7 @@ public class EnderscapeEntityLootProvider implements LootTableSubProvider {
                         .withPool(
                                 LootPool.lootPool()
                                         .setRolls(ConstantValue.exactly(1))
-                                        .add(LootItem.lootTableItem(Items.STRING).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
+                                        .add(LootItem.lootTableItem(EnderscapeItems.RUSTLE_SILK.get()).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
                         )
         );
 

@@ -1807,6 +1807,50 @@
         ],
         "subtitle": "subtitles.block.generic.footsteps"
     },
+    "block.bulb_flower.activate": {
+        "sounds": [
+            { "name": "enderscape:block/bulb_flower/activate1" },
+            { "name": "enderscape:block/bulb_flower/activate2" },
+            { "name": "enderscape:block/bulb_flower/activate3" }
+        ],
+        "subtitle": "subtitles.enderscape.bulb_flower.activate"
+    },
+    "block.bulb_flower.charge": {
+        "sounds": [
+            { "name": "enderscape:block/bulb_flower/charge1" },
+            { "name": "enderscape:block/bulb_flower/charge2" }
+        ],
+        "subtitle": "subtitles.enderscape.bulb_flower.charge"
+    },
+    "block.bulb_flower.deactivate": {
+        "sounds": [
+            { "name": "enderscape:block/bulb_flower/deactivate1", "volume": 0.65 },
+            { "name": "enderscape:block/bulb_flower/deactivate2", "volume": 0.65 },
+            { "name": "enderscape:block/bulb_flower/deactivate3", "volume": 0.65 }
+        ],
+        "subtitle": "subtitles.enderscape.bulb_flower.deactivate"
+    },
+    "block.bulb_flower.spark": {
+        "sounds": [
+            { "name": "enderscape:block/bulb_flower/spark_a", "volume": 0.3, "weight": 2 },
+            { "name": "enderscape:block/bulb_flower/spark_b", "volume": 0.3, "weight": 2 },
+            { "name": "enderscape:block/bulb_flower/spark_c", "volume": 0.3, "weight": 5 },
+            { "name": "enderscape:block/bulb_flower/spark_d", "volume": 0.3, "weight": 2 },
+            { "name": "enderscape:block/bulb_flower/spark_e", "volume": 0.3, "weight": 5 },
+            { "name": "enderscape:block/bulb_flower/spark_f", "volume": 0.3, "weight": 2 },
+            { "name": "enderscape:block/bulb_flower/spark_g", "volume": 0.3, "weight": 5 }
+        ],
+        "subtitle": "subtitles.enderscape.bulb_flower.spark"
+    },
+    "block.bulb_lantern.spark": {
+        "sounds": [
+            {
+                "name": "enderscape:block.bulb_flower.spark",
+                "type": "event"
+            }
+        ],
+        "subtitle": "subtitles.enderscape.bulb_lantern.spark"
+    },
     "block.bulb_lantern.break": {
         "sounds": [
             {
@@ -4052,6 +4096,76 @@
         ],
         "subtitle": "subtitles.block.generic.footsteps"
     },
+    "block.end_haven_core.activate": {
+        "sounds": [
+            "enderscape:block/end_haven_core/activate1",
+            "enderscape:block/end_haven_core/activate2"
+        ],
+        "subtitle": "subtitles.enderscape.end_haven_core.activate"
+    },
+    "block.end_haven_core.ambient": {
+        "sounds": [],
+        "subtitle": "subtitles.enderscape.end_haven_core.ambient"
+    },
+    "block.end_haven_core.break": {
+        "sounds": [
+            "enderscape:block/end_vault/break1",
+            "enderscape:block/end_vault/break2",
+            "enderscape:block/end_vault/break3",
+            "enderscape:block/end_vault/break4"
+        ],
+        "subtitle": "subtitles.block.generic.break"
+    },
+    "block.end_haven_core.fall": {
+        "sounds": [
+            "enderscape:block/end_vault/step1",
+            "enderscape:block/end_vault/step2",
+            "enderscape:block/end_vault/step3",
+            "enderscape:block/end_vault/step4",
+            "enderscape:block/end_vault/step5",
+            "enderscape:block/end_vault/step6"
+        ],
+        "subtitle": "subtitles.block.generic.fall"
+    },
+    "block.end_haven_core.hit": {
+        "sounds": [
+            "enderscape:block/end_vault/step1",
+            "enderscape:block/end_vault/step2",
+            "enderscape:block/end_vault/step3",
+            "enderscape:block/end_vault/step4",
+            "enderscape:block/end_vault/step5",
+            "enderscape:block/end_vault/step6"
+        ],
+        "subtitle": "subtitles.block.generic.hit"
+    },
+    "block.end_haven_core.place": {
+        "sounds": [
+            "enderscape:block/end_vault/place1",
+            "enderscape:block/end_vault/place2",
+            "enderscape:block/end_vault/place3",
+            "enderscape:block/end_vault/place4"
+        ],
+        "subtitle": "subtitles.block.generic.place"
+    },
+    "block.end_haven_core.set_spawn": {
+        "sounds": [
+            "enderscape:block/end_haven_core/set_spawn1",
+            "enderscape:block/end_haven_core/set_spawn2",
+            "enderscape:block/end_haven_core/set_spawn3"
+        ],
+        "subtitle": "subtitles.enderscape.end_haven_core.set_spawn"
+    },
+    "block.end_haven_core.step": {
+        "sounds": [
+            "enderscape:block/end_vault/step1",
+            "enderscape:block/end_vault/step2",
+            "enderscape:block/end_vault/step3",
+            "enderscape:block/end_vault/step4",
+            "enderscape:block/end_vault/step5",
+            "enderscape:block/end_vault/step6"
+        ],
+        "subtitle": "subtitles.block.generic.footsteps"
+    },
     "block.etched_magnia.break": {
         "sounds": [
             {
@@ -4303,6 +4417,180 @@
         ],
         "subtitle": "subtitles.block.generic.footsteps"
     },
+    "block.puruberry_block.break": {
+      "sounds": [
+        {
+          "name": "enderscape:block/puruberry_block/break1",
+          "pitch": 1.2,
+          "volume": 0.4
+        },
+        {
+          "name": "enderscape:block/puruberry_block/break2",
+          "pitch": 1.2,
+          "volume": 0.4
+        },
+        {
+          "name": "enderscape:block/puruberry_block/break3",
+          "pitch": 1.2,
+          "volume": 0.4
+        },
+        {
+          "name": "enderscape:block/puruberry_block/break4",
+          "pitch": 1.2,
+          "volume": 0.4
+        }
+      ],
+      "subtitle": "subtitles.block.generic.break"
+    },
+    "block.puruberry_block.fall": {
+      "sounds": [
+        {
+          "name": "enderscape:block.puruberry_block.place",
+          "type": "event"
+        }
+      ]
+    },
+    "block.puruberry_block.hit": {
+      "sounds": [
+        {
+          "name": "enderscape:block.puruberry_block.step",
+          "type": "event"
+        }
+      ],
+      "subtitle": "subtitles.block.generic.hit"
+    },
+    "block.puruberry_block.place": {
+      "sounds": [
+        {
+          "name": "enderscape:block/puruberry_block/place1",
+          "volume": 0.9
+        },
+        {
+          "name": "enderscape:block/puruberry_block/place2",
+          "volume": 0.9
+        },
+        {
+          "name": "enderscape:block/puruberry_block/place3",
+          "volume": 0.9
+        },
+        {
+          "name": "enderscape:block/puruberry_block/place4",
+          "volume": 0.9
+        }
+      ],
+      "subtitle": "subtitles.block.generic.place"
+    },
+    "block.puruberry_block.step": {
+      "sounds": [
+        {
+          "name": "enderscape:block/puruberry_block/step1",
+          "volume": 0.65
+        },
+        {
+          "name": "enderscape:block/puruberry_block/step2",
+          "volume": 0.65
+        },
+        {
+          "name": "enderscape:block/puruberry_block/step3",
+          "volume": 0.65
+        },
+        {
+          "name": "enderscape:block/puruberry_block/step4",
+          "volume": 0.65
+        }
+      ],
+      "subtitle": "subtitles.block.generic.footsteps"
+    },
+    "block.puruberry_flower.break": {
+      "sounds": [
+        {
+          "name": "enderscape:block.puruberry_vine.break",
+          "type": "event"
+        }
+      ],
+      "subtitle": "subtitles.block.generic.break"
+    },
+    "block.puruberry_flower.fall": {
+      "sounds": [
+        {
+          "name": "enderscape:block.puruberry_vine.fall",
+          "type": "event"
+        }
+      ]
+    },
+    "block.puruberry_flower.hit": {
+      "sounds": [
+        {
+          "name": "enderscape:block.puruberry_vine.hit",
+          "type": "event"
+        }
+      ],
+      "subtitle": "subtitles.block.generic.hit"
+    },
+    "block.puruberry_flower.place": {
+      "sounds": [
+        {
+          "name": "enderscape:block.puruberry_vine.place",
+          "type": "event"
+        }
+      ],
+      "subtitle": "subtitles.block.generic.place"
+    },
+    "block.puruberry_flower.step": {
+      "sounds": [
+        {
+          "name": "enderscape:block.puruberry_vine.step",
+          "type": "event"
+        }
+      ],
+      "subtitle": "subtitles.block.generic.footsteps"
+    },
+    "block.puruberry_vine.break": {
+      "sounds": [
+        {
+          "name": "enderscape:block.puruberry_vine.place",
+          "type": "event"
+        }
+      ],
+      "subtitle": "subtitles.block.generic.break"
+    },
+    "block.puruberry_vine.fall": {
+      "sounds": [
+        {
+          "name": "enderscape:block.puruberry_vine.step",
+          "type": "event"
+        }
+      ]
+    },
+    "block.puruberry_vine.hit": {
+      "sounds": [
+        {
+          "name": "enderscape:block.puruberry_vine.break",
+          "type": "event"
+        }
+      ],
+      "subtitle": "subtitles.block.generic.hit"
+    },
+    "block.puruberry_vine.place": {
+      "sounds": [
+        "block/cave_vines/break1",
+        "block/cave_vines/break2",
+        "block/cave_vines/break3",
+        "block/cave_vines/break4",
+        "block/cave_vines/break5"
+      ],
+      "subtitle": "subtitles.block.generic.place"
+    },
+    "block.puruberry_vine.step": {
+      "sounds": [
+        "block/vine/climb1",
+        "block/vine/climb2",
+        "block/vine/climb3",
+        "block/vine/climb4",
+        "block/vine/climb5"
+      ],
+      "subtitle": "subtitles.block.generic.footsteps"
+    },
     "block.kurodite.break": {
         "sounds": [
             {
@@ -4462,7 +4750,8 @@
                 "type": "event",
                 "volume": 0.25
             }
-        ]
+        ],
+        "subtitle": "subtitles.enderscape.magnia_radio.ambient"
     },
     "block.magnia_radio.break": {
         "sounds": [
@@ -7201,6 +7490,43 @@
         ],
         "subtitle": "subtitles.block.generic.footsteps"
     },
+    "block.void_fire.ambient": {
+        "sounds": [
+            {
+                "name": "minecraft:block.fire.ambient",
+                "pitch": 0.5,
+                "type": "event",
+                "volume": 1.25
+            }
+        ],
+        "subtitle": "subtitles.enderscape.void_fire.ambient"
+    },
+    "block.void_lachryma.ambient": {
+        "sounds": [
+            {
+                "name": "enderscape:block/void_lachryma/ambient",
+                "volume": 0.4
+            }
+        ],
+        "subtitle": "subtitles.enderscape.void_lachryma.ambient"
+    },
+    "block.void_lachryma.freeze_water": {
+        "sounds": [
+            {
+                "name": "enderscape:block/void_lachryma/freeze1"
+            },
+            {
+                "name": "enderscape:block/void_lachryma/freeze2"
+            },
+            {
+                "name": "enderscape:block/void_lachryma/freeze3"
+            },
+            {
+                "name": "enderscape:block/void_lachryma/freeze4"
+            }
+        ],
+        "subtitle": "subtitles.enderscape.void_lachryma.freeze_water"
+    },
     "block.void_shale.break": {
         "sounds": [
             {
@@ -7718,6 +8044,35 @@
         ],
         "subtitle": "subtitles.entity.endermite.hurt"
     },
+    "entity.player.hurt_void": {
+        "sounds": [
+            {
+                "name": "enderscape:entity/player/void_hurt1",
+                "pitch": 1,
+                "volume": 1
+            },
+            {
+                "name": "enderscape:entity/player/void_hurt2",
+                "pitch": 1,
+                "volume": 1
+            },
+            {
+                "name": "enderscape:entity/player/void_hurt3",
+                "pitch": 1,
+                "volume": 1
+            }
+        ],
+        "subtitle": "subtitles.enderscape.player.void_hurt"
+    },
+    "entity.player.voided_loop": {
+        "sounds": [
+            {
+                "name": "enderscape:entity/player/voided_loop",
+                "volume": 0.15
+            }
+        ],
+        "subtitle": "subtitles.enderscape.player.voided_loop"
+    },
     "entity.rubblemite.ambient": {
         "sounds": [
             {
@@ -7971,6 +8326,82 @@
         ],
         "subtitle": "subtitles.rustle.slumber"
     },
+    "entity.rustle.spit": {
+        "sounds": [
+            {
+                "name": "enderscape:entity/rustle/spit",
+                "volume": 1.25
+            }
+        ],
+        "subtitle": "subtitles.enderscape.rustle.spit"
+    },
+    "entity.rustle.spit.music_disc_bliss": {
+        "sounds": [
+            {
+                "name": "enderscape:entity/rustle/spit_music_disc_bliss",
+                "volume": 1.25
+            }
+        ],
+        "subtitle": "subtitles.enderscape.rustle.spit"
+    },
+    "entity.rustle.swallow": {
+        "sounds": [
+            {
+                "name": "enderscape:entity/rustle/swallow1",
+                "volume": 0.25
+            },
+            {
+                "name": "enderscape:entity/rustle/swallow2",
+                "volume": 0.25
+            }
+        ],
+        "subtitle": "subtitles.enderscape.rustle.swallow"
+    },
+    "entity.rustle.swell": {
+        "sounds": [
+            {
+                "name": "enderscape:entity/rustle/swell1"
+            },
+            {
+                "name": "enderscape:entity/rustle/swell2"
+            },
+            {
+                "name": "enderscape:entity/rustle/swell3"
+            }
+        ],
+        "subtitle": "subtitles.enderscape.rustle.swell"
+    },
+    "entity.rustle.swell_fast": {
+        "sounds": [
+            {
+                "name": "enderscape:entity/rustle/swell_fast1"
+            },
+            {
+                "name": "enderscape:entity/rustle/swell_fast2"
+            },
+            {
+                "name": "enderscape:entity/rustle/swell_fast3"
+            }
+        ],
+        "subtitle": "subtitles.enderscape.rustle.swell"
+    },
+    "entity.rustle.swell_long": {
+        "sounds": [
+            {
+                "name": "enderscape:entity/rustle/swell_long1",
+                "volume": 0.35
+            },
+            {
+                "name": "enderscape:entity/rustle/swell_long2",
+                "volume": 0.35
+            },
+            {
+                "name": "enderscape:entity/rustle/swell_long3",
+                "volume": 0.35
+            }
+        ],
+        "subtitle": "subtitles.enderscape.rustle.swell"
+    },
     "entity.rustle.step": {
         "sounds": [
             {
@@ -8009,6 +8440,16 @@
                 "volume": 0.15
             }
         ]
+    },
+    "entity.item.void_lachryma_corruption": {
+        "sounds": [
+            {
+                "name": "enderscape:block/celestial_chanterelle/corrupt",
+                "pitch": 1.2,
+                "volume": 0.5
+            }
+        ],
+        "subtitle": "subtitles.enderscape.item.void_lachryma_corruption"
     },
     "event.mob_effect.low_gravity": {
         "sounds": [
@@ -8192,6 +8633,52 @@
             "enderscape:item/dagger/stun4"
         ],
         "subtitle": "subtitles.dagger.stun"
+    },
+    "item.dagger.stun_miss": {
+        "sounds": [
+            {
+                "name": "enderscape:item/dagger/stun_miss1",
+                "pitch": 1.2,
+                "volume": 0.5
+            },
+            {
+                "name": "enderscape:item/dagger/stun_miss2",
+                "pitch": 1.2,
+                "volume": 0.5
+            },
+            {
+                "name": "enderscape:item/dagger/stun_miss3",
+                "pitch": 1.2,
+                "volume": 0.5
+            },
+            {
+                "name": "enderscape:item/dagger/stun_miss4",
+                "pitch": 1.2,
+                "volume": 0.5
+            }
+        ],
+        "subtitle": "subtitles.enderscape.dagger.stun_miss"
+    },
+    "item.dagger.stun_burst": {
+        "sounds": [
+            {
+                "name": "enderscape:item/dagger/stun_burst1",
+                "pitch": 0.9
+            },
+            {
+                "name": "enderscape:item/dagger/stun_burst2",
+                "pitch": 0.9
+            },
+            {
+                "name": "enderscape:item/dagger/stun_burst3",
+                "pitch": 0.9
+            },
+            {
+                "name": "enderscape:item/dagger/stun_burst4",
+                "pitch": 0.9
+            }
+        ],
+        "subtitle": "subtitles.enderscape.dagger.stun_burst"
     },
     "item.drift_jelly_bottle.drink": {
         "sounds": [
@@ -8428,6 +8915,26 @@
             }
         ],
         "subtitle": "subtitles.entity.ender_pearl.throw"
+    },
+    "item.generic.void_purify": {
+        "sounds": [
+            {
+                "name": "enderscape:item/generic/void_purify1",
+                "pitch": 0.8,
+                "volume": 1
+            },
+            {
+                "name": "enderscape:item/generic/void_purify2",
+                "pitch": 0.8,
+                "volume": 1
+            },
+            {
+                "name": "enderscape:item/generic/void_purify3",
+                "pitch": 0.8,
+                "volume": 1
+            }
+        ],
+        "subtitle": "subtitles.enderscape.generic.void_purify"
     },
     "item.magnia_attractor.move": {
         "sounds": [
@@ -8697,6 +9204,15 @@
         ],
         "subtitle": "subtitles.rustle_bucket.fill"
     },
+    "item.rustle_silk.use": {
+        "sounds": [
+            {
+                "name": "enderscape:block.wisp_growth.place",
+                "type": "event"
+            }
+        ],
+        "subtitle": "subtitles.enderscape.rustle_silk.use"
+    },
     "item.shadoline_armor.equip": {
         "sounds": [
             {
@@ -8799,6 +9315,44 @@
         ],
         "subtitle": "subtitles.item.armor.equip"
     },
+    "item.totem_of_undying.voided": {
+        "sounds": [
+            "enderscape:item/totem_of_undying/voided"
+        ],
+        "subtitle": "subtitles.enderscape.totem_of_undying.voided"
+    },
+    "ui.health.outer_void_death": {
+        "sounds": [
+            { "name": "enderscape:ui/health/outer_void_death1", "volume": 0.6 },
+            { "name": "enderscape:ui/health/outer_void_death2", "volume": 0.6 },
+            { "name": "enderscape:ui/health/outer_void_death3", "volume": 0.6 }
+        ]
+    },
+    "ui.health.outer_void_warning": {
+        "sounds": [
+            { "name": "enderscape:ui/health/outer_void_warning1", "volume": 0.6 },
+            { "name": "enderscape:ui/health/outer_void_warning2", "volume": 0.6 },
+            { "name": "enderscape:ui/health/outer_void_warning3", "volume": 0.6 }
+        ],
+        "subtitle": "subtitles.enderscape.health.outer_void_warning"
+    },
+    "ui.health.void_purify": {
+        "sounds": [
+            { "name": "enderscape:ui/health/void_purify1", "volume": 0.6 },
+            { "name": "enderscape:ui/health/void_purify2", "volume": 0.6 },
+            { "name": "enderscape:ui/health/void_purify3", "volume": 0.6 }
+        ],
+        "subtitle": "subtitles.enderscape.health.void_purify"
+    },
+    "ui.rubble_shield.cooldown_over": {
+        "sounds": [
+            {
+                "name": "enderscape:ui/rubble_shield/cooldown_over",
+                "volume": 0.85
+            }
+        ],
+        "subtitle": "subtitles.rubble_shield.cooldown_over"
+    },
     "item.trident.warp": {
         "sounds": [
             {
@@ -8810,6 +9364,32 @@
                 "volume": 0.9
             }
         ]
+    },
+    "item.void_lachryma_bucket.empty": {
+        "sounds": [
+            {
+                "name": "enderscape:item/void_lachryma_bucket/empty1",
+                "volume": 0.65
+            },
+            {
+                "name": "enderscape:item/void_lachryma_bucket/empty2",
+                "volume": 0.65
+            }
+        ],
+        "subtitle": "subtitles.item.bucket.empty"
+    },
+    "item.void_lachryma_bucket.fill": {
+        "sounds": [
+            {
+                "name": "enderscape:item/void_lachryma_bucket/fill1",
+                "volume": 0.65
+            },
+            {
+                "name": "enderscape:item/void_lachryma_bucket/fill2",
+                "volume": 0.65
+            }
+        ],
+        "subtitle": "subtitles.item.bucket.fill"
     },
     "music.enderscape.biome.celestial_grove": {
         "sounds": [
@@ -8895,6 +9475,11 @@
                 "weight": 1
             },
             {
+                "name": "enderscape:music/biome/veiled_woodlands/lullaby",
+                "stream": true,
+                "weight": 5
+            },
+            {
                 "name": "enderscape:music/biome/veiled_woodlands/respite",
                 "stream": true,
                 "weight": 5
@@ -8953,6 +9538,14 @@
             }
         ]
     },
+    "magnia_radio.fallback": {
+        "sounds": [
+            {
+                "name": "enderscape:music/magnia_radio/fallback",
+                "stream": true
+            }
+        ]
+    },
     "music_disc.bliss": {
         "sounds": [
             {
@@ -8976,5 +9569,91 @@
                 "stream": true
             }
         ]
+    },
+    "entity.generic.void_corruption.ambient": {
+        "sounds": [
+            {
+                "name": "enderscape:entity/generic/void_corruption/ambient1",
+                "pitch": 0.8,
+                "volume": 0.75
+            },
+            {
+                "name": "enderscape:entity/generic/void_corruption/ambient2",
+                "pitch": 0.8,
+                "volume": 0.75
+            },
+            {
+                "name": "enderscape:entity/generic/void_corruption/ambient1",
+                "pitch": 0.9,
+                "volume": 0.75
+            },
+            {
+                "name": "enderscape:entity/generic/void_corruption/ambient2",
+                "pitch": 0.9,
+                "volume": 0.75
+            }
+        ],
+        "subtitle": "subtitles.enderscape.generic.void_corruption.ambient"
+    },
+    "entity.generic.void_corruption.destruction": {
+        "sounds": [
+            {
+                "name": "enderscape:entity/generic/void_corruption/destruction",
+                "pitch": 0.8,
+                "volume": 0.85
+            },
+            {
+                "name": "enderscape:entity/generic/void_corruption/destruction",
+                "pitch": 0.7,
+                "volume": 0.85
+            },
+            {
+                "name": "enderscape:entity/generic/void_corruption/destruction",
+                "pitch": 0.6,
+                "volume": 0.85
+            }
+        ],
+        "subtitle": "subtitles.enderscape.generic.void_corruption.destruction"
+    },
+    "entity.generic.void_hurt": {
+        "sounds": [
+            {
+                "name": "enderscape:entity/generic/void_hurt1",
+                "pitch": 1,
+                "volume": 0.5
+            },
+            {
+                "name": "enderscape:entity/generic/void_hurt2",
+                "pitch": 1,
+                "volume": 0.5
+            },
+            {
+                "name": "enderscape:entity/generic/void_hurt3",
+                "pitch": 1,
+                "volume": 0.5
+            }
+        ]
+    },
+    "entity.generic.heavy_void_splash": {
+        "sounds": [
+            {
+                "name": "enderscape:block/void_lachryma/heavy_splash",
+                "volume": 2
+            }
+        ],
+        "subtitle": "subtitles.entity.generic.splash"
+    },
+    "entity.generic.void_splash": {
+        "sounds": [
+            {
+                "name": "enderscape:block/void_lachryma/splash1",
+                "volume": 2
+            },
+            {
+                "name": "enderscape:block/void_lachryma/splash2",
+                "volume": 2
+            }
+        ],
+        "subtitle": "subtitles.entity.generic.splash"
     }
 }

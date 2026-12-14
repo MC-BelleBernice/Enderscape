@@ -3,7 +3,8 @@
   "biomes": "#enderscape:enderscape/has_barrens_additions",
   "features": [
     "enderscape:dry_end_growth",
-    "enderscape:murublight_bracket"
+    "enderscape:murublight_bracket",
+    "enderscape:void_fire_on_void_shale"
   ],
   "step": "vegetal_decoration"
 }

@@ -28,7 +28,7 @@ public class NearestEnemiesSensor extends Sensor<LivingEntity> {
     }
 
     protected boolean isEnemy(LivingEntity mob, LivingEntity next) {
-        return next.getType().is(enemies) && EntitySelector.NO_SPECTATORS.test(next) && mob.closerThan(next, 16);
+        return next.getType().is(enemies) && EntitySelector.NO_SPECTATORS.test(next) && next.distanceToSqr(mob) <= 64.0;
     }
 
     @Override

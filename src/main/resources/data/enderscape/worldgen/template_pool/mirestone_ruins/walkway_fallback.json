@@ -5,7 +5,7 @@
         "element_type": "minecraft:single_pool_element",
         "location": "enderscape:mirestone_ruins/walkway/end1",
         "projection": "terrain_matching",
-        "processors": "enderscape:ruins_degradation"
+        "processors": "enderscape:mirestone_ruins/degradation"
       },
       "weight": 5
     },
@@ -14,7 +14,7 @@
         "element_type": "minecraft:single_pool_element",
         "location": "enderscape:mirestone_ruins/walkway/end2",
         "projection": "terrain_matching",
-        "processors": "enderscape:ruins_degradation"
+        "processors": "enderscape:mirestone_ruins/degradation"
       },
       "weight": 5
     },
@@ -23,7 +23,7 @@
         "element_type": "minecraft:single_pool_element",
         "location": "enderscape:mirestone_ruins/walkway/fallback",
         "projection": "rigid",
-        "processors": "enderscape:ruins_degradation"
+        "processors": "enderscape:mirestone_ruins/degradation"
       },
       "weight": 1
     }

@@ -1,0 +1,40 @@
+﻿{
+    "Timestamp":  "2026-12-14T05:36:23.9353734+02:00",
+    "Expected_3_0_7":  {
+                           "charge_duration_ticks":  20,
+                           "gliding_multiplier":  2,
+                           "charge_duration_base":  1,
+                           "deplete_after_charging":  true
+                       },
+    "Verdicts":  {
+                     "bare_omits_default_components":  "PASS",
+                     "dash_jump_on_default_stack":  "PASS",
+                     "charge_default_predicate_1_0_deplete_true":  "PASS",
+                     "wrong_duration_does_not_match":  "PASS",
+                     "exact_default_charge_omitted_equals_prototype":  "PASS",
+                     "visible_deplete_false_override":  "PASS",
+                     "visible_duration_base_1_5":  "PASS"
+                 },
+    "Results":  {
+                    "kill":  "No entity was found\n",
+                    "summon_bare":  "Summoned new Rubble Shield\n",
+                    "bare_item":  "Rubble Shield has the following entity data: {count: 1, id: \"enderscape:end_stone_rubble_shield\"}\n",
+                    "bare_components":  "Found no elements matching Item.components\n",
+                    "summon_as":  "Summoned new Armor Stand\n",
+                    "if_dash":  "",
+                    "unless_dash":  "",
+                    "if_charge_default":  "",
+                    "unless_charge_wrong":  "",
+                    "summon_exact_charge":  "Summoned new Rubble Shield\n",
+                    "exact_components":  "Rubble Shield has the following entity data: {\"enderscape:dash_jump\": {}}\n",
+                    "exact_dash":  "Rubble Shield has the following entity data: {}\n",
+                    "exact_charge":  "Found no elements matching Item.components.\"enderscape:dash_jump\".charge\n",
+                    "summon_nodeplete":  "Summoned new Rubble Shield\n",
+                    "nodeplete_charge":  "Rubble Shield has the following entity data: {duration: {gliding_multiplier: 2.0f, base: 1.0f}, deplete_after_charging: 0b}\n",
+                    "nodeplete_deplete":  "Rubble Shield has the following entity data: 0b\n",
+                    "nodeplete_duration":  "Rubble Shield has the following entity data: {gliding_multiplier: 2.0f, base: 1.0f}\n",
+                    "summon_base15":  "Summoned new Rubble Shield\n",
+                    "base15_charge":  "Rubble Shield has the following entity data: {duration: {gliding_multiplier: 2.0f, base: 1.5f}, deplete_after_charging: 1b}\n",
+                    "base15_duration":  "Rubble Shield has the following entity data: {gliding_multiplier: 2.0f, base: 1.5f}\n"
+                }
+}

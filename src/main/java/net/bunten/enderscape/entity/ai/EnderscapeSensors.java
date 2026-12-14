@@ -39,7 +39,7 @@ public class EnderscapeSensors extends SensorType<DummySensor> {
 
     // Rubblemite
 
-    public static final Supplier<SensorType<NearestEnemiesSensor>> RUBBLEMITE_NEAREST_ENEMIES = register("rubblemite_nearest_enemies", () -> new NearestEnemiesSensor(EnderscapeEntityTags.RUBBLEMITE_HOSTILE_TOWARDS));
+    public static final Supplier<SensorType<NearestEnemiesSensor>> RUBBLEMITE_NEAREST_ENEMIES = register("rubblemite_nearest_enemies", () -> new NearestEnemiesSensor(EnderscapeEntityTags.RUBBLEMITE_ALWAYS_HOSTILES));
 
     // Rustle
 

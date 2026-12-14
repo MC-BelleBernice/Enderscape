@@ -7,9 +7,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.function.Predicate;
 
 public class BlockUtil extends net.minecraft.BlockUtil {
 
@@ -58,6 +61,27 @@ public class BlockUtil extends net.minecraft.BlockUtil {
         }
 
         return depth == 0;
+    }
+
+    public static boolean hasAirAbove(LevelReader level, BlockPos pos, Direction direction) {
+        BlockPos above = pos.relative(direction);
+        return level.getBlockState(above).propagatesSkylightDown(level, above);
+    }
+
+    public static void replaceSpherically(Level level, BlockPos pos, BlockState state, int radius, Direction direction, Predicate<BlockState> replaceable) {
+        for (int x = -radius + 1; x < radius; x++) {
+            for (int y = -radius; y < radius; y++) {
+                for (int z = -radius + 1; z < radius; z++) {
+                    BlockPos offset = pos.offset(x, y, z);
+                    BlockPos relative = offset.relative(direction);
+                    boolean canReplace = level.getBlockState(relative).propagatesSkylightDown(level, relative)
+                            && replaceable.test(level.getBlockState(offset));
+                    if (Mth.sqrt(x * x + y * y + z * z) <= radius && canReplace && level.getRandom().nextFloat() < 0.6F) {
+                        level.setBlock(offset, state, 2);
+                    }
+                }
+            }
+        }
     }
 
     public static boolean isBlockObstructed(Level level, BlockPos pos) {

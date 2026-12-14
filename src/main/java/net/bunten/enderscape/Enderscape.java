@@ -4,6 +4,7 @@ import com.google.common.reflect.Reflection;
 import net.bunten.enderscape.compat.EnderscapeTerrablender;
 import net.bunten.enderscape.datagen.EnderscapeBiomeModifiers;
 import net.bunten.enderscape.registry.*;
+import net.bunten.enderscape.entity.ai.EnderscapeActivity;
 import net.bunten.enderscape.sound.StructureMusicHandler;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -51,8 +52,13 @@ public class Enderscape {
     public Enderscape(IEventBus modBus, ModContainer modContainer) {
         Reflection.initialize(
                 EnderscapeConfig.class,
-                EnderscapeItems.class,
+                EnderscapeParticles.class,
+                EnderscapeItemSounds.class,
+                EnderscapeEventSounds.class,
+                EnderscapeMobEffects.class,
+                EnderscapeFluids.class,
                 EnderscapeBlocks.class,
+                EnderscapeItems.class,
                 EnderscapePotions.class,
                 EnderscapeAttributes.class,
                 EnderscapeStructureMusic.class,
@@ -63,18 +69,16 @@ public class Enderscape {
                 EnderscapeBiomeSounds.class,
                 EnderscapeBlockSounds.class,
                 EnderscapeEntitySounds.class,
-                EnderscapeEventSounds.class,
-                EnderscapeItemSounds.class,
+                EnderscapeUiSounds.class,
                 EnderscapeGameEvents.class,
                 EnderscapeMusic.class,
                 EnderscapeSoundTypes.class,
                 EnderscapePoi.class,
-                EnderscapeParticles.class,
                 EnderscapeEnchantmentEffectComponents.class,
                 EnderscapePaintingVariants.class,
-                EnderscapeMobEffects.class,
                 EnderscapeModifications.class,
                 EnderscapeEntities.class,
+                EnderscapeActivity.class,
                 EnderscapeSubEntityPredicates.class,
                 EnderscapeStats.class,
                 EnderscapeCriteria.class,
@@ -85,10 +89,17 @@ public class Enderscape {
                 EnderscapeDataComponents.class,
                 EnderscapeDensityFunctionTypes.class,
                 EnderscapeRecipeSerializers.class,
+                net.bunten.enderscape.item.crafting.VoidLachrymaRecipe.class,
+                net.bunten.enderscape.item.crafting.RustleRecipe.class,
                 EnderscapeBiomeModifiers.class,
+                EnderscapeGameRules.class,
+                EnderscapeCommands.class,
+                net.bunten.enderscape.manager.EndHavenManager.class,
                 EnderscapeDataAttachments.class,
                 EnderscapeEntityDataSerializers.class,
-                StructureMusicHandler.class
+                StructureMusicHandler.class,
+                net.bunten.enderscape.manager.VoidLachrymaItemConversionManager.class,
+                net.bunten.enderscape.manager.RustleItemConversionManager.class
         );
         
         if (ModList.get().isLoaded("terrablender")) {
@@ -96,17 +107,22 @@ public class Enderscape {
         }
 
         modBus.addListener(AddPackFindersEvent.class, event -> {
-            registerResourcePack(event, Enderscape.id("fix_levitation_advancement"), Component.translatable("pack.enderscape.fix_levitation_advancement"), config.defaultDataPackFixLevitationAdvancement);
-            registerResourcePack(event, Enderscape.id("fix_vanilla_recipes"), Component.translatable("pack.enderscape.fix_vanilla_recipes"), config.defaultDataPackFixVanillaRecipes);
-            registerResourcePack(event, Enderscape.id("new_end_cities"), Component.translatable("pack.enderscape.new_end_cities"), config.defaultDataPackNewEndCities);
-            registerResourcePack(event, Enderscape.id("new_strongholds"), Component.translatable("pack.enderscape.new_strongholds"), config.defaultDataPackNewStrongholds);
-            registerResourcePack(event, Enderscape.id("new_terrain"), Component.translatable("pack.enderscape.new_terrain"), config.defaultDataPackNewTerrain);
+            if (event.getPackType() == PackType.SERVER_DATA) {
+                registerResourcePack(event, PackType.SERVER_DATA, Enderscape.id("fix_levitation_advancement"), Component.translatable("pack.enderscape.fix_levitation_advancement"), config.defaultDataPackFixLevitationAdvancement);
+                registerResourcePack(event, PackType.SERVER_DATA, Enderscape.id("fix_vanilla_recipes"), Component.translatable("pack.enderscape.fix_vanilla_recipes"), config.defaultDataPackFixVanillaRecipes);
+                registerResourcePack(event, PackType.SERVER_DATA, Enderscape.id("new_end_cities"), Component.translatable("pack.enderscape.new_end_cities"), config.defaultDataPackNewEndCities);
+                registerResourcePack(event, PackType.SERVER_DATA, Enderscape.id("new_strongholds"), Component.translatable("pack.enderscape.new_strongholds"), config.defaultDataPackNewStrongholds);
+                registerResourcePack(event, PackType.SERVER_DATA, Enderscape.id("new_terrain"), Component.translatable("pack.enderscape.new_terrain"), config.defaultDataPackNewTerrain);
+            }
+            if (event.getPackType() == PackType.CLIENT_RESOURCES) {
+                registerResourcePack(event, PackType.CLIENT_RESOURCES, Enderscape.id("improved_visuals"), Component.translatable("pack.enderscape.improved_visuals"), config.defaultResourcePackImprovedVisuals);
+            }
         });
 
         LOGGER.info("Enderscape initialized!");
     }
 
-    private void registerResourcePack(AddPackFindersEvent event, ResourceLocation id, Component name, boolean enabled) {
-        event.addPackFinders(id.withPrefix("resourcepacks/"), PackType.SERVER_DATA, name, PackSource.DEFAULT, enabled, Pack.Position.TOP);
+    private void registerResourcePack(AddPackFindersEvent event, PackType type, ResourceLocation id, Component name, boolean enabled) {
+        event.addPackFinders(id.withPrefix("resourcepacks/"), type, name, PackSource.DEFAULT, enabled, Pack.Position.TOP);
     }
 }

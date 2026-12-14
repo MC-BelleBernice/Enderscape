@@ -34,7 +34,9 @@
   },
   "features": [
     [],
-    [],
+    [
+      "enderscape:uncommon_void_lakes"
+    ],
     [],
     [],
     [
@@ -61,7 +63,8 @@
       "enderscape:celestial_grove_vegetation",
       "enderscape:bulb_flower_patches",
       "enderscape:common_dry_end_growth",
-      "enderscape:uncommon_murublight_bracket"
+      "enderscape:uncommon_murublight_bracket",
+      "enderscape:void_fire_on_void_shale"
     ]
   ],
   "has_precipitation": false,

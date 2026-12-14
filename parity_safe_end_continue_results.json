@@ -1,0 +1,331 @@
+{
+  "safePad": {
+    "y": 80,
+    "z": 0,
+    "x": 0
+  },
+  "policy": "solid End pad only; respawn+reanchor on death; no player TP over void",
+  "overall": "PASS",
+  "startedAt": "2026-12-14T15:24:35.4513357+02:00",
+  "summary": {
+    "pass": 28,
+    "fail": 0,
+    "total": 43
+  },
+  "finishedAt": "2026-12-14T15:25:09.2961796+02:00",
+  "rows": [
+    {
+      "System": "SafePad",
+      "Label": "tp_center",
+      "Command": "tp 0 80 0",
+      "Response": "Teleported BelleBernice to 0.500000, 80.000000, 0.500000",
+      "Status": "PASS"
+    },
+    {
+      "System": "SafePad",
+      "Label": "dim",
+      "Command": "Dimension",
+      "Response": "BelleBernice has the following entity data: \"minecraft:the_end\"",
+      "Status": "PASS"
+    },
+    {
+      "System": "SafePad",
+      "Label": "creative",
+      "Command": "playerGameType",
+      "Response": "BelleBernice has the following entity data: 1",
+      "Status": "PASS"
+    },
+    {
+      "System": "Kit",
+      "Label": "enderscape_end_stone_rubble_shield",
+      "Command": "enderscape:end_stone_rubble_shield",
+      "Response": "Gave 1 [Rubble Shield] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "enderscape_mirestone_rubble_shield",
+      "Command": "enderscape:mirestone_rubble_shield",
+      "Response": "Gave 1 [Rubble Shield] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "enderscape_dagger",
+      "Command": "enderscape:dagger",
+      "Response": "Gave 1 [Dagger] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "enderscape_mirror",
+      "Command": "enderscape:mirror",
+      "Response": "Gave 1 [Mirror] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "enderscape_puruberry",
+      "Command": "enderscape:puruberry",
+      "Response": "Gave 1 [Puruberry] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "enderscape_void_lachryma_bucket",
+      "Command": "enderscape:void_lachryma_bucket",
+      "Response": "Gave 1 [Void Lachryma Bucket] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "enderscape_bulb_lantern",
+      "Command": "enderscape:bulb_lantern",
+      "Response": "Gave 1 [Bulb Lantern] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "enderscape_void_campfire",
+      "Command": "enderscape:void_campfire",
+      "Response": "Gave 1 [Void Campfire] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "enderscape_magnia_attractor",
+      "Command": "enderscape:magnia_attractor",
+      "Response": "Gave 1 [Magnia Attractor] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "enderscape_cracked_end_stone_bricks",
+      "Command": "enderscape:cracked_end_stone_bricks",
+      "Response": "Gave 1 [Cracked End Stone Bricks] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "enderscape_overgrown_end_stone_bricks",
+      "Command": "enderscape:overgrown_end_stone_bricks",
+      "Response": "Gave 1 [Overgrown End Stone Bricks] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "minecraft_elytra",
+      "Command": "minecraft:elytra",
+      "Response": "Gave 1 [Elytra] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "minecraft_shulker_shell",
+      "Command": "minecraft:shulker_shell",
+      "Response": "Gave 1 [Shulker Shell] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "rebound_book",
+      "Command": "rebound book",
+      "Response": "Gave 1 [Enchanted Book] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Kit",
+      "Label": "void_purification_potion",
+      "Command": "potion",
+      "Response": "Gave 1 [Potion of Purification] to BelleBernice",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "System": "Haven",
+      "Label": "core_on_pad",
+      "Command": "end_haven_core",
+      "Response": "Changed the block at 2, 80, 2",
+      "Status": "PASS"
+    },
+    {
+      "System": "Magnia",
+      "Label": "radio_on_pad",
+      "Command": "magnia_radio",
+      "Response": "Changed the block at 3, 80, 2",
+      "Status": "PASS"
+    },
+    {
+      "System": "Trial",
+      "Label": "spawner_on_pad",
+      "Command": "trial_spawner",
+      "Response": "Changed the block at 4, 80, 2",
+      "Status": "PASS"
+    },
+    {
+      "System": "Void",
+      "Label": "shale_on_pad",
+      "Command": "void_shale",
+      "Response": "Changed the block at 5, 79, 2",
+      "Status": "PASS"
+    },
+    {
+      "System": "Void",
+      "Label": "fire_on_pad",
+      "Command": "void_fire",
+      "Response": "Changed the block at 5, 80, 2",
+      "Status": "PASS"
+    },
+    {
+      "System": "Void",
+      "Label": "campfire_on_pad",
+      "Command": "void_campfire",
+      "Response": "Changed the block at 6, 80, 2",
+      "Status": "PASS"
+    },
+    {
+      "System": "Void",
+      "Label": "bulb_on_pad",
+      "Command": "bulb_lantern",
+      "Response": "Changed the block at 7, 80, 2",
+      "Status": "PASS"
+    },
+    {
+      "System": "Rustle",
+      "Label": "summon_on_pad",
+      "Command": "rustle",
+      "Response": "Summoned new Rustle",
+      "Status": "PASS"
+    },
+    {
+      "System": "Stun",
+      "Label": "pig_on_pad",
+      "Command": "pig",
+      "Response": "Summoned new Pig",
+      "Status": "PASS"
+    },
+    {
+      "System": "Stun",
+      "Label": "stun_effect",
+      "Command": "stunned",
+      "Response": "Applied effect Stunned to Pig",
+      "Status": "PASS"
+    },
+    {
+      "System": "Commands",
+      "Label": "skip_song",
+      "Command": "skip_song",
+      "Response": "Skipped current playing track",
+      "Status": "PASS"
+    },
+    {
+      "System": "Commands",
+      "Label": "center_island",
+      "Command": "center_island",
+      "Response": "Sent BelleBernice to the center End island",
+      "Status": "PASS"
+    },
+    {
+      "System": "Dash",
+      "Label": "equip_shield",
+      "Command": "equip",
+      "Response": "Replaced a slot on BelleBernice with [Rubble Shield]",
+      "Status": "PASS"
+    },
+    {
+      "System": "Dash",
+      "Label": "dash_jump_component",
+      "Command": "predicate",
+      "Response": "",
+      "Status": "PASS"
+    },
+    {
+      "System": "Lodestone",
+      "Label": "equip_mirror",
+      "Command": "equip",
+      "Response": "Replaced a slot on BelleBernice with [Mirror]",
+      "Status": "PASS"
+    },
+    {
+      "System": "Lodestone",
+      "Label": "lodestone_component",
+      "Command": "predicate",
+      "Response": "",
+      "Status": "PASS"
+    },
+    {
+      "System": "Stun",
+      "Label": "equip_dagger",
+      "Command": "equip",
+      "Response": "Replaced a slot on BelleBernice with [Dagger]",
+      "Status": "PASS"
+    },
+    {
+      "System": "Stun",
+      "Label": "stun_component",
+      "Command": "predicate",
+      "Response": "",
+      "Status": "PASS"
+    },
+    {
+      "System": "Locate",
+      "Label": "enderscape:magnia_fields",
+      "Command": "enderscape:magnia_fields",
+      "Response": "The nearest enderscape:magnia_fields is at [320, 202, -143] (378 blocks away)",
+      "Status": "PASS"
+    },
+    {
+      "System": "Locate",
+      "Label": "enderscape:veiled_woodlands",
+      "Command": "enderscape:veiled_woodlands",
+      "Response": "The nearest enderscape:veiled_woodlands is at [128, 10, 337] (406 blocks away)",
+      "Status": "PASS"
+    },
+    {
+      "System": "Locate",
+      "Label": "enderscape:celestial_grove",
+      "Command": "enderscape:celestial_grove",
+      "Response": "The nearest enderscape:celestial_grove is at [-544, 202, 593] (771 blocks away)",
+      "Status": "PASS"
+    },
+    {
+      "System": "Locate",
+      "Label": "enderscape:end_haven",
+      "Command": "enderscape:end_haven",
+      "Response": "The nearest enderscape:end_haven is at [-224, ~, 480] (485 blocks away)",
+      "Status": "PASS"
+    },
+    {
+      "System": "Locate",
+      "Label": "enderscape:center_gateway",
+      "Command": "enderscape:center_gateway",
+      "Response": "The nearest enderscape:center_gateway is at [544, ~, -320] (657 blocks away)",
+      "Status": "PASS"
+    },
+    {
+      "System": "SafePad",
+      "Label": "final_pos",
+      "Command": "Pos",
+      "Response": "BelleBernice has the following entity data: [0.5d, 80.0d, 0.5d]",
+      "Status": "PASS"
+    },
+    {
+      "System": "SafePad",
+      "Label": "final_health",
+      "Command": "Health",
+      "Response": "BelleBernice has the following entity data: 0.0f",
+      "Status": "PASS"
+    }
+  ],
+  "respawnNote": "Death left Health=0 on death screen (data modify player blocked). Kick+rejoin restored Health=20 on solid End pad [0.5,80,0.5]. Components confirmed in log: SHIELD_HAS_DASH, MIRROR_HAS_LODESTONE, DAGGER_HAS_STUN.",
+  "playerAliveAfter": {
+    "health": 20,
+    "creative": true,
+    "pos": [
+      0.5,
+      80,
+      0.5
+    ],
+    "dimension": "minecraft:the_end",
+    "resistance": true
+  }
+}

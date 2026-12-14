@@ -71,7 +71,7 @@ public class CelestialChanterelleBlock extends DirectionalPlantBlock implements 
 
     @Override
     public boolean canPlantOn(BlockState state, BlockState floor, BlockGetter level, BlockPos pos, Direction facing) {
-        return floor.is(EnderscapeBlockTags.CELESTIAL_GROVE_VEGETATION_PLANTABLE_ON);
+        return floor.is(EnderscapeBlockTags.CELESTIAL_GROVE_VEGETATION_PLANTABLE_ON) && floor.isFaceSturdy(level, pos, facing);
     }
 
     @Override

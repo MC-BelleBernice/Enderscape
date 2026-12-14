@@ -1,0 +1,135 @@
+[
+  {
+    "Id": "forceload",
+    "Kind": "setup",
+    "Command": "/forceload add 0 0",
+    "Status": "PASS",
+    "Response": "Marked chunk [0, 0] in Overworld to be force loaded\n"
+  },
+  {
+    "Id": "summon_target",
+    "Kind": "setup",
+    "Command": "/summon minecraft:pig 0 80 0 {Tags:[\"es_smoke\"],NoAI:1b,PersistenceRequired:1b,Health:200f,Attributes:[{Name:\"minecraft:generic.max_health\",Base:200d}]}",
+    "Status": "PASS",
+    "Response": "Summoned new Pig\n"
+  },
+  {
+    "Id": "enderscape:voided",
+    "Kind": "effect",
+    "Command": "/effect give @e[tag=es_smoke,limit=1] enderscape:voided",
+    "Status": "ABSENT_OK",
+    "Response": "Can't find element 'enderscape:voided' of type 'minecraft:mob_effect'\n...ape:voided<--[HERE]\n"
+  },
+  {
+    "Id": "enderscape:stunned",
+    "Kind": "effect",
+    "Command": "/effect give @e[tag=es_smoke,limit=1] enderscape:stunned 5",
+    "Status": "PASS",
+    "Response": "Applied effect Stunned to Pig\n"
+  },
+  {
+    "Id": "enderscape:low_gravity",
+    "Kind": "effect",
+    "Command": "/effect give @e[tag=es_smoke,limit=1] enderscape:low_gravity 5",
+    "Status": "PASS",
+    "Response": "Applied effect Low Gravity to Pig\n"
+  },
+  {
+    "Id": "enderscape:void_resistance",
+    "Kind": "effect",
+    "Command": "/effect give @e[tag=es_smoke,limit=1] enderscape:void_resistance 5",
+    "Status": "PASS",
+    "Response": "Applied effect Void Resistance to Pig\n"
+  },
+  {
+    "Id": "enderscape:void_purification",
+    "Kind": "effect",
+    "Command": "/effect give @e[tag=es_smoke,limit=1] enderscape:void_purification 5",
+    "Status": "PASS",
+    "Response": "Applied effect Void Purification to Pig\n"
+  },
+  {
+    "Id": "enderscape:void_corruption",
+    "Kind": "effect",
+    "Command": "/effect give @e[tag=es_smoke,limit=1] enderscape:void_corruption 5",
+    "Status": "PASS",
+    "Response": "Applied effect Void Corruption to Pig\n"
+  },
+  {
+    "Id": "enderscape:void",
+    "Kind": "damage",
+    "Command": "/damage @e[tag=es_smoke,limit=1] 0.001 enderscape:void",
+    "Status": "PASS",
+    "Response": "Target is invulnerable to the given damage type\n"
+  },
+  {
+    "Id": "enderscape:void_attack",
+    "Kind": "damage",
+    "Command": "/damage @e[tag=es_smoke,limit=1] 0.001 enderscape:void_attack",
+    "Status": "PASS",
+    "Response": "Target is invulnerable to the given damage type\n"
+  },
+  {
+    "Id": "enderscape:in_void_fire",
+    "Kind": "damage",
+    "Command": "/damage @e[tag=es_smoke,limit=1] 0.001 enderscape:in_void_fire",
+    "Status": "PASS",
+    "Response": "Target is invulnerable to the given damage type\n"
+  },
+  {
+    "Id": "enderscape:void_campfire",
+    "Kind": "damage",
+    "Command": "/damage @e[tag=es_smoke,limit=1] 0.001 enderscape:void_campfire",
+    "Status": "PASS",
+    "Response": "Target is invulnerable to the given damage type\n"
+  },
+  {
+    "Id": "enderscape:void_lachryma",
+    "Kind": "damage",
+    "Command": "/damage @e[tag=es_smoke,limit=1] 0.001 enderscape:void_lachryma",
+    "Status": "PASS",
+    "Response": "Target is invulnerable to the given damage type\n"
+  },
+  {
+    "Id": "enderscape:void_purification",
+    "Kind": "damage",
+    "Command": "/damage @e[tag=es_smoke,limit=1] 0.001 enderscape:void_purification",
+    "Status": "PASS",
+    "Response": "Target is invulnerable to the given damage type\n"
+  },
+  {
+    "Id": "enderscape:outer_void",
+    "Kind": "damage",
+    "Command": "/damage @e[tag=es_smoke,limit=1] 0.001 enderscape:outer_void",
+    "Status": "PASS",
+    "Response": "Applied 0.001 damage to Pig\n"
+  },
+  {
+    "Id": "enderscape:stun_attack",
+    "Kind": "damage",
+    "Command": "/damage @e[tag=es_smoke,limit=1] 0.001 enderscape:stun_attack",
+    "Status": "PASS",
+    "Response": "Target is invulnerable to the given damage type\n"
+  },
+  {
+    "Id": "enderscape:stomp",
+    "Kind": "damage",
+    "Command": "/damage @e[tag=es_smoke,limit=1] 0.001 enderscape:stomp",
+    "Status": "PASS",
+    "Response": "Applied 0.001 damage to Pig\n"
+  },
+  {
+    "Id": "enderscape:void_stars",
+    "Kind": "particle",
+    "Command": "/particle enderscape:void_stars 0 80 0 0 0 0 0 1 force",
+    "Status": "PASS",
+    "Response": "The particle was not visible for anybody\n"
+  },
+  {
+    "Id": "enderscape:ui.rubble_shield.cooldown_over",
+    "Kind": "sound",
+    "Command": "/playsound enderscape:ui.rubble_shield.cooldown_over master @a 0 80 0 1 1",
+    "Status": "PASS",
+    "Response": "No player was found\n"
+  }
+]

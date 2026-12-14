@@ -7,9 +7,7 @@ import net.bunten.enderscape.registry.EnderscapeBlockSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -147,28 +145,16 @@ public class MagniaRadioBlock extends BaseEntityBlock implements SimpleWaterlogg
 
             if (!isEnabled(updated)) {
                 level.levelEvent(-624643, pos, 0);
+
+                if (level.getBlockEntity(pos) instanceof MagniaRadioBlockEntity entity) {
+                    entity.resetTicksUntilSong(false);
+                }
             }
 
             return InteractionResult.SUCCESS;
         }
 
         return InteractionResult.CONSUME;
-    }
-
-    @Override
-    protected boolean isRandomlyTicking(BlockState state) {
-        return isEnabled(state) && !isPlaying(state);
-    }
-
-    @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!level.isClientSide() && random.nextInt(4) == 0 && level.getBlockEntity(pos) instanceof MagniaRadioBlockEntity entity && !isAnotherSongPlayingNearby(level, pos)) {
-            if (random.nextInt(8) == 0) {
-                MagniaRadioBlockEntity.playAmbientSound(level, pos);
-            } else {
-                MagniaRadioBlockEntity.tryPlaySong(entity, level, pos);
-            }
-        }
     }
 
     @Override
@@ -185,6 +171,10 @@ public class MagniaRadioBlock extends BaseEntityBlock implements SimpleWaterlogg
             if (level.getBlockEntity(pos) instanceof MagniaRadioBlockEntity entity) {
                 entity.getSongPlayer().stop(level, state, false);
             }
+
+            // 1.21.1 equivalent of Containers.updateNeighboursAfterDestroy (added later).
+            level.updateNeighbourForOutputSignal(pos, state.getBlock());
+            level.levelEvent(-624643, pos, 0);
 
             super.onRemove(state, level, pos, state2, bl);
         }
@@ -204,6 +194,6 @@ public class MagniaRadioBlock extends BaseEntityBlock implements SimpleWaterlogg
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return isPlaying(state) && isEnabled(state) ? createTickerHelper(type, EnderscapeBlockEntities.MAGNIA_RADIO.get(), MagniaRadioBlockEntity::tick) : null;
+        return isEnabled(state) ? createTickerHelper(type, EnderscapeBlockEntities.MAGNIA_RADIO.get(), MagniaRadioBlockEntity::tick) : null;
     }
 }

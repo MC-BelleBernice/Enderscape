@@ -1,6 +1,7 @@
 package net.bunten.enderscape.registry;
 
 import net.bunten.enderscape.Enderscape;
+import net.bunten.enderscape.block.EndHavenCoreBlockEntity;
 import net.bunten.enderscape.block.MagniaSproutBlockEntity;
 import net.bunten.enderscape.block.MagniaRadioBlockEntity;
 import net.bunten.enderscape.block.VoidCampfireBlockEntity;
@@ -17,6 +18,7 @@ public class EnderscapeBlockEntities {
     public static final Supplier<BlockEntityType<MagniaSproutBlockEntity>> MAGNIA_SPROUT = register("magnia_sprout", () -> BlockEntityType.Builder.of(MagniaSproutBlockEntity::new, EnderscapeBlocks.ALLURING_MAGNIA_SPROUT.get(), EnderscapeBlocks.REPULSIVE_MAGNIA_SPROUT.get()).build(null));
     public static final Supplier<BlockEntityType<MagniaRadioBlockEntity>> MAGNIA_RADIO = register("magnia_radio", () -> BlockEntityType.Builder.of(MagniaRadioBlockEntity::new,  EnderscapeBlocks.MAGNIA_RADIO.get()).build(null));
     public static final Supplier<BlockEntityType<VoidCampfireBlockEntity>> VOID_CAMPFIRE = register("void_campfire", () -> BlockEntityType.Builder.of(VoidCampfireBlockEntity::new,  EnderscapeBlocks.VOID_CAMPFIRE.get()).build(null));
+    public static final Supplier<BlockEntityType<EndHavenCoreBlockEntity>> END_HAVEN_CORE = register("end_haven_core", () -> BlockEntityType.Builder.of(EndHavenCoreBlockEntity::new, EnderscapeBlocks.END_HAVEN_CORE.get()).build(null));
 
     public static <T extends BlockEntity, B extends BlockEntityType<T>> Supplier<B> register(String name, Supplier<B> type) {
         Util.fetchChoiceType(References.BLOCK_ENTITY, name);

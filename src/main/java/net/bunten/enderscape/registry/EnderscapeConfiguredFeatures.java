@@ -69,6 +69,8 @@ public class EnderscapeConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> VEILED_TREE_FROM_SAPLING = registerKey("veiled_tree_from_sapling");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VEILED_WOODLANDS_VEGETATION = registerKey("veiled_woodlands_vegetation");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VERADITE = registerKey("veradite");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VOID_FIRE = registerKey("void_fire");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VOID_LAKE = registerKey("void_lake");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VOID_SHALE = registerKey("void_shale");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VOID_SHALE_BLOB = registerKey("void_shale_blob");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WISP_FLOWER_PATCH = registerKey("wisp_flower_patch");
@@ -123,6 +125,15 @@ public class EnderscapeConfiguredFeatures {
 
         register(context, VERADITE, Feature.ORE, new OreConfiguration(VERADITE_TARGETS, 28));
 
+        register(context, VOID_FIRE, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(simple(EnderscapeBlocks.VOID_FIRE.get())));
+        register(context, VOID_LAKE, EnderscapeFeatures.VOID_LAKE.get(), new VoidLakeConfig(
+                simple(EnderscapeBlocks.VOID_LACHRYMA.get()),
+                simple(EnderscapeBlocks.VOID_SHALE.get().defaultBlockState()),
+                UniformInt.of(5, 9),
+                ConstantInt.of(4),
+                UniformInt.of(0, 4),
+                UniformFloat.of(0.25F, 0.5F)
+        ));
         register(context, VOID_SHALE, EnderscapeFeatures.VOID_SHALE.get(), new VoidShaleConfig(VOID_SHALE_TARGETS, ConstantInt.of(5)));
         register(context, VOID_SHALE_BLOB, Feature.ORE, new OreConfiguration(VOID_SHALE_BLOBS_TARGETS, 16, 1));
 

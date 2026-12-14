@@ -5,8 +5,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.entity.LivingEntity;
 
 public record ContextualValue(
         float base,
@@ -28,9 +28,9 @@ public record ContextualValue(
             ContextualValue::new
     );
 
-    public Numeric calculate(ServerPlayer player) {
+    public Numeric calculate(LivingEntity entity) {
         float value = base;
-        if (player.isFallFlying()) value *= glidingMultiplier;
+        if (entity.isFallFlying()) value *= glidingMultiplier;
         return new Numeric(value);
     }
 

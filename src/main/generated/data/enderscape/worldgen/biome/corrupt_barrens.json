@@ -34,7 +34,9 @@
   },
   "features": [
     [],
-    [],
+    [
+      "enderscape:very_common_void_lakes"
+    ],
     [],
     [],
     [
@@ -61,7 +63,9 @@
       "enderscape:upward_corrupt_growth",
       "enderscape:upward_tall_corrupt_growth",
       "enderscape:corrupt_barrens_vegetation",
-      "enderscape:murublight_bracket"
+      "enderscape:murublight_bracket",
+      "enderscape:common_void_fire_on_void_shale",
+      "enderscape:void_fire_on_kurodite"
     ]
   ],
   "has_precipitation": false,

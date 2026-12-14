@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "enderscape:polished_end_stone"
+  },
+  "result": {
+    "id": "enderscape:chiseled_end_stone"
+  }
+}

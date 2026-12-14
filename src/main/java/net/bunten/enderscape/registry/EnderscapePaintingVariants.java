@@ -16,9 +16,11 @@ public class EnderscapePaintingVariants {
 
     public static final List<ResourceKey<PaintingVariant>> PAINTING_VARIANTS = new ArrayList<>();
 
+    public static final ResourceKey<PaintingVariant> FALLEN_STAR = register("fallen_star");
     public static final ResourceKey<PaintingVariant> GRAPE_STATIC = register("grape_static");
 
     public void bootstrap(BootstrapContext<PaintingVariant> context) {
+        register(context, FALLEN_STAR, 2, 2);
         register(context, GRAPE_STATIC, 3, 3);
     }
 

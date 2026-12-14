@@ -51,7 +51,7 @@ public abstract class ItemEntityMixin extends Entity implements MagniaMoveable {
                 item -> false,
                 item -> 0.6F,
                 item -> 0.8F,
-                item -> true,
+                Entity::isAlive,
                 item -> {
                     entity.setPickUpDelay(20);
                     entity.setNoGravity(true);

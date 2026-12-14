@@ -5,6 +5,7 @@ import net.bunten.enderscape.EnderscapeConfig;
 import net.bunten.enderscape.client.sound.ClientsideMagniaRadioHandler;
 import net.bunten.enderscape.client.world.EnderscapeSkybox;
 import net.bunten.enderscape.entity.EndTrialSpawnable;
+import net.bunten.enderscape.fluid.VoidLachrymaFluid;
 import net.bunten.enderscape.registry.EnderscapeBlockSounds;
 import net.bunten.enderscape.registry.EnderscapeBlocks;
 import net.bunten.enderscape.registry.EnderscapeParticles;
@@ -72,6 +73,10 @@ public abstract class LevelRendererMixin {
         if (eventID == -624643) {
             Enderscape$magniaRadioHandler.stopAllInstances(pos);
             Enderscape$magniaRadioHandler.notifyNearbyEntities(level, pos, false);
+        }
+
+        if (eventID == -624644) {
+            VoidLachrymaFluid.playFreezeWaterEffects(level, pos);
         }
 
         if (eventID == 3015 && level.getBlockState(pos).is(EnderscapeBlocks.END_VAULT.get())) {

@@ -38,6 +38,8 @@ public class RustleNearestSleepingSpotSensor extends Sensor<Mob> {
 
     @Override
     protected void doTick(ServerLevel level, Mob mob) {
+        if (mob.getBrain().hasMemoryValue(EnderscapeMemory.RUSTLE_SLEEP_TICKS.get()) || mob.getBrain().hasMemoryValue(EnderscapeMemory.RUSTLE_SLEEPING_ON_COOLDOWN.get())) return;
+
         Set<Pair<Holder<PoiType>, BlockPos>> set = level.getPoiManager().findAllWithType(
                 holder -> holder.is(EnderscapePoiTags.RUSTLE_SLEEPING_SPOT), pos -> RustleAI.HAS_STURDY_SURFACE.test(level, pos), mob.blockPosition(), 48, PoiManager.Occupancy.ANY)
                 .collect(Collectors.toSet()

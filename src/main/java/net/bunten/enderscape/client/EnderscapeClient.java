@@ -2,6 +2,7 @@ package net.bunten.enderscape.client;
 
 import com.google.common.reflect.Reflection;
 import net.bunten.enderscape.Enderscape;
+import net.bunten.enderscape.client.block.EndHavenCoreRenderer;
 import net.bunten.enderscape.client.block.MagniaSproutRenderer;
 import net.bunten.enderscape.client.entity.drifter.DrifterModel;
 import net.bunten.enderscape.client.entity.drifter.DrifterRenderer;
@@ -20,8 +21,10 @@ import net.bunten.enderscape.item.component.Enabled;
 import net.bunten.enderscape.item.component.FueledTool;
 import net.bunten.enderscape.item.tooltip.FueledToolComponent;
 import net.bunten.enderscape.registry.EnderscapeBlockEntities;
+import net.bunten.enderscape.registry.EnderscapeDataComponents;
 import net.bunten.enderscape.registry.EnderscapeEntities;
 import net.bunten.enderscape.registry.EnderscapeItems;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.client.renderer.blockentity.CampfireRenderer;
 import net.minecraft.client.renderer.item.ClampedItemPropertyFunction;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -51,9 +54,11 @@ public class EnderscapeClient {
     public static final List<HudElement> HUD_ELEMENTS = new ArrayList<>();
 
     public static Optional<Music> structureMusic = Optional.empty();
+    public static Optional<ResourceLocation> structureMusicLocation = Optional.empty();
 
     public static final int MAX_STARE_STICKS = 100;
     public static int stareTicks;
+    public static boolean displayVoidedTotemEffect;
 
     public static Optional<ResourceLocation> lodestoneTeleportationOverlayTexture = Optional.empty();
     public static Optional<ResourceLocation> lodestoneTeleportationVignetteTexture = Optional.empty();
@@ -73,6 +78,8 @@ public class EnderscapeClient {
                 EnderscapeClientNetworking.class,
                 EnderscapeParticleProviders.class,
                 EnderscapeBlockRenderLayerMap.class,
+                EnderscapeClientFluidTypes.class,
+                EnderscapeAttributeTooltips.class,
                 EnderscapeBlockColorProviders.class,
                 EnderscapeHudElements.class
         );
@@ -94,6 +101,7 @@ public class EnderscapeClient {
             event.registerEntityRenderer(EnderscapeEntities.RUBBLEMITE.get(), RubblemiteRenderer::new);
             event.registerEntityRenderer(EnderscapeEntities.RUSTLE.get(), RustleRenderer::new);
             event.registerBlockEntityRenderer(EnderscapeBlockEntities.VOID_CAMPFIRE.get(), CampfireRenderer::new);
+            event.registerBlockEntityRenderer(EnderscapeBlockEntities.END_HAVEN_CORE.get(), EndHavenCoreRenderer::new);
         });
         
         modBus.register(EnderscapeParticleProviders.class);
@@ -102,6 +110,7 @@ public class EnderscapeClient {
 
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, event -> {
             event.registerBlockEntityRenderer(EnderscapeBlockEntities.MAGNIA_SPROUT.get(), MagniaSproutRenderer::new);
+            event.registerBlockEntityRenderer(EnderscapeBlockEntities.END_HAVEN_CORE.get(), EndHavenCoreRenderer::new);
         });
 
         modBus.addListener(RegisterClientTooltipComponentFactoriesEvent.class, event -> {
@@ -117,6 +126,10 @@ public class EnderscapeClient {
                 ItemProperties.register(EnderscapeItems.KURODITE_RUBBLE_SHIELD.get(), ResourceLocation.withDefaultNamespace("blocking"), shieldFunction);
 
                 ItemProperties.register(EnderscapeItems.MAGNIA_ATTRACTOR.get(), Enderscape.id("enabled"), (stack, level, user, i) -> Enabled.get(stack) && FueledTool.fuelExceedsCost(new ItemStackContext(stack, level, user)) ? 1 : 0);
+                ItemProperties.register(EnderscapeItems.MIRROR.get(), Enderscape.id("dye"), (stack, level, user, i) -> {
+                    DyeColor color = stack.get(EnderscapeDataComponents.DYE_COLOR);
+                    return color == null ? 0.0F : (color.getId() + 1) / 16.0F;
+                });
             });
         });
         

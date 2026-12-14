@@ -1,7 +1,7 @@
 package net.bunten.enderscape.item;
 
 import net.bunten.enderscape.item.component.FueledTool;
-import net.bunten.enderscape.registry.EnderscapeItemSounds;
+import net.bunten.enderscape.item.component.LodestoneTeleportation;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -50,7 +50,7 @@ public record LodestoneTeleportationCheck(@Nullable Component failureComponent, 
         LivingEntity user = context.user();
         ItemStack stack = context.stack();
 
-        user.level().playSound(null, user.getX(), user.getY(), user.getZ(), EnderscapeItemSounds.MIRROR_FAILURE, user.getSoundSource(), 0.65F, Mth.nextFloat(user.getRandom(), 0.9F, 1.1F));
+        user.level().playSound(null, user.getX(), user.getY(), user.getZ(), LodestoneTeleportation.get(stack).sounds().teleportFailure(), user.getSoundSource(), 0.65F, Mth.nextFloat(user.getRandom(), 0.9F, 1.1F));
 
         if (user instanceof Player player) {
             player.displayClientMessage(failureComponent, true);
@@ -69,8 +69,10 @@ public record LodestoneTeleportationCheck(@Nullable Component failureComponent, 
     private static boolean isTooFar(LodestoneTrackerContext context) {
         ItemStack stack = context.stack();
 
-        if (FueledTool.is(stack)) {
-            return FueledTool.fuelCost(context) > FueledTool.maxFuel(stack);
+        if (FueledTool.is(stack) && LodestoneTeleporter.isSameDimension(context, context.linkedDimension())) {
+            boolean fuelExceeded = FueledTool.fuelCost(context) > FueledTool.maxFuel(stack);
+            boolean rangeExceeded = LodestoneTeleporter.distanceBetweenPoints(context.user().blockPosition(), context.linkedPos()) > LodestoneTeleporter.getMaximumRange(context);
+            return fuelExceeded || rangeExceeded;
         } else {
             return false;
         }
@@ -79,7 +81,7 @@ public record LodestoneTeleportationCheck(@Nullable Component failureComponent, 
     private static boolean isTooBig(LodestoneTrackerContext context) {
         LivingEntity user = context.user();
         EntityDimensions dimensions = user.getDimensions(user.getPose());
-        float limit = 4.0F;
-        return dimensions.width() > limit || dimensions.height() > limit;
+        var limit = LodestoneTeleportation.get(context.stack()).rules().maximumEntitySize();
+        return dimensions.width() > limit.x || dimensions.height() > limit.y;
     }
 }

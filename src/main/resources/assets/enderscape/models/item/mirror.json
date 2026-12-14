@@ -25,5 +25,23 @@
 			"translation": [1.13, 3.2, 1.13],
 			"scale": [0.68, 0.68, 0.68]
 		}
-	}
+	},
+	"overrides": [
+    { "predicate": { "enderscape:dye": 0.0625 }, "model": "enderscape:item/mirror_white" },
+    { "predicate": { "enderscape:dye": 0.1250 }, "model": "enderscape:item/mirror_orange" },
+    { "predicate": { "enderscape:dye": 0.1875 }, "model": "enderscape:item/mirror_magenta" },
+    { "predicate": { "enderscape:dye": 0.2500 }, "model": "enderscape:item/mirror_light_blue" },
+    { "predicate": { "enderscape:dye": 0.3125 }, "model": "enderscape:item/mirror_yellow" },
+    { "predicate": { "enderscape:dye": 0.3750 }, "model": "enderscape:item/mirror_lime" },
+    { "predicate": { "enderscape:dye": 0.4375 }, "model": "enderscape:item/mirror_pink" },
+    { "predicate": { "enderscape:dye": 0.5000 }, "model": "enderscape:item/mirror_gray" },
+    { "predicate": { "enderscape:dye": 0.5625 }, "model": "enderscape:item/mirror_light_gray" },
+    { "predicate": { "enderscape:dye": 0.6250 }, "model": "enderscape:item/mirror_cyan" },
+    { "predicate": { "enderscape:dye": 0.6875 }, "model": "enderscape:item/mirror_purple" },
+    { "predicate": { "enderscape:dye": 0.7500 }, "model": "enderscape:item/mirror_blue" },
+    { "predicate": { "enderscape:dye": 0.8125 }, "model": "enderscape:item/mirror_brown" },
+    { "predicate": { "enderscape:dye": 0.8750 }, "model": "enderscape:item/mirror_green" },
+    { "predicate": { "enderscape:dye": 0.9375 }, "model": "enderscape:item/mirror_red" },
+    { "predicate": { "enderscape:dye": 1.0000 }, "model": "enderscape:item/mirror_black" }
+	]
 }

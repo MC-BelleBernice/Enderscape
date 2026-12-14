@@ -115,6 +115,16 @@ public class EnderscapeBlockLootProvider extends BlockLootSubProvider {
                 )
         ));
 
+        add(PURUBERRY_FLOWER.get(), BlockLootSubProvider::createShearsOnlyDrop);
+        add(PURUBERRY_VINE.get(), BlockLootSubProvider::createShearsOnlyDrop);
+        add(UNRIPE_PURUBERRY_BLOCK.get(), BlockLootSubProvider::createShearsOnlyDrop);
+        add(RIPE_PURUBERRY_BLOCK.get(), block -> createSilkTouchOrShearsDispatchTable(block, applyExplosionDecay(block, LootItem.lootTableItem(PURUBERRY.get())
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(getFortune()))
+                        .apply(LimitCount.limitCount(IntRange.upperBound(6)))
+                )
+        ));
+
         dropOther(BLINKLIGHT_VINES_BODY.get(), BLINKLIGHT.get());
         dropOther(BLINKLIGHT_VINES_HEAD.get(), BLINKLIGHT.get());
         dropPottedContents(POTTED_BLINKLIGHT.get());
@@ -304,6 +314,11 @@ public class EnderscapeBlockLootProvider extends BlockLootSubProvider {
         dropSelf(POLISHED_END_STONE_BUTTON.get());
         dropSelf(POLISHED_END_STONE_PRESSURE_PLATE.get());
         dropSelf(CHISELED_END_STONE.get());
+        dropSelf(CRACKED_END_STONE_BRICKS.get());
+        dropSelf(OVERGROWN_END_STONE_BRICKS.get());
+        dropSelf(OVERGROWN_END_STONE_BRICK_STAIRS.get());
+        add(OVERGROWN_END_STONE_BRICK_SLAB.get(), this::createSlabItemTable);
+        dropSelf(OVERGROWN_END_STONE_BRICK_WALL.get());
 
         dropSelf(CHISELED_PURPUR.get());
         dropSelf(PURPUR_WALL.get());
@@ -319,9 +334,14 @@ public class EnderscapeBlockLootProvider extends BlockLootSubProvider {
         dropSelf(POLISHED_MIRESTONE_BUTTON.get());
         dropSelf(POLISHED_MIRESTONE_PRESSURE_PLATE.get());
         dropSelf(MIRESTONE_BRICKS.get());
+        dropSelf(CRACKED_MIRESTONE_BRICKS.get());
         dropSelf(MIRESTONE_BRICK_STAIRS.get());
         add(MIRESTONE_BRICK_SLAB.get(), this::createSlabItemTable);
         dropSelf(MIRESTONE_BRICK_WALL.get());
+        dropSelf(OVERGROWN_MIRESTONE_BRICKS.get());
+        dropSelf(OVERGROWN_MIRESTONE_BRICK_STAIRS.get());
+        add(OVERGROWN_MIRESTONE_BRICK_SLAB.get(), this::createSlabItemTable);
+        dropSelf(OVERGROWN_MIRESTONE_BRICK_WALL.get());
         dropSelf(CHISELED_MIRESTONE.get());
 
         dropSelf(VERADITE.get());

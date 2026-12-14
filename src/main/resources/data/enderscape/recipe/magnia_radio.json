@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "!": {
+      "item": "enderscape:alluring_magnia_sprout"
+    },
+    "@": {
+      "item": "enderscape:repulsive_magnia_sprout"
+    },
+    "A": {
+      "item": "enderscape:etched_alluring_magnia"
+    },
+    "N": {
+      "item": "enderscape:nebulite"
+    },
+    "R": {
+      "item": "enderscape:etched_repulsive_magnia"
+    }
+  },
+  "pattern": [
+    "! @",
+    "RNR",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "enderscape:magnia_radio"
+  }
+}

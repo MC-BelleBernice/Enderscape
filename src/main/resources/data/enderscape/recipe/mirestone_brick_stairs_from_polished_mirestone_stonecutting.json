@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "enderscape:polished_mirestone"
+  },
+  "result": {
+    "id": "enderscape:mirestone_brick_stairs"
+  }
+}

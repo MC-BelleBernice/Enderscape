@@ -11,6 +11,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SupportType;
@@ -80,13 +81,18 @@ public class MagniaSproutBlockEntity extends BlockEntity {
     }
 
     private static void move(Entity entity, Vec3 velocity) {
-        if (entity instanceof ServerPlayer player) player.connection.send(new ClientboundSetEntityMotionPacket(entity));
         if (getMagniaProperties(entity).shouldAddVelocity().test(entity)) {
             entity.addDeltaMovement(velocity);
         } else {
             entity.setDeltaMovement(velocity);
         }
         entity.hasImpulse = true;
+        if (entity instanceof ServerPlayer player) {
+            player.connection.send(new ClientboundSetEntityMotionPacket(entity));
+        } else {
+            // 1.21.1 stand-in for 3.0.7 Entity.needsSync
+            entity.hurtMarked = true;
+        }
     }
 
     static void doMagniaMovement(Entity entity, MagniaSproutBlockEntity blockEntity) {
@@ -132,7 +138,7 @@ public class MagniaSproutBlockEntity extends BlockEntity {
 
                     // As it gets close, the speed will slow down
 
-                    if (distance < 1.5F) velocity = velocity.scale((float) (0.75F + (distance / 2.0F) * 0.25F));
+                    if (distance < 1.5F) velocity = velocity.scale(Mth.lerp((float) (distance / 1.5), 0.75F, 1.0F));
 
                     move(entity, velocity);
 

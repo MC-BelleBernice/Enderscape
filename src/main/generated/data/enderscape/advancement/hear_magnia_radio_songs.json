@@ -1,0 +1,57 @@
+{
+  "parent": "minecraft:end/enter_end_gateway",
+  "criteria": {
+    "minecraft:overworld": {
+      "conditions": {
+        "location": {
+          "dimension": "minecraft:overworld"
+        }
+      },
+      "trigger": "enderscape:hear_magnia_radio_song"
+    },
+    "minecraft:the_nether": {
+      "conditions": {
+        "location": {
+          "dimension": "minecraft:the_nether"
+        }
+      },
+      "trigger": "enderscape:hear_magnia_radio_song"
+    },
+    "minecraft:the_end": {
+      "conditions": {
+        "location": {
+          "dimension": "minecraft:the_end"
+        }
+      },
+      "trigger": "enderscape:hear_magnia_radio_song"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.enderscape.hear_magnia_radio_songs.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "enderscape:magnia_radio"
+    },
+    "title": {
+      "translate": "advancement.enderscape.hear_magnia_radio_songs"
+    }
+  },
+  "requirements": [
+    [
+      "minecraft:overworld"
+    ],
+    [
+      "minecraft:the_nether"
+    ],
+    [
+      "minecraft:the_end"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  },
+  "sends_telemetry_event": true
+}

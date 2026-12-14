@@ -1,18 +1,24 @@
 package net.bunten.enderscape.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.bunten.enderscape.EnderscapeConfig;
+import net.bunten.enderscape.block.DriftJellyBlock;
 import net.bunten.enderscape.entity.rubblemite.Rubblemite;
 import net.bunten.enderscape.registry.EnderscapeAttributes;
 import net.bunten.enderscape.registry.EnderscapeMobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Endermite;
 import net.minecraft.world.entity.monster.Silverfish;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -21,6 +27,14 @@ public class EntityMixin {
 
     @Unique
     private final Entity self = (Entity) (Object) this;
+
+    @Unique
+    private Vec3 enderscape$deltaBeforeHorizontalRestitution;
+
+    @ModifyConstant(method = "checkBelowWorld", constant = @Constant(intValue = 64))
+    public int Enderscape$changeBelowWorldPoint(int original) {
+        return -EnderscapeConfig.getInstance().outerVoidHeightTreshold;
+    }
 
     @Inject(method = "turn", at = @At(value = "HEAD"), cancellable = true)
     public void Enderscape$cancelTurning(double d, double e, CallbackInfo info) {
@@ -62,5 +76,19 @@ public class EntityMixin {
     @ModifyArg(method = "playMuffledStepSound", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V"), index = 1)
     public float Enderscape$adjustMuffledStepSoundVolume(float original) {
         return Math.max(0, original * (float) EnderscapeAttributes.getStealthMultiplier(self));
+    }
+
+    // 1.21.1 inlines horizontal restitution as the only setDeltaMovement(DDD) in move (no restituteMovementAfterCollisions).
+    @Inject(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setDeltaMovement(DDD)V"))
+    private void Enderscape$captureBeforeHorizontalRestitution(CallbackInfo info) {
+        enderscape$deltaBeforeHorizontalRestitution = self.getDeltaMovement();
+    }
+
+    @Inject(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setDeltaMovement(DDD)V", shift = At.Shift.AFTER))
+    private void Enderscape$preserveHorizontalOnDriftJelly(CallbackInfo info, @Local BlockState blockstate) {
+        if (blockstate.getBlock() instanceof DriftJellyBlock && enderscape$deltaBeforeHorizontalRestitution != null) {
+            self.setDeltaMovement(enderscape$deltaBeforeHorizontalRestitution);
+        }
+        enderscape$deltaBeforeHorizontalRestitution = null;
     }
 }

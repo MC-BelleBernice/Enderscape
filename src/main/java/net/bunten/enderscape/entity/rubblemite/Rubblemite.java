@@ -5,6 +5,7 @@ import io.netty.buffer.ByteBuf;
 import net.bunten.enderscape.entity.ai.EnderscapeMemory;
 import net.bunten.enderscape.registry.EnderscapeEntityDataSerializers;
 import net.bunten.enderscape.registry.EnderscapeEntitySounds;
+import net.bunten.enderscape.registry.EnderscapeMobEffects;
 import net.bunten.enderscape.registry.tag.EnderscapeBlockTags;
 import net.bunten.enderscape.registry.tag.EnderscapeDamageTypeTags;
 import net.minecraft.core.BlockPos;
@@ -53,6 +54,8 @@ public class Rubblemite extends Monster {
     public Rubblemite(EntityType<? extends Rubblemite> type, Level world) {
         super(type, world);
         setPathfindingMalus(PathType.WATER, -1);
+        setPathfindingMalus(PathType.DAMAGE_FIRE, 2.0F);
+        setPathfindingMalus(PathType.DANGER_OTHER, 0.0F);
         xpReward = 5;
     }
 
@@ -211,8 +214,23 @@ public class Rubblemite extends Monster {
         brain.setMemoryWithExpiry(EnderscapeMemory.RUBBLEMITE_DASH_ON_COOLDOWN.get(), true, 20);
     }
 
+    public void handleStunned() {
+        setState(State.IDLING);
+        brain.eraseMemory(EnderscapeMemory.RUBBLEMITE_HIDING_DURATION.get());
+        brain.eraseMemory(EnderscapeMemory.RUBBLEMITE_PREPARING_DASH.get());
+        brain.eraseMemory(EnderscapeMemory.RUBBLEMITE_PREPARING_DASH_TIME.get());
+    }
+
     public boolean canHideInShell() {
-        return getState() == State.IDLING && !RubblemiteAI.isShellCoolingDown(this);
+        return !EnderscapeMobEffects.isStunned(this) && getState() == State.IDLING && !RubblemiteAI.isShellCoolingDown(this);
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!level().isClientSide() && EnderscapeMobEffects.isStunned(this)) {
+            handleStunned();
+        }
     }
 
     public boolean shouldStopDashing() {

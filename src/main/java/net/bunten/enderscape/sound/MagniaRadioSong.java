@@ -21,14 +21,16 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
 
-public record MagniaRadioSong(Holder<SoundEvent> soundEvent, Component description, float lengthInSeconds, int exclusiveSignal, TagKey<Biome> permittedBiomes) {
+import java.util.Optional;
+
+public record MagniaRadioSong(Holder<SoundEvent> soundEvent, Component description, float lengthInSeconds, Optional<Integer> exclusiveSignal, Optional<TagKey<Biome>> permittedBiomes) {
     public static final Codec<MagniaRadioSong> DIRECT_CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
                     SoundEvent.CODEC.fieldOf("sound_event").forGetter(MagniaRadioSong::soundEvent),
                     ComponentSerialization.CODEC.fieldOf("description").forGetter(MagniaRadioSong::description),
                     ExtraCodecs.POSITIVE_FLOAT.fieldOf("length_in_seconds").forGetter(MagniaRadioSong::lengthInSeconds),
-                    ExtraCodecs.intRange(0, 15).fieldOf("exclusive_signal").forGetter(MagniaRadioSong::exclusiveSignal),
-                    TagKey.codec(Registries.BIOME).fieldOf("permitted_biomes").forGetter(MagniaRadioSong::permittedBiomes)
+                    ExtraCodecs.intRange(0, 15).optionalFieldOf("exclusive_signal").forGetter(MagniaRadioSong::exclusiveSignal),
+                    TagKey.codec(Registries.BIOME).optionalFieldOf("permitted_biomes").forGetter(MagniaRadioSong::permittedBiomes)
             ).apply(instance, MagniaRadioSong::new)
     );
 
@@ -39,15 +41,15 @@ public record MagniaRadioSong(Holder<SoundEvent> soundEvent, Component descripti
             MagniaRadioSong::description,
             ByteBufCodecs.FLOAT,
             MagniaRadioSong::lengthInSeconds,
-            ByteBufCodecs.VAR_INT,
+            ByteBufCodecs.optional(ByteBufCodecs.VAR_INT),
             MagniaRadioSong::exclusiveSignal,
-            streamCodec(Registries.BIOME),
+            ByteBufCodecs.optional(streamCodec(Registries.BIOME)),
             MagniaRadioSong::permittedBiomes,
             MagniaRadioSong::new
     );
 
     public static <T> StreamCodec<ByteBuf, TagKey<T>> streamCodec(ResourceKey<? extends Registry<T>> key) {
-        return ResourceLocation.STREAM_CODEC.map((location) -> TagKey.create(key, location), TagKey::location);
+        return ResourceLocation.STREAM_CODEC.map(location -> TagKey.create(key, location), TagKey::location);
     }
 
     public static final Codec<Holder<MagniaRadioSong>> CODEC = RegistryFixedCodec.create(EnderscapeRegistries.MAGNIA_RADIO_SONG);

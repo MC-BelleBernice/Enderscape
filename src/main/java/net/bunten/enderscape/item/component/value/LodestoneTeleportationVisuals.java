@@ -18,15 +18,21 @@ public record LodestoneTeleportationVisuals(
         AssetInfo vignetteTexture
 ) {
 
-    public static final ParticleOptions DEFAULT_TELEPORT_OUT_PARTICLE = EnderscapeParticles.MIRROR_TELEPORT_OUT.get();
-    public static final ParticleOptions DEFAULT_TELEPORT_IN_PARTICLE = EnderscapeParticles.MIRROR_TELEPORT_IN.get();
+    public ParticleOptions resolvedTeleportOut() {
+        return teleportOutParticle.getType() == ParticleTypes.PORTAL ? EnderscapeParticles.MIRROR_TELEPORT_OUT.get() : teleportOutParticle;
+    }
+
+    public ParticleOptions resolvedTeleportIn() {
+        return teleportInParticle.getType() == ParticleTypes.REVERSE_PORTAL ? EnderscapeParticles.MIRROR_TELEPORT_IN.get() : teleportInParticle;
+    }
+
     public static final AssetInfo DEFAULT_OVERLAY_TEXTURE = assetOf(Enderscape.id("misc/overlay"));
     public static final AssetInfo DEFAULT_VIGNETTE_TEXTURE = assetOf(Enderscape.id("misc/vignette"));
 
     public static final Codec<LodestoneTeleportationVisuals> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
-                    ParticleTypes.CODEC.optionalFieldOf("teleport_out_particle", DEFAULT_TELEPORT_OUT_PARTICLE).forGetter(LodestoneTeleportationVisuals::teleportOutParticle),
-                    ParticleTypes.CODEC.optionalFieldOf("teleport_in_particle", DEFAULT_TELEPORT_IN_PARTICLE).forGetter(LodestoneTeleportationVisuals::teleportInParticle),
+                    ParticleTypes.CODEC.optionalFieldOf("teleport_out_particle", ParticleTypes.PORTAL).forGetter(LodestoneTeleportationVisuals::teleportOutParticle),
+                    ParticleTypes.CODEC.optionalFieldOf("teleport_in_particle", ParticleTypes.REVERSE_PORTAL).forGetter(LodestoneTeleportationVisuals::teleportInParticle),
                     AssetInfo.CODEC.optionalFieldOf("overlay_texture", DEFAULT_OVERLAY_TEXTURE).forGetter(LodestoneTeleportationVisuals::overlayTexture),
                     AssetInfo.CODEC.optionalFieldOf("vignette_texture", DEFAULT_VIGNETTE_TEXTURE).forGetter(LodestoneTeleportationVisuals::vignetteTexture)
             ).apply(instance, LodestoneTeleportationVisuals::new)
@@ -47,8 +53,8 @@ public record LodestoneTeleportationVisuals(
     public static final LodestoneTeleportationVisuals DEFAULT = Builder.create().build();
 
     public static class Builder {
-        private ParticleOptions teleportOutParticle = DEFAULT_TELEPORT_OUT_PARTICLE;
-        private ParticleOptions teleportInParticle = DEFAULT_TELEPORT_IN_PARTICLE;
+        private ParticleOptions teleportOutParticle = ParticleTypes.PORTAL;
+        private ParticleOptions teleportInParticle = ParticleTypes.REVERSE_PORTAL;
         private AssetInfo overlayTexture = DEFAULT_OVERLAY_TEXTURE;
         private AssetInfo vignetteTexture = DEFAULT_VIGNETTE_TEXTURE;
 

@@ -7,6 +7,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.item.DyeColor;
 
 import java.util.function.UnaryOperator;
 
@@ -26,6 +27,9 @@ public class EnderscapeDataComponents {
     public static final DataComponentType<Integer> CURRENT_FUEL = register("current_fuel", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
     public static final DataComponentType<Integer> DISTANCE_TO_INCREASE = register("distance_to_increase", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final DataComponentType<DyeColor> DYE_COLOR = register("dye_color", builder -> builder.persistent(DyeColor.CODEC).networkSynchronized(DyeColor.STREAM_CODEC).cacheEncoding());
+    public static final DataComponentType<LodestoneTeleportation> LODESTONE_TELEPORTATION = register("lodestone_teleportation", builder -> builder.persistent(LodestoneTeleportation.CODEC).networkSynchronized(LodestoneTeleportation.STREAM_CODEC).cacheEncoding());
+    public static final DataComponentType<StunAttack> STUN_ATTACK = register("stun_attack", builder -> builder.persistent(StunAttack.CODEC).networkSynchronized(StunAttack.STREAM_CODEC).cacheEncoding());
 
 
     private static <T> DataComponentType<T> register(String string, UnaryOperator<DataComponentType.Builder<T>> unaryOperator) {

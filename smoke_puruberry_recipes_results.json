@@ -1,0 +1,253 @@
+{
+  "Results": [
+    {
+      "Label": "forceload",
+      "Command": "forceload add 16 16 48 48",
+      "Response": "Marked 8 chunks in Overworld from [1, 1] to [3, 3] to be force loaded\n"
+    },
+    {
+      "Label": "clear",
+      "Command": "fill 29 69 29 40 74 35 minecraft:air",
+      "Response": "Successfully filled 428 block(s)\n"
+    },
+    {
+      "Label": "platform",
+      "Command": "fill 29 69 29 40 69 35 minecraft:stone",
+      "Response": "Successfully filled 84 block(s)\n"
+    },
+    {
+      "Label": "roof",
+      "Command": "fill 29 73 29 40 73 35 minecraft:stone",
+      "Response": "Successfully filled 84 block(s)\n"
+    },
+    {
+      "Label": "kill_old",
+      "Command": "kill @e[tag=es_puru]",
+      "Response": "Killed 2 entities\n"
+    },
+    {
+      "Label": "give_puruberry",
+      "Command": "give @a enderscape:puruberry 1",
+      "Response": "No player was found\n"
+    },
+    {
+      "Label": "summon_stand",
+      "Command": "summon minecraft:armor_stand 32 70 32 {Tags:[\"es_puru\",\"es_puru_stand\"],NoGravity:1b,ShowArms:1b,Invisible:1b,HandItems:[{id:\"enderscape:puruberry\",count:1},{}]}",
+      "Response": "Summoned new Armor Stand\n"
+    },
+    {
+      "Label": "puruberry_components",
+      "Command": "data get entity @e[tag=es_puru_stand,limit=1] HandItems[0].components",
+      "Response": "Found no elements matching HandItems[0].components\n"
+    },
+    {
+      "Label": "puruberry_item_id",
+      "Command": "data get entity @e[tag=es_puru_stand,limit=1] HandItems[0].id",
+      "Response": "Armor Stand has the following entity data: \"enderscape:puruberry\"\n"
+    },
+    {
+      "Label": "summon_pig",
+      "Command": "summon minecraft:pig 34 70 32 {Tags:[\"es_puru\",\"es_puru_pig\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Silent:1b}",
+      "Response": "Summoned new Pig\n"
+    },
+    {
+      "Label": "set_voided_health",
+      "Command": "data modify entity @e[tag=es_puru_pig,limit=1] \"neoforge:attachments\".\"enderscape:voided_health\" set value 6.0f",
+      "Response": "Modified entity data of Pig\n"
+    },
+    {
+      "Label": "baseline_voided",
+      "Command": "data get entity @e[tag=es_puru_pig,limit=1] \"neoforge:attachments\".\"enderscape:voided_health\"",
+      "Response": "Pig has the following entity data: 6.0f\n"
+    },
+    {
+      "Label": "baseline_effects",
+      "Command": "data get entity @e[tag=es_puru_pig,limit=1] active_effects",
+      "Response": "Found no elements matching active_effects\n"
+    },
+    {
+      "Label": "apply_purify_food_effect",
+      "Command": "effect give @e[tag=es_puru_pig,limit=1] enderscape:void_purification 15 0",
+      "Response": "Applied effect Void Purification to Pig\n"
+    },
+    {
+      "Label": "after_effect_started",
+      "Command": "data get entity @e[tag=es_puru_pig,limit=1] active_effects",
+      "Response": "Pig has the following entity data: [{duration: 300, show_icon: 1b, \"neoforge:cures\": [\"protected_by_totem\", \"milk\"], id: \"enderscape:void_purification\"}]\n"
+    },
+    {
+      "Label": "voided_after_start",
+      "Command": "data get entity @e[tag=es_puru_pig,limit=1] \"neoforge:attachments\".\"enderscape:voided_health\"",
+      "Response": "Pig has the following entity data: 6.0f\n"
+    },
+    {
+      "Label": "voided_after_5s",
+      "Command": "data get entity @e[tag=es_puru_pig,limit=1] \"neoforge:attachments\".\"enderscape:voided_health\"",
+      "Response": "Pig has the following entity data: 4.0f\n"
+    },
+    {
+      "Label": "effects_after_5s",
+      "Command": "data get entity @e[tag=es_puru_pig,limit=1] active_effects",
+      "Response": "Pig has the following entity data: [{duration: 200, show_icon: 1b, \"neoforge:cures\": [\"protected_by_totem\", \"milk\"], id: \"enderscape:void_purification\"}]\n"
+    },
+    {
+      "Label": "voided_after_10s",
+      "Command": "data get entity @e[tag=es_puru_pig,limit=1] \"neoforge:attachments\".\"enderscape:voided_health\"",
+      "Response": "Pig has the following entity data: 2.0f\n"
+    },
+    {
+      "Label": "recipe_enderscape:cracked_end_stone_bricks",
+      "Command": "recipe give @a enderscape:cracked_end_stone_bricks",
+      "Response": "No player was found\n"
+    },
+    {
+      "Label": "recipe_enderscape:cracked_mirestone_bricks",
+      "Command": "recipe give @a enderscape:cracked_mirestone_bricks",
+      "Response": "No player was found\n"
+    },
+    {
+      "Label": "recipe_enderscape:overgrown_end_stone_bricks_from_celestial_growth",
+      "Command": "recipe give @a enderscape:overgrown_end_stone_bricks_from_celestial_growth",
+      "Response": "No player was found\n"
+    },
+    {
+      "Label": "recipe_enderscape:overgrown_mirestone_bricks_from_corrupt_growth",
+      "Command": "recipe give @a enderscape:overgrown_mirestone_bricks_from_corrupt_growth",
+      "Response": "No player was found\n"
+    },
+    {
+      "Label": "recipe_enderscape:overgrown_end_stone_brick_stairs",
+      "Command": "recipe give @a enderscape:overgrown_end_stone_brick_stairs",
+      "Response": "No player was found\n"
+    },
+    {
+      "Label": "recipe_enderscape:overgrown_mirestone_brick_slab",
+      "Command": "recipe give @a enderscape:overgrown_mirestone_brick_slab",
+      "Response": "No player was found\n"
+    },
+    {
+      "Label": "recipe_enderscape:overgrown_end_stone_brick_wall",
+      "Command": "recipe give @a enderscape:overgrown_end_stone_brick_wall",
+      "Response": "No player was found\n"
+    },
+    {
+      "Label": "recipe_enderscape:mirestone_bricks_from_overgrown_mirestone_bricks",
+      "Command": "recipe give @a enderscape:mirestone_bricks_from_overgrown_mirestone_bricks",
+      "Response": "No player was found\n"
+    },
+    {
+      "Label": "furnace_place",
+      "Command": "setblock 36 70 32 minecraft:furnace[facing=north]",
+      "Response": "Changed the block at 36, 70, 32\n"
+    },
+    {
+      "Label": "furnace_items",
+      "Command": "data merge block 36 70 32 {Items:[{Slot:0b,id:\"minecraft:end_stone_bricks\",count:1},{Slot:1b,id:\"minecraft:lava_bucket\",count:1}]}",
+      "Response": "Modified block data of 36, 70, 32\n"
+    },
+    {
+      "Label": "furnace_baseline",
+      "Command": "data get block 36 70 32 Items",
+      "Response": "36, 70, 32 has the following block data: [{count: 1, Slot: 0b, id: \"minecraft:end_stone_bricks\"}, {count: 1, Slot: 1b, id: \"minecraft:lava_bucket\"}]\n"
+    },
+    {
+      "Label": "furnace_after",
+      "Command": "data get block 36 70 32 Items",
+      "Response": "36, 70, 32 has the following block data: [{count: 1, Slot: 0b, id: \"minecraft:end_stone_bricks\"}, {count: 1, Slot: 1b, id: \"minecraft:bucket\"}]\n"
+    },
+    {
+      "Label": "crafter_place",
+      "Command": "setblock 38 70 32 minecraft:crafter[orientation=north_up,triggered=false]",
+      "Response": "Changed the block at 38, 70, 32\n"
+    },
+    {
+      "Label": "hopper_out",
+      "Command": "setblock 38 69 32 minecraft:chest",
+      "Response": "Changed the block at 38, 69, 32\n"
+    },
+    {
+      "Label": "crafter_items",
+      "Command": "data merge block 38 70 32 {Items:[{Slot:0b,id:\"minecraft:end_stone_bricks\",count:1},{Slot:1b,id:\"enderscape:celestial_growth\",count:1}]}",
+      "Response": "Modified block data of 38, 70, 32\n"
+    },
+    {
+      "Label": "crafter_baseline",
+      "Command": "data get block 38 70 32 Items",
+      "Response": "38, 70, 32 has the following block data: [{count: 1, Slot: 0b, id: \"minecraft:end_stone_bricks\"}, {count: 1, Slot: 1b, id: \"enderscape:celestial_growth\"}]\n"
+    },
+    {
+      "Label": "trigger_on",
+      "Command": "setblock 38 70 31 minecraft:redstone_block",
+      "Response": "Changed the block at 38, 70, 31\n"
+    },
+    {
+      "Label": "trigger_off",
+      "Command": "setblock 38 70 31 minecraft:air",
+      "Response": "Changed the block at 38, 70, 31\n"
+    },
+    {
+      "Label": "crafter_after_items",
+      "Command": "data get block 38 70 32 Items",
+      "Response": "38, 70, 32 has the following block data: []\n"
+    },
+    {
+      "Label": "chest_after",
+      "Command": "data get block 38 69 32 Items",
+      "Response": "38, 69, 32 has the following block data: []\n"
+    }
+  ],
+  "RecipeResults": [
+    {
+      "Recipe": "enderscape:cracked_end_stone_bricks",
+      "Status": "PASS",
+      "Response": "No player was found\n"
+    },
+    {
+      "Recipe": "enderscape:cracked_mirestone_bricks",
+      "Status": "PASS",
+      "Response": "No player was found\n"
+    },
+    {
+      "Recipe": "enderscape:overgrown_end_stone_bricks_from_celestial_growth",
+      "Status": "PASS",
+      "Response": "No player was found\n"
+    },
+    {
+      "Recipe": "enderscape:overgrown_mirestone_bricks_from_corrupt_growth",
+      "Status": "PASS",
+      "Response": "No player was found\n"
+    },
+    {
+      "Recipe": "enderscape:overgrown_end_stone_brick_stairs",
+      "Status": "PASS",
+      "Response": "No player was found\n"
+    },
+    {
+      "Recipe": "enderscape:overgrown_mirestone_brick_slab",
+      "Status": "PASS",
+      "Response": "No player was found\n"
+    },
+    {
+      "Recipe": "enderscape:overgrown_end_stone_brick_wall",
+      "Status": "PASS",
+      "Response": "No player was found\n"
+    },
+    {
+      "Recipe": "enderscape:mirestone_bricks_from_overgrown_mirestone_bricks",
+      "Status": "PASS",
+      "Response": "No player was found\n"
+    }
+  ],
+  "Verdicts": {
+    "PurifyEffect": true,
+    "FoodComponentHint": false,
+    "BaselineVoided": 6.0,
+    "VoidedAfter5s": 4.0,
+    "VoidedAfter10s": 2.0,
+    "VoidedDecreased": true,
+    "RecipeGivePass": 8,
+    "RecipeGiveFail": 0,
+    "FurnaceCracked": false,
+    "CrafterOvergrown": false
+  }
+}

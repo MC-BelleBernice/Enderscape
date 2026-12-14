@@ -1,0 +1,144 @@
+{
+  "Timestamp": "2026-12-14T03:38:42.9355766+02:00",
+  "Verdicts": {
+    "mirror_summon": "PASS",
+    "mirror_lodestone_default_present": "PASS",
+    "mirror_bogus_component_absent": "PASS",
+    "mirror_lodestone_data_get": "PASS",
+    "rebound_book": "PASS",
+    "resonance_book": "PASS"
+  },
+  "Results": [
+    {
+      "Label": "ow_forceload",
+      "Command": "forceload add 0 0",
+      "Response": "No chunks were marked for force loading\n"
+    },
+    {
+      "Label": "ow_platform",
+      "Command": "fill -2 63 -2 2 63 2 minecraft:stone",
+      "Response": "No blocks were filled\n"
+    },
+    {
+      "Label": "kill_old",
+      "Command": "kill @e[tag=es_mirror_probe]",
+      "Response": "Killed 3 entities\n"
+    },
+    {
+      "Label": "summon_mirror",
+      "Command": "summon minecraft:item 0 64 0 {PickupDelay:32767,Age:-32768,Tags:[\"es_mirror_probe\",\"es_mirror_item\"],Item:{id:\"enderscape:mirror\",count:1}}",
+      "Response": "Summoned new Mirror\n"
+    },
+    {
+      "Label": "mirror_item_id",
+      "Command": "data get entity @e[tag=es_mirror_item,limit=1] Item.id",
+      "Response": "Mirror has the following entity data: \"enderscape:mirror\"\n"
+    },
+    {
+      "Label": "mirror_item_full",
+      "Command": "data get entity @e[tag=es_mirror_item,limit=1] Item",
+      "Response": "Mirror has the following entity data: {count: 1, id: \"enderscape:mirror\"}\n"
+    },
+    {
+      "Label": "mirror_components_default",
+      "Command": "data get entity @e[tag=es_mirror_item,limit=1] Item.components",
+      "Response": "Found no elements matching Item.components\n"
+    },
+    {
+      "Label": "mirror_lodestone_default",
+      "Command": "data get entity @e[tag=es_mirror_item,limit=1] Item.components.\"enderscape:lodestone_teleportation\"",
+      "Response": "Found no elements matching Item.components\n"
+    },
+    {
+      "Label": "summon_as",
+      "Command": "summon minecraft:armor_stand 0 64 1 {NoGravity:1b,Tags:[\"es_mirror_probe\",\"es_mirror_as\"],HandItems:[{id:\"enderscape:mirror\",count:1},{}]}",
+      "Response": "Summoned new Armor Stand\n"
+    },
+    {
+      "Label": "as_hand_item",
+      "Command": "data get entity @e[tag=es_mirror_as,limit=1] HandItems[0].id",
+      "Response": "Armor Stand has the following entity data: \"enderscape:mirror\"\n"
+    },
+    {
+      "Label": "as_if_items_lodestone",
+      "Command": "execute if items entity @e[tag=es_mirror_as,limit=1] weapon.mainhand enderscape:mirror[enderscape:lodestone_teleportation] run say LODSTONE_DEFAULT_PRESENT",
+      "Response": ""
+    },
+    {
+      "Label": "as_if_items_bogus",
+      "Command": "execute if items entity @e[tag=es_mirror_as,limit=1] weapon.mainhand enderscape:mirror[enderscape:not_a_real_component] run say BOGUS_PRESENT",
+      "Response": "Unknown item component 'enderscape:not_a_real_component'\n..._component] run say BOGUS_PRESENT<--[HERE]\n"
+    },
+    {
+      "Label": "summon_mirror_override",
+      "Command": "summon minecraft:item 0 65 0 {PickupDelay:32767,Age:-32768,Tags:[\"es_mirror_probe\",\"es_mirror_override\"],Item:{id:\"enderscape:mirror\",count:1,components:{\"enderscape:lodestone_teleportation\":{name_has_prefix:0b}}}}",
+      "Response": "Summoned new Mirror\n"
+    },
+    {
+      "Label": "mirror_override_components",
+      "Command": "data get entity @e[tag=es_mirror_override,limit=1] Item.components",
+      "Response": "Mirror has the following entity data: {\"enderscape:lodestone_teleportation\": {name_has_prefix: 0b}}\n"
+    },
+    {
+      "Label": "mirror_override_lodestone",
+      "Command": "data get entity @e[tag=es_mirror_override,limit=1] Item.components.\"enderscape:lodestone_teleportation\"",
+      "Response": "Mirror has the following entity data: {name_has_prefix: 0b}\n"
+    },
+    {
+      "Label": "give_mirror",
+      "Command": "give @a enderscape:mirror",
+      "Response": "No player was found\n"
+    },
+    {
+      "Label": "give_mirror_component",
+      "Command": "give @a enderscape:mirror[enderscape:lodestone_teleportation={name_has_prefix:false}]",
+      "Response": "No player was found\n"
+    },
+    {
+      "Label": "summon_rebound_book",
+      "Command": "summon minecraft:item 1 64 0 {PickupDelay:32767,Age:-32768,Tags:[\"es_mirror_probe\",\"es_book_rebound\"],Item:{id:\"minecraft:enchanted_book\",count:1,components:{\"minecraft:stored_enchantments\":{levels:{\"enderscape:rebound\":1}}}}}",
+      "Response": "Summoned new Enchanted Book\n"
+    },
+    {
+      "Label": "rebound_book_components",
+      "Command": "data get entity @e[tag=es_book_rebound,limit=1] Item.components",
+      "Response": "Enchanted Book has the following entity data: {\"minecraft:stored_enchantments\": {levels: {\"enderscape:rebound\": 1}}}\n"
+    },
+    {
+      "Label": "rebound_book_stored",
+      "Command": "data get entity @e[tag=es_book_rebound,limit=1] Item.components.\"minecraft:stored_enchantments\"",
+      "Response": "Enchanted Book has the following entity data: {levels: {\"enderscape:rebound\": 1}}\n"
+    },
+    {
+      "Label": "summon_resonance_book",
+      "Command": "summon minecraft:item 2 64 0 {PickupDelay:32767,Age:-32768,Tags:[\"es_mirror_probe\",\"es_book_resonance\"],Item:{id:\"minecraft:enchanted_book\",count:1,components:{\"minecraft:stored_enchantments\":{levels:{\"enderscape:resonance\":1}}}}}",
+      "Response": "Summoned new Enchanted Book\n"
+    },
+    {
+      "Label": "resonance_book_components",
+      "Command": "data get entity @e[tag=es_book_resonance,limit=1] Item.components",
+      "Response": "Enchanted Book has the following entity data: {\"minecraft:stored_enchantments\": {levels: {\"enderscape:resonance\": 1}}}\n"
+    },
+    {
+      "Label": "resonance_book_stored",
+      "Command": "data get entity @e[tag=es_book_resonance,limit=1] Item.components.\"minecraft:stored_enchantments\"",
+      "Response": "Enchanted Book has the following entity data: {levels: {\"enderscape:resonance\": 1}}\n"
+    },
+    {
+      "Label": "give_rebound_book",
+      "Command": "give @a minecraft:enchanted_book[minecraft:stored_enchantments={levels:{\"enderscape:rebound\":1}}]",
+      "Response": "No player was found\n"
+    },
+    {
+      "Label": "give_resonance_book",
+      "Command": "give @a minecraft:enchanted_book[minecraft:stored_enchantments={levels:{\"enderscape:resonance\":1}}]",
+      "Response": "No player was found\n"
+    }
+  ],
+  "EvidenceNotes": [
+    "latest.log: [Not Secure] [Rcon] LODSTONE_DEFAULT_PRESENT — execute if items matched enderscape:lodestone_teleportation on default mirror",
+    "data get Item.components on default mirror omits defaults (expected); override shows enderscape:lodestone_teleportation",
+    "bogus component: Unknown item component (negative control PASS)",
+    "rebound/resonance books: summon + stored_enchantments data get PASS; give parse OK (No player)"
+  ]
+}

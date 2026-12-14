@@ -1,6 +1,7 @@
 package net.bunten.enderscape.mixin;
 
 import net.bunten.enderscape.EnderscapeConfig;
+import net.bunten.enderscape.registry.EnderscapeMobEffects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -26,6 +27,9 @@ public abstract class ShulkerMixin extends AbstractGolem {
         super(entityType, level);
     }
 
+    @Unique
+    private final Shulker shulker = (Shulker) (Object) this;
+
     @Inject(method = "getHurtSound", at = @At("HEAD"), cancellable = true)
     public void Enderscape$hurtServer(DamageSource source, CallbackInfoReturnable<SoundEvent> info) {
         if (Enderscape$isPiercingArrow(source)) info.setReturnValue(SoundEvents.SHULKER_HURT);
@@ -38,6 +42,11 @@ public abstract class ShulkerMixin extends AbstractGolem {
 
     @Unique
     private boolean Enderscape$isPiercingArrow(DamageSource source) {
-        return EnderscapeConfig.getInstance().shulkerHurtByPiercing && isClosed() && source.getDirectEntity() instanceof AbstractArrow arrow && arrow.getPierceLevel() > 0;
+            return EnderscapeConfig.getInstance().shulkerHurtByPiercing && isClosed() && source.getDirectEntity() instanceof AbstractArrow arrow && arrow.getPierceLevel() > 0;
+    }
+
+    @Inject(method = "teleportSomewhere", at = @At("HEAD"), cancellable = true)
+    public void Enderscape$cancelTeleport(CallbackInfoReturnable<Boolean> info) {
+        if (EnderscapeMobEffects.isStunned(shulker)) info.setReturnValue(false);
     }
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "nebulite",
+  "ingredient": {
+    "item": "enderscape:nebulite_ore"
+  },
+  "result": {
+    "id": "enderscape:nebulite"
+  }
+}

@@ -1,6 +1,7 @@
 package net.bunten.enderscape.datagen;
 
 import net.bunten.enderscape.Enderscape;
+import net.bunten.enderscape.registry.EnderscapeMusic;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagsProvider;
@@ -8,6 +9,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import static net.bunten.enderscape.registry.tag.EnderscapeSoundEventTags.AMBIENCE_REPLACEABLE_BY_ENDERSCAPE;
+import static net.bunten.enderscape.registry.tag.EnderscapeSoundEventTags.STRUCTURE_MUSIC;
 import static net.minecraft.sounds.SoundEvents.*;
 
 public class EnderscapeSoundEventTagProvider extends TagsProvider<SoundEvent> {
@@ -23,6 +25,11 @@ public class EnderscapeSoundEventTagProvider extends TagsProvider<SoundEvent> {
                 AMBIENT_WARPED_FOREST_ADDITIONS.key(),
                 AMBIENT_WARPED_FOREST_LOOP.key(),
                 AMBIENT_WARPED_FOREST_MOOD.key()
+        );
+
+        tag(STRUCTURE_MUSIC).add(
+                EnderscapeMusic.STRUCTURE_END_CITY.getEvent().unwrapKey().orElseThrow(),
+                EnderscapeMusic.STRUCTURE_STRONGHOLD.getEvent().unwrapKey().orElseThrow()
         );
     }
 }

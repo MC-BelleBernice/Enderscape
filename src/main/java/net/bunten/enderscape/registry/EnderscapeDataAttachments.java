@@ -2,6 +2,10 @@ package net.bunten.enderscape.registry;
 
 import com.mojang.serialization.Codec;
 import net.bunten.enderscape.Enderscape;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.util.Unit;
+import net.minecraft.world.phys.Vec3;
 import net.bunten.enderscape.entity.DashJumpUser;
 import net.bunten.enderscape.entity.DashJumpUserData;
 import net.bunten.enderscape.entity.EndTrialSpawnable;
@@ -41,11 +45,13 @@ public class EnderscapeDataAttachments {
     public static final Supplier<AttachmentType<Float>> VOIDED_HEALTH = register("voided_health", () -> AttachmentType
             .builder(() -> 0.0F)
             .serialize(Codec.FLOAT)
+            .sync(ByteBufCodecs.FLOAT)
             .build()
     );
     public static final Supplier<AttachmentType<Integer>> VOID_TICKS = register("void_ticks", () -> AttachmentType
             .builder(() -> 0)
             .serialize(Codec.INT)
+            .sync(ByteBufCodecs.VAR_INT)
             .build()
     );
     public static final Supplier<AttachmentType<Integer>> VOID_TICK_DOWN_DELAY = register("void_tick_down_delay", () -> AttachmentType
@@ -61,6 +67,7 @@ public class EnderscapeDataAttachments {
     public static final Supplier<AttachmentType<Integer>> OUTER_VOID_TICKS = register("outer_void_ticks", () -> AttachmentType
             .builder(() -> 0)
             .serialize(Codec.INT)
+            .sync(ByteBufCodecs.VAR_INT)
             .build()
     );
     public static final Supplier<AttachmentType<Integer>> OUTER_VOID_TICK_REMOVAL_DELAY = register("outer_void_tick_removal_delay", () -> AttachmentType
@@ -71,6 +78,71 @@ public class EnderscapeDataAttachments {
     public static final Supplier<AttachmentType<Integer>> VOID_DESTRUCTION_TICKS = register("void_destruction_ticks", () -> AttachmentType
             .builder(() -> 0)
             .serialize(Codec.INT)
+            .build()
+    );
+    public static final Supplier<AttachmentType<java.util.Optional<GlobalPos>>> END_HAVEN_RESPAWN = register("end_haven_respawn", () -> AttachmentType
+            .<java.util.Optional<GlobalPos>>builder(() -> java.util.Optional.empty())
+            .serialize(GlobalPos.CODEC.listOf().xmap(
+                    list -> list.isEmpty() ? java.util.Optional.empty() : java.util.Optional.of(list.getFirst()),
+                    opt -> opt.map(java.util.List::of).orElseGet(java.util.List::of)
+            ))
+            .copyOnDeath()
+            .sync(net.minecraft.network.codec.ByteBufCodecs.optional(GlobalPos.STREAM_CODEC))
+            .build()
+    );
+    public static final Supplier<AttachmentType<Integer>> IDLE_TICKS = register("idle_ticks", () -> AttachmentType
+            .builder(() -> 0)
+            .serialize(Codec.INT)
+            .build()
+    );
+    public static final Supplier<AttachmentType<Vec3>> LAST_POSITION = register("last_position", () -> AttachmentType
+            .builder(() -> Vec3.ZERO)
+            .serialize(Vec3.CODEC)
+            .build()
+    );
+    public static final Supplier<AttachmentType<Integer>> ELYTRA_GROUND_TICKS = register("elytra_ground_ticks", () -> AttachmentType
+            .builder(() -> 0)
+            .serialize(Codec.INT)
+            .build()
+    );
+    public static final Supplier<AttachmentType<Integer>> MIDAIR_TICKS = register("midair_ticks", () -> AttachmentType
+            .builder(() -> 0)
+            .serialize(Codec.INT)
+            .sync(ByteBufCodecs.VAR_INT)
+            .build()
+    );
+    public static final Supplier<AttachmentType<Integer>> START_GLIDING_SOUND_COOLDOWN = register("start_gliding_sound_cooldown", () -> AttachmentType
+            .builder(() -> 0)
+            .serialize(Codec.INT)
+            .build()
+    );
+    public static final Supplier<AttachmentType<Integer>> STOP_GLIDING_SOUND_COOLDOWN = register("stop_gliding_sound_cooldown", () -> AttachmentType
+            .builder(() -> 0)
+            .serialize(Codec.INT)
+            .build()
+    );
+    public static final Supplier<AttachmentType<Integer>> DASH_JUMP_CHARGING_TICKS = register("dash_jump_charging_ticks", () -> AttachmentType
+            .builder(() -> 0)
+            .serialize(Codec.INT)
+            .sync(ByteBufCodecs.VAR_INT)
+            .build()
+    );
+    public static final Supplier<AttachmentType<Integer>> STUN_TICKS = register("stun_ticks", () -> AttachmentType
+            .builder(() -> 0)
+            .serialize(Codec.INT)
+            .sync(ByteBufCodecs.VAR_INT)
+            .build()
+    );
+
+    /** Transient flag while right-click melee stun runs player.attack (3.0.7 PERFORMING_STUN_ATTACK). */
+    public static final Supplier<AttachmentType<Unit>> PERFORMING_STUN_ATTACK = register("performing_stun_attack", () -> AttachmentType
+            .builder(() -> Unit.INSTANCE)
+            .build()
+    );
+
+    public static final Supplier<AttachmentType<Boolean>> PENDING_END_HAVEN_RESPAWN = register("pending_end_haven_respawn", () -> AttachmentType
+            .builder(() -> false)
+            .serialize(Codec.BOOL)
             .build()
     );
     

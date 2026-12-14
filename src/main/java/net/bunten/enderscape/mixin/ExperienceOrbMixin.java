@@ -32,14 +32,14 @@ public abstract class ExperienceOrbMixin extends Entity implements MagniaMoveabl
                 item -> false,
                 item -> 0.6F,
                 item -> 0.8F,
-                item -> true,
+                Entity::isAlive,
                 item -> orb.setNoGravity(true),
                 item -> item.setNoGravity(false)
         );
     }
 
     @Unique
-    private static final EntityDataAccessor<Integer> MAGNIA_COOLDOWN_DATA = SynchedEntityData.defineId(ExperienceOrbMixin.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> MAGNIA_COOLDOWN_DATA = SynchedEntityData.defineId(ExperienceOrb.class, EntityDataSerializers.INT);
 
     @Unique
     @Override

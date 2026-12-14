@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "enderscape:veradite"
+  },
+  "result": {
+    "id": "enderscape:veradite_bricks"
+  }
+}

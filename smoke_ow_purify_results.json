@@ -1,0 +1,172 @@
+[
+  {
+    "Label": "weather_clear",
+    "Command": "weather clear 999999",
+    "Response": "Set the weather to clear\n"
+  },
+  {
+    "Label": "time_day",
+    "Command": "time set day",
+    "Response": "Set the time to 1000\n"
+  },
+  {
+    "Label": "gamerule_daylight",
+    "Command": "gamerule doDaylightCycle false",
+    "Response": "Gamerule doDaylightCycle is now set to: false\n"
+  },
+  {
+    "Label": "gamerule_weather",
+    "Command": "gamerule doWeatherCycle false",
+    "Response": "Gamerule doWeatherCycle is now set to: false\n"
+  },
+  {
+    "Label": "forceload",
+    "Command": "forceload add -8 -8 24 24",
+    "Response": "Marked 8 chunks in Overworld from [-1, -1] to [1, 1] to be force loaded\n"
+  },
+  {
+    "Label": "clear_column",
+    "Command": "fill 6 99 6 10 319 10 minecraft:air",
+    "Response": "No blocks were filled\n"
+  },
+  {
+    "Label": "platform",
+    "Command": "fill 6 99 6 10 99 10 minecraft:stone",
+    "Response": "Successfully filled 25 block(s)\n"
+  },
+  {
+    "Label": "kill_old",
+    "Command": "kill @e[tag=es_ow_purify]",
+    "Response": "No entity was found\n"
+  },
+  {
+    "Label": "summon_pig",
+    "Command": "summon minecraft:pig 8 100 8 {Tags:[\"es_ow_purify\",\"es_ow_pig\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Silent:1b}",
+    "Response": "Summoned new Pig\n"
+  },
+  {
+    "Label": "pig_pos",
+    "Command": "data get entity @e[tag=es_ow_pig,limit=1] Pos",
+    "Response": "Pig has the following entity data: [8.5d, 100.0d, 8.5d]\n"
+  },
+  {
+    "Label": "pig_dim",
+    "Command": "data get entity @e[tag=es_ow_pig,limit=1] Dimension",
+    "Response": "Found no elements matching Dimension\n"
+  },
+  {
+    "Label": "set_voided_health",
+    "Command": "data modify entity @e[tag=es_ow_pig,limit=1] \"neoforge:attachments\".\"enderscape:voided_health\" set value 6.0f",
+    "Response": "Modified entity data of Pig\n"
+  },
+  {
+    "Label": "set_void_ticks",
+    "Command": "data modify entity @e[tag=es_ow_pig,limit=1] \"neoforge:attachments\".\"enderscape:void_ticks\" set value 90",
+    "Response": "Modified entity data of Pig\n"
+  },
+  {
+    "Label": "set_void_delay",
+    "Command": "data modify entity @e[tag=es_ow_pig,limit=1] \"neoforge:attachments\".\"enderscape:void_tick_down_delay\" set value 0",
+    "Response": "Nothing changed. The specified properties already have these values\n"
+  },
+  {
+    "Label": "give_corruption",
+    "Command": "effect give @e[tag=es_ow_pig,limit=1] enderscape:void_corruption 30 0 true",
+    "Response": "Applied effect Void Corruption to Pig\n"
+  },
+  {
+    "Label": "baseline_attach",
+    "Command": "data get entity @e[tag=es_ow_pig,limit=1] neoforge:attachments",
+    "Response": "Pig has the following entity data: {\"enderscape:void_tick_down_delay\": 0, \"enderscape:outer_void_tick_removal_delay\": 0, \"enderscape:voided_health\": 6.0f, \"enderscape:outer_void_ticks\": 0, \"enderscape:void_destruction_ticks\": 0, \"enderscape:void_ticks\": 90, \"enderscape:void_immunity_ticks\": 0, \"enderscape:last_position\": [8.5d, 100.0d, 8.5d]}\n"
+  },
+  {
+    "Label": "baseline_voided_health",
+    "Command": "data get entity @e[tag=es_ow_pig,limit=1] \"neoforge:attachments\".\"enderscape:voided_health\"",
+    "Response": "Pig has the following entity data: 6.0f\n"
+  },
+  {
+    "Label": "baseline_void_ticks",
+    "Command": "data get entity @e[tag=es_ow_pig,limit=1] \"neoforge:attachments\".\"enderscape:void_ticks\"",
+    "Response": "Pig has the following entity data: 90\n"
+  },
+  {
+    "Label": "baseline_effects",
+    "Command": "data get entity @e[tag=es_ow_pig,limit=1] active_effects",
+    "Response": "Pig has the following entity data: [{duration: 600, show_icon: 0b, \"neoforge:cures\": [\"protected_by_totem\", \"milk\"], id: \"enderscape:void_corruption\", show_particles: 0b}]\n"
+  },
+  {
+    "Label": "gametime",
+    "Command": "time query gametime",
+    "Response": "The time is 2529\n"
+  },
+  {
+    "Label": "after_gametime",
+    "Command": "time query gametime",
+    "Response": "The time is 2689\n"
+  },
+  {
+    "Label": "after_attach",
+    "Command": "data get entity @e[tag=es_ow_pig,limit=1] neoforge:attachments",
+    "Response": "Pig has the following entity data: {\"enderscape:void_tick_down_delay\": 89, \"enderscape:outer_void_tick_removal_delay\": 0, \"enderscape:voided_health\": 8.0f, \"enderscape:outer_void_ticks\": 0, \"enderscape:void_destruction_ticks\": 160, \"enderscape:void_ticks\": 90, \"enderscape:void_immunity_ticks\": 0, \"enderscape:last_position\": [8.5d, 100.0d, 8.5d]}\n"
+  },
+  {
+    "Label": "after_voided_health",
+    "Command": "data get entity @e[tag=es_ow_pig,limit=1] \"neoforge:attachments\".\"enderscape:voided_health\"",
+    "Response": "Pig has the following entity data: 8.0f\n"
+  },
+  {
+    "Label": "after_void_ticks",
+    "Command": "data get entity @e[tag=es_ow_pig,limit=1] \"neoforge:attachments\".\"enderscape:void_ticks\"",
+    "Response": "Pig has the following entity data: 90\n"
+  },
+  {
+    "Label": "after_void_delay",
+    "Command": "data get entity @e[tag=es_ow_pig,limit=1] \"neoforge:attachments\".\"enderscape:void_tick_down_delay\"",
+    "Response": "Pig has the following entity data: 89\n"
+  },
+  {
+    "Label": "after_effects",
+    "Command": "data get entity @e[tag=es_ow_pig,limit=1] active_effects",
+    "Response": "Pig has the following entity data: [{duration: 170, show_icon: 1b, \"neoforge:cures\": [\"protected_by_totem\", \"milk\"], ambient: 1b, id: \"enderscape:void_purification\", show_particles: 0b}, {duration: 439, show_icon: 0b, \"neoforge:cures\": [\"protected_by_totem\", \"milk\"], id: \"enderscape:void_corruption\", show_particles: 0b}]\n"
+  },
+  {
+    "Label": "after_health",
+    "Command": "data get entity @e[tag=es_ow_pig,limit=1] Health",
+    "Response": "Pig has the following entity data: 2.0f\n"
+  },
+  {
+    "Label": "end_forceload",
+    "Command": "execute in minecraft:the_end run forceload add 0 0",
+    "Response": "No chunks were marked for force loading\n"
+  },
+  {
+    "Label": "end_platform",
+    "Command": "execute in minecraft:the_end run fill -2 80 -2 2 80 2 minecraft:end_stone",
+    "Response": "Successfully filled 25 block(s)\n"
+  },
+  {
+    "Label": "summon_end_pig",
+    "Command": "execute in minecraft:the_end run summon minecraft:pig 0 81 0 {Tags:[\"es_ow_purify\",\"es_end_pig\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Silent:1b}",
+    "Response": "Summoned new Pig\n"
+  },
+  {
+    "Label": "end_set_voided",
+    "Command": "execute in minecraft:the_end run data modify entity @e[tag=es_end_pig,limit=1] \"neoforge:attachments\".\"enderscape:voided_health\" set value 6.0f",
+    "Response": "Modified entity data of Pig\n"
+  },
+  {
+    "Label": "end_baseline_effects",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_end_pig,limit=1] active_effects",
+    "Response": "Found no elements matching active_effects\n"
+  },
+  {
+    "Label": "end_after_effects",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_end_pig,limit=1] active_effects",
+    "Response": "Found no elements matching active_effects\n"
+  },
+  {
+    "Label": "end_after_voided",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_end_pig,limit=1] \"neoforge:attachments\".\"enderscape:voided_health\"",
+    "Response": "Pig has the following entity data: 6.0f\n"
+  }
+]

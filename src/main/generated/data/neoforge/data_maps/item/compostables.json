@@ -27,6 +27,9 @@
     "enderscape:flanger_berry": {
       "chance": 0.5
     },
+    "enderscape:puruberry": {
+      "chance": 0.5
+    },
     "enderscape:murublight_bracket": {
       "chance": 0.5
     },
@@ -37,6 +40,9 @@
       "chance": 0.65
     },
     "enderscape:ripe_flanger_berry_block": {
+      "chance": 0.65
+    },
+    "enderscape:ripe_puruberry_block": {
       "chance": 0.65
     },
     "enderscape:veiled_leaf_pile": {

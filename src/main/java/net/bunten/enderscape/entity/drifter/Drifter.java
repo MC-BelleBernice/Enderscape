@@ -3,6 +3,7 @@ package net.bunten.enderscape.entity.drifter;
 import com.mojang.serialization.Dynamic;
 import net.bunten.enderscape.entity.ai.behavior.DrifterStartOrStopLeakingJelly;
 import net.bunten.enderscape.registry.*;
+import net.bunten.enderscape.registry.tag.EnderscapeEnchantmentTags;
 import net.bunten.enderscape.registry.tag.EnderscapeItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -115,14 +116,14 @@ public class Drifter extends Animal {
         setDrippingJelly(tag.getBoolean(DRIPPING_JELLY_KEY));
     }
 
-    private boolean hasFeatherFalling(LivingEntity mob) {
-        try {
-            HolderLookup.RegistryLookup<Enchantment> registry = level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-            Optional<Holder.Reference<Enchantment>> enchantment = registry.get(Enchantments.FEATHER_FALLING);
-            return EnchantmentHelper.getItemEnchantmentLevel(enchantment.get(), mob.getItemBySlot(EquipmentSlot.FEET)) > 0;
-        } catch (Exception e) {
-            return false;
-        }
+    public static boolean shouldPreventStompDamage(LivingEntity mob) {
+        boolean[] prevented = {false};
+        EnchantmentHelper.runIterationOnEquipment(mob, (holder, enchantmentLevel, stack) -> {
+            if (holder.is(EnderscapeEnchantmentTags.PREVENTS_DRIFTER_STOMP_DAMAGE)) {
+                prevented[0] = true;
+            }
+        });
+        return prevented[0];
     }
 
     @Override
@@ -182,7 +183,7 @@ public class Drifter extends Animal {
 
             mob.fallDistance = 0;
             playSound(DRIFTER_BOUNCE.get(), 1, 1);
-            hurt(level().damageSources().source(EnderscapeDamageTypes.STOMP, mob), hasFeatherFalling(mob) ? 0 : 1);
+            hurt(level().damageSources().source(EnderscapeDamageTypes.STOMP, mob), shouldPreventStompDamage(mob) ? 0 : 1);
         }
     }
 
@@ -218,7 +219,7 @@ public class Drifter extends Animal {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        if (source.is(EnderscapeDamageTypes.STOMP) && source.getEntity() instanceof LivingEntity mob && hasFeatherFalling(mob)) return DRIFTER_HURT_SILENT.get();
+        if (source.is(EnderscapeDamageTypes.STOMP) && source.getEntity() instanceof LivingEntity mob && shouldPreventStompDamage(mob)) return DRIFTER_HURT_SILENT.get();
         return isBaby() ? DRIFTLET_HURT.get() : DRIFTER_HURT.get();
     }
 

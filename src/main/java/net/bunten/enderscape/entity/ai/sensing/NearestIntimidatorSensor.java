@@ -23,10 +23,24 @@ public class NearestIntimidatorSensor extends Sensor<Drifter> {
     }
 
     @Override
-    protected void doTick(ServerLevel level, Drifter mob) {
-        Brain<Drifter> brain = mob.getBrain();
+    protected void doTick(ServerLevel level, Drifter entity) {
+        Brain<Drifter> brain = entity.getBrain();
+
+        if (brain.getMemory(EnderscapeMemory.NEAREST_INTIMIDATOR.get()).filter(LivingEntity::isAlive).isEmpty()) {
+            brain.eraseMemory(EnderscapeMemory.NEAREST_INTIMIDATOR.get());
+        }
+
+        if (entity.getVehicle() != null) {
+            return;
+        }
+
         NearestVisibleLivingEntities nearby = brain.getMemory(EnderscapeMemory.NEAREST_VISIBLE_LIVING_ENTITIES).orElse(NearestVisibleLivingEntities.empty());
-        for (LivingEntity next : nearby.findAll((next) -> next.getType().is(EnderscapeEntityTags.DRIFTERS_INTIMIDATED_BY))) {
+
+        for (LivingEntity next : nearby.findAll((candidate) -> candidate.getType().is(EnderscapeEntityTags.DRIFTERS_INTIMIDATED_BY))) {
+            if (entity.getPassengers().contains(next)) {
+                continue;
+            }
+
             brain.setMemory(EnderscapeMemory.NEAREST_INTIMIDATOR.get(), next);
             break;
         }

@@ -61,7 +61,7 @@ public class EnderscapeChestLootProvider implements LootTableSubProvider {
                                             .setRolls(UniformGenerator.between(3, 5))
 
                                             .add(createItem(CHORUS_FRUIT, 12).apply(countBetween(2, 6)))
-                                            .add(addBiomeExclusiveItem(FLANGER_BERRY.get(), EnderscapeBiomes.CELESTIAL_GROVE, 10).apply(countBetween(2, 4)))
+                                            .add(addBiomeExclusiveItem(PURUBERRY.get(), EnderscapeBiomes.CELESTIAL_GROVE, 10).apply(countBetween(2, 4)))
                                             .add(createItem(BREAD, 8).apply(countBetween(2, 5)))
                                             .add(createItem(ENDER_PEARL, 8).apply(countBetween(1, 2)))
                                             .add(createItem(SPECTRAL_ARROW, 6).apply(countBetween(4, 8)))
@@ -146,7 +146,7 @@ public class EnderscapeChestLootProvider implements LootTableSubProvider {
                                             .add(createItem(PAPER, 6).apply(countBetween(4, 8)))
                                             .add(createItem(SUGAR, 6).apply(countBetween(3, 6)))
 
-                                            .add(createItem(FLANGER_BERRY.get(), 3).apply(countBetween(2, 8)))
+                                            .add(createItem(PURUBERRY.get(), 3).apply(countBetween(2, 8)))
                                             .add(createItem(BLACK_DYE, 3).apply(countBetween(1, 6)))
                             ).withPool(
                                     LootPool.lootPool()

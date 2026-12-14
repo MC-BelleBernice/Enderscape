@@ -33,6 +33,22 @@
       },
       "trigger": "minecraft:location"
     },
+    "enderscape:magnia_fields": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "enderscape:magnia_fields"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "enderscape:veiled_woodlands": {
       "conditions": {
         "player": [
@@ -196,6 +212,9 @@
     ],
     [
       "enderscape:corrupt_barrens"
+    ],
+    [
+      "enderscape:magnia_fields"
     ],
     [
       "enderscape:void_depths"

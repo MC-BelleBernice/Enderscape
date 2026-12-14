@@ -33,6 +33,8 @@ public class EnderscapeBlockRenderLayerMap {
                 END_VAULT,
                 FLANGER_BERRY_FLOWER,
                 FLANGER_BERRY_VINE,
+                PURUBERRY_FLOWER,
+                PURUBERRY_VINE,
                 MAGNIA_RADIO,
                 MIRESTONE_NEBULITE_ORE,
                 MURUBLIGHT_CHANTERELLE,
@@ -57,6 +59,7 @@ public class EnderscapeBlockRenderLayerMap {
                 VOID_TORCH,
                 VOID_WALL_TORCH,
                 VOID_CAMPFIRE,
+                VOID_FIRE,
                 VOID_LANTERN,
                 VEILED_DOOR,
                 VEILED_SAPLING,
@@ -65,6 +68,7 @@ public class EnderscapeBlockRenderLayerMap {
                 VEILED_TRAPDOOR,
                 VEILED_VINES,
                 VOID_SHALE,
+                VOID_LACHRYMA,
                 WISP_FLOWER,
                 WISP_GROWTH,
                 WISP_SPROUTS
@@ -75,5 +79,6 @@ public class EnderscapeBlockRenderLayerMap {
         ItemBlockRenderTypes.setRenderLayer(VEILED_LEAF_PILE.get(), RenderType.cutoutMipped());
 
         ItemBlockRenderTypes.setRenderLayer(DRIFT_JELLY_BLOCK.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(VOID_LACHRYMA.get(), RenderType.translucent());
     }
 }

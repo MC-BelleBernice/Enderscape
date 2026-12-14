@@ -5,7 +5,7 @@
         "element_type": "minecraft:single_pool_element",
         "location": "enderscape:mirestone_ruins/structure/fallback",
         "projection": "rigid",
-        "processors": "enderscape:ruins_degradation"
+        "processors": "enderscape:mirestone_ruins/degradation"
       },
       "weight": 1
     }

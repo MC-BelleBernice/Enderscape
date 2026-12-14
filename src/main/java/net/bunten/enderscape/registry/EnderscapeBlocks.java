@@ -112,6 +112,17 @@ public class EnderscapeBlocks {
     public static final Supplier<Block> END_TRIAL_SPAWNER = register(true, "end_trial_spawner", TrialSpawnerBlock::new, fullCopyOf(TRIAL_SPAWNER));
     public static final Supplier<Block> END_VAULT = register(true, "end_vault", EndVaultBlock::new, fullCopyOf(VAULT, p -> p.sound(EnderscapeSoundTypes.END_VAULT)));
 
+    public static final Supplier<Block> END_HAVEN_CORE = register(true, "end_haven_core", EndHavenCoreBlock::new, Properties.of()
+            .mapColor(MapColor.STONE)
+            .instrument(NoteBlockInstrument.BASEDRUM)
+            .noOcclusion()
+            .sound(EnderscapeSoundTypes.END_HAVEN_CORE)
+            .lightLevel(EndHavenCoreBlock::lightLevel)
+            .strength(50.0F)
+            .requiresCorrectToolForDrops()
+            .isViewBlocking(EnderscapeBlocks::never)
+    );
+
     public static final Supplier<Block> END_STONE_STAIRS = registerStair("end_stone_stairs", () -> END_STONE);
     public static final Supplier<Block> END_STONE_SLAB = register(true, "end_stone_slab", SlabBlock::new, legacyCopyOf(END_STONE));
     public static final Supplier<Block> END_STONE_WALL = register(true, "end_stone_wall", WallBlock::new, legacyCopyOf(END_STONE));
@@ -133,6 +144,12 @@ public class EnderscapeBlocks {
     );
 
     public static final Supplier<Block> CHISELED_END_STONE = register(true, "chiseled_end_stone", Block::new, legacyCopyOf(POLISHED_END_STONE, p -> p.sound(SoundType.STONE)));
+    public static final Supplier<Block> CRACKED_END_STONE_BRICKS = register(true, "cracked_end_stone_bricks", Block::new, legacyCopyOf(END_STONE_BRICKS, p -> p.sound(SoundType.STONE)));
+
+    public static final Supplier<Block> OVERGROWN_END_STONE_BRICKS = register(true, "overgrown_end_stone_bricks", Block::new, legacyCopyOf(END_STONE_BRICKS, p -> p.sound(SoundType.STONE)));
+    public static final Supplier<Block> OVERGROWN_END_STONE_BRICK_STAIRS = registerStair("overgrown_end_stone_brick_stairs", OVERGROWN_END_STONE_BRICKS);
+    public static final Supplier<Block> OVERGROWN_END_STONE_BRICK_SLAB = register(true, "overgrown_end_stone_brick_slab", SlabBlock::new, legacyCopyOf(OVERGROWN_END_STONE_BRICKS));
+    public static final Supplier<Block> OVERGROWN_END_STONE_BRICK_WALL = register(true, "overgrown_end_stone_brick_wall", WallBlock::new, legacyCopyOf(OVERGROWN_END_STONE_BRICKS));
 
     public static final Supplier<Block> MIRESTONE = register(true, "mirestone", Block::new, Properties.of()
             .mapColor(MapColor.STONE)
@@ -163,9 +180,15 @@ public class EnderscapeBlocks {
     );
 
     public static final Supplier<Block> MIRESTONE_BRICKS = register(true, "mirestone_bricks", Block::new, legacyCopyOf(POLISHED_MIRESTONE, p -> p.sound(EnderscapeSoundTypes.MIRESTONE_BRICKS)));
+    public static final Supplier<Block> CRACKED_MIRESTONE_BRICKS = register(true, "cracked_mirestone_bricks", Block::new, legacyCopyOf(MIRESTONE_BRICKS, p -> p.sound(EnderscapeSoundTypes.MIRESTONE_BRICKS)));
     public static final Supplier<Block> MIRESTONE_BRICK_STAIRS = registerStair("mirestone_brick_stairs", MIRESTONE_BRICKS);
     public static final Supplier<Block> MIRESTONE_BRICK_SLAB = register(true, "mirestone_brick_slab", SlabBlock::new, legacyCopyOf(MIRESTONE_BRICKS));
     public static final Supplier<Block> MIRESTONE_BRICK_WALL = register(true, "mirestone_brick_wall", WallBlock::new, legacyCopyOf(MIRESTONE_BRICKS));
+
+    public static final Supplier<Block> OVERGROWN_MIRESTONE_BRICKS = register(true, "overgrown_mirestone_bricks", Block::new, legacyCopyOf(MIRESTONE_BRICKS));
+    public static final Supplier<Block> OVERGROWN_MIRESTONE_BRICK_STAIRS = registerStair("overgrown_mirestone_brick_stairs", OVERGROWN_MIRESTONE_BRICKS);
+    public static final Supplier<Block> OVERGROWN_MIRESTONE_BRICK_SLAB = register(true, "overgrown_mirestone_brick_slab", SlabBlock::new, legacyCopyOf(OVERGROWN_MIRESTONE_BRICKS));
+    public static final Supplier<Block> OVERGROWN_MIRESTONE_BRICK_WALL = register(true, "overgrown_mirestone_brick_wall", WallBlock::new, legacyCopyOf(OVERGROWN_MIRESTONE_BRICKS));
 
     public static final Supplier<Block> CHISELED_MIRESTONE = register(true, "chiseled_mirestone", Block::new, legacyCopyOf(POLISHED_MIRESTONE, p -> p.sound(EnderscapeSoundTypes.MIRESTONE_BRICKS)));
 
@@ -247,6 +270,25 @@ public class EnderscapeBlocks {
             .strength(0.5F)
             .instrument(NoteBlockInstrument.BASEDRUM)
             .sound(EnderscapeSoundTypes.VOID_SHALE)
+    );
+
+    public static final Supplier<Block> VOID_LACHRYMA_CAULDRON = register(
+            false,
+            "void_lachryma_cauldron",
+            VoidLachrymaCauldron::new,
+            Properties.ofLegacyCopy(CAULDRON).lightLevel(state -> 8)
+    );
+
+    public static final Supplier<Block> VOID_LACHRYMA = register(false, "void_lachryma", properties -> new VoidLachrymaBlock(EnderscapeFluids.VOID_LACHRYMA_SOURCE.get(), properties), Properties.of()
+            .mapColor(MapColor.COLOR_BLACK)
+            .replaceable()
+            .noCollission()
+            .lightLevel(state -> 8)
+            .strength(100.0F)
+            .pushReaction(PushReaction.DESTROY)
+            .noLootTable()
+            .liquid()
+            .emissiveRendering(EnderscapeBlocks::always)
     );
 
     public static final Supplier<Block> ALLURING_MAGNIA = register(true, "alluring_magnia", properties -> new MagniaBlock(MagniaPolarity.ALLURING, properties), BlockBehaviour.Properties.of()
@@ -410,6 +452,17 @@ public class EnderscapeBlocks {
     );
 
     public static final Supplier<Block> VOID_CAMPFIRE = register(true, "void_campfire", VoidCampfireBlock::new, fullCopyOf(CAMPFIRE, p -> p.lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 12 : 0)));
+
+    public static final Supplier<Block> VOID_FIRE = register(false, "void_fire", VoidFireBlock::new, Properties.of()
+            .mapColor(MapColor.COLOR_PINK)
+            .replaceable()
+            .noCollission()
+            .instabreak()
+            .emissiveRendering(EnderscapeBlocks::always)
+            .lightLevel(state -> 8)
+            .sound(SoundType.WOOL)
+            .pushReaction(PushReaction.DESTROY)
+    );
 
     public static final Supplier<Block> NEBULITE_ORE = register(true, "nebulite_ore", NebuliteOreBlock::new, fullCopyOf(END_STONE, p -> p.sound(EnderscapeSoundTypes.NEBULITE_ORE).randomTicks()));
     public static final Supplier<Block> MIRESTONE_NEBULITE_ORE = register(true, "mirestone_nebulite_ore", NebuliteOreBlock::new, fullCopyOf(MIRESTONE, p -> p.sound(EnderscapeSoundTypes.MIRESTONE_NEBULITE_ORE).randomTicks()));
@@ -654,7 +707,8 @@ public class EnderscapeBlocks {
             .instabreak()
             .sound(EnderscapeSoundTypes.BULB_FLOWER)
             .noOcclusion()
-            .lightLevel(state -> 7)
+            .randomTicks()
+            .lightLevel(BulbFlowerBlock::lightLevel)
     );
 
     public static final Supplier<Block> BULB_LANTERN = register(true, "bulb_lantern", BulbLanternBlock::new, legacyCopyOf(LANTERN, p -> p.sound(EnderscapeSoundTypes.BULB_LANTERN)));
@@ -691,6 +745,40 @@ public class EnderscapeBlocks {
             .strength(0.3F)
             .pushReaction(PushReaction.DESTROY)
             .sound(EnderscapeSoundTypes.FLANGER_BERRY_BLOCK)
+    );
+
+    public static final Supplier<Block> PURUBERRY_VINE = register(false, "puruberry_vine", PuruberryVine::new, Properties.of()
+            .mapColor(MapColor.TERRACOTTA_YELLOW)
+            .randomTicks()
+            .noCollission()
+            .sound(EnderscapeSoundTypes.PURUBERRY_VINE)
+            .strength(0.2F)
+    );
+
+    public static final Supplier<Block> PURUBERRY_FLOWER = register(true, "puruberry_flower", PuruberryFlowerBlock::new, Properties.of()
+            .mapColor(MapColor.WARPED_WART_BLOCK)
+            .randomTicks()
+            .strength(0.3F)
+            .pushReaction(PushReaction.DESTROY)
+            .noCollission()
+            .sound(EnderscapeSoundTypes.PURUBERRY_FLOWER)
+            .noOcclusion()
+    );
+
+    public static final Supplier<Block> UNRIPE_PURUBERRY_BLOCK = register(true, "unripe_puruberry_block", UnripePuruberryBlock::new, Properties.of()
+            .mapColor(MapColor.WARPED_WART_BLOCK)
+            .randomTicks()
+            .strength(0.3F)
+            .pushReaction(PushReaction.DESTROY)
+            .sound(EnderscapeSoundTypes.PURUBERRY_BLOCK)
+            .noOcclusion()
+    );
+
+    public static final Supplier<Block> RIPE_PURUBERRY_BLOCK = register(true, "ripe_puruberry_block", RipePuruberryBlock::new, Properties.of()
+            .mapColor(MapColor.WARPED_WART_BLOCK)
+            .strength(0.3F)
+            .pushReaction(PushReaction.DESTROY)
+            .sound(EnderscapeSoundTypes.PURUBERRY_BLOCK)
     );
 
     public static final Supplier<Block> CELESTIAL_CHANTERELLE = register(true, "celestial_chanterelle", properties -> new CelestialChanterelleBlock(EnderscapeConfiguredFeatures.LARGE_CELESTIAL_CHANTERELLE, properties), Properties.of()

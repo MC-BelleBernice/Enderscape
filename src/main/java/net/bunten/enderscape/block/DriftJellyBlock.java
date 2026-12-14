@@ -2,26 +2,38 @@ package net.bunten.enderscape.block;
 
 import net.bunten.enderscape.registry.EnderscapeBlockSounds;
 import net.bunten.enderscape.registry.EnderscapeGameEvents;
+import net.bunten.enderscape.registry.EnderscapeParticles;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.util.ParticleUtils;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
 public class DriftJellyBlock extends HalfTransparentBlock {
     public DriftJellyBlock(Properties settings) {
         super(settings);
+    }
+
+    @Override
+    public @Nullable PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
+        return PathType.DAMAGE_OTHER;
     }
 
     @Override
@@ -80,6 +92,19 @@ public class DriftJellyBlock extends HalfTransparentBlock {
         if (!entity.isSuppressingBounce()) {
             playBounceEffects(level, pos);
             entity.causeFallDamage(fallDistance, 0.0F, level.damageSources().fall());
+        }
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (random.nextInt(10) != 0) {
+            return;
+        }
+
+        BlockPos below = pos.below();
+        BlockState belowState = level.getBlockState(below);
+        if (!belowState.canOcclude() || !belowState.isFaceSturdy(level, below, Direction.UP)) {
+            ParticleUtils.spawnParticleBelow(level, pos, random, EnderscapeParticles.FALLING_DRIFT_JELLY.get());
         }
     }
 }

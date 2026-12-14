@@ -1,41 +1,209 @@
 {
 	"variants": {
-		"facing=east": [
+		"facing=east,phase=active": [
+			{
+				"model": "enderscape:block/bulb_flower_active",
+				"x": 90,
+				"y": 90
+			}
+		],
+		"facing=east,phase=charging": [
+			{
+				"model": "enderscape:block/bulb_flower_charging",
+				"x": 90,
+				"y": 90
+			}
+		],
+		"facing=east,phase=cooldown": [
 			{
 				"model": "enderscape:block/bulb_flower",
 				"x": 90,
 				"y": 90
 			}
 		],
-		"facing=north": [
+		"facing=east,phase=inactive": [
+			{
+				"model": "enderscape:block/bulb_flower",
+				"x": 90,
+				"y": 90
+			}
+		],
+		"facing=east,phase=powerless": [
+			{
+				"model": "enderscape:block/bulb_flower",
+				"x": 90,
+				"y": 90
+			}
+		],
+		"facing=north,phase=active": [
+			{
+				"model": "enderscape:block/bulb_flower_active",
+				"x": 90,
+				"y": 0
+			}
+		],
+		"facing=north,phase=charging": [
+			{
+				"model": "enderscape:block/bulb_flower_charging",
+				"x": 90,
+				"y": 0
+			}
+		],
+		"facing=north,phase=cooldown": [
 			{
 				"model": "enderscape:block/bulb_flower",
 				"x": 90,
 				"y": 0
 			}
 		],
-		"facing=south": [
+		"facing=north,phase=inactive": [
+			{
+				"model": "enderscape:block/bulb_flower",
+				"x": 90,
+				"y": 0
+			}
+		],
+		"facing=north,phase=powerless": [
+			{
+				"model": "enderscape:block/bulb_flower",
+				"x": 90,
+				"y": 0
+			}
+		],
+		"facing=south,phase=active": [
+			{
+				"model": "enderscape:block/bulb_flower_active",
+				"x": 90,
+				"y": 180
+			}
+		],
+		"facing=south,phase=charging": [
+			{
+				"model": "enderscape:block/bulb_flower_charging",
+				"x": 90,
+				"y": 180
+			}
+		],
+		"facing=south,phase=cooldown": [
 			{
 				"model": "enderscape:block/bulb_flower",
 				"x": 90,
 				"y": 180
 			}
 		],
-		"facing=west": [
+		"facing=south,phase=inactive": [
+			{
+				"model": "enderscape:block/bulb_flower",
+				"x": 90,
+				"y": 180
+			}
+		],
+		"facing=south,phase=powerless": [
+			{
+				"model": "enderscape:block/bulb_flower",
+				"x": 90,
+				"y": 180
+			}
+		],
+		"facing=west,phase=active": [
+			{
+				"model": "enderscape:block/bulb_flower_active",
+				"x": 90,
+				"y": 270
+			}
+		],
+		"facing=west,phase=charging": [
+			{
+				"model": "enderscape:block/bulb_flower_charging",
+				"x": 90,
+				"y": 270
+			}
+		],
+		"facing=west,phase=cooldown": [
 			{
 				"model": "enderscape:block/bulb_flower",
 				"x": 90,
 				"y": 270
 			}
 		],
-		"facing=down": [
+		"facing=west,phase=inactive": [
+			{
+				"model": "enderscape:block/bulb_flower",
+				"x": 90,
+				"y": 270
+			}
+		],
+		"facing=west,phase=powerless": [
+			{
+				"model": "enderscape:block/bulb_flower",
+				"x": 90,
+				"y": 270
+			}
+		],
+		"facing=down,phase=active": [
+			{
+				"model": "enderscape:block/bulb_flower_active",
+				"x": 180,
+				"y": 0
+			}
+		],
+		"facing=down,phase=charging": [
+			{
+				"model": "enderscape:block/bulb_flower_charging",
+				"x": 180,
+				"y": 0
+			}
+		],
+		"facing=down,phase=cooldown": [
 			{
 				"model": "enderscape:block/bulb_flower",
 				"x": 180,
 				"y": 0
 			}
 		],
-		"facing=up": [
+		"facing=down,phase=inactive": [
+			{
+				"model": "enderscape:block/bulb_flower",
+				"x": 180,
+				"y": 0
+			}
+		],
+		"facing=down,phase=powerless": [
+			{
+				"model": "enderscape:block/bulb_flower",
+				"x": 180,
+				"y": 0
+			}
+		],
+		"facing=up,phase=active": [
+			{
+				"model": "enderscape:block/bulb_flower_active",
+				"x": 0,
+				"y": 0
+			}
+		],
+		"facing=up,phase=charging": [
+			{
+				"model": "enderscape:block/bulb_flower_charging",
+				"x": 0,
+				"y": 0
+			}
+		],
+		"facing=up,phase=cooldown": [
+			{
+				"model": "enderscape:block/bulb_flower",
+				"x": 0,
+				"y": 0
+			}
+		],
+		"facing=up,phase=inactive": [
+			{
+				"model": "enderscape:block/bulb_flower",
+				"x": 0,
+				"y": 0
+			}
+		],
+		"facing=up,phase=powerless": [
 			{
 				"model": "enderscape:block/bulb_flower",
 				"x": 0,

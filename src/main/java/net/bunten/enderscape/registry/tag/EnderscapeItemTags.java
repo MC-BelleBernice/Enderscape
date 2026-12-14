@@ -20,6 +20,8 @@ public class EnderscapeItemTags {
     public static final TagKey<Item> AVERAGE_MAGNIA_STRENGTH = register("magnia_strength/medium");
     public static final TagKey<Item> STRONG_MAGNIA_STRENGTH = register("magnia_strength/strong");
 
+    public static final TagKey<Item> CANNOT_COMBINE_IN_ANVIL = register("cannot_combine_in_anvil");
+
     public static final TagKey<Item> ALL_ETCHED_MAGNIA_BLOCKS = register("all_etched_magnia_blocks");
     public static final TagKey<Item> CELESTIAL_BRICK_BLOCKS = register("celestial_brick_blocks");
     public static final TagKey<Item> CELESTIAL_STEMS = register("celestial_stems");
@@ -53,6 +55,8 @@ public class EnderscapeItemTags {
     public static final TagKey<Item> VEILED_LOGS = register("veiled_logs");
     public static final TagKey<Item> VEILED_WOOD_ITEMS = register("veiled_wood_items");
     public static final TagKey<Item> VERADITE_BLOCKS = register("veradite_blocks");
+    public static final TagKey<Item> VOID_IMMUNE = register("void_immune");
+    public static final TagKey<Item> END_HAVEN_CORE_FUELS = register("end_haven_core_fuels");
 
     // Common Tags
 

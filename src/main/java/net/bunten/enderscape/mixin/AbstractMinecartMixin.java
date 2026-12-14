@@ -41,8 +41,8 @@ public abstract class AbstractMinecartMixin extends Entity implements MagniaMove
     public MagniaProperties createMagniaProperties() {
         return new MagniaProperties(
                 entity -> true,
-                entity -> 0.6F,
-                entity -> 0.2F,
+                entity -> 0.075F,
+                entity -> 0.075F,
                 DEFAULT_MAGNIA_PREDICATE,
                 entity -> entity.setNoGravity(true),
                 entity -> entity.setNoGravity(false)

@@ -27,7 +27,14 @@ public class EnderscapeParticles {
 
     public static final Supplier<SimpleParticleType> DASH_JUMP_SPARKS = register("dash_jump_sparks", true);
     public static final Supplier<SimpleParticleType> DRIFT_JELLY_DRIPPING = register("drift_jelly_dripping", true);
+    public static final Supplier<SimpleParticleType> FALLING_DRIFT_JELLY = register("falling_drift_jelly", true);
+    public static final Supplier<SimpleParticleType> LANDING_DRIFT_JELLY = register("landing_drift_jelly", true);
+    public static final Supplier<SimpleParticleType> DRIPPING_VOID_LACHRYMA = register("dripping_void_lachryma", false);
+    public static final Supplier<SimpleParticleType> FALLING_VOID_LACHRYMA = register("falling_void_lachryma", false);
+    public static final Supplier<SimpleParticleType> LANDING_VOID_LACHRYMA = register("landing_void_lachryma", false);
     public static final Supplier<SimpleParticleType> ENDER_PEARL = register("ender_pearl", true);
+    public static final Supplier<SimpleParticleType> ENDER_PEARL_VANILLA = register("ender_pearl_vanilla", true);
+    public static final Supplier<SimpleParticleType> ENDER_PEARL_ENDERSCAPE = register("ender_pearl_enderscape", true);
     public static final Supplier<SimpleParticleType> END_TRIAL_SPAWNER_DETECTION = register("end_trial_spawner_detection", true);
     public static final Supplier<SimpleParticleType> END_TRIAL_SPAWNER_EXHALE = register("end_trial_spawner_exhale", true);
     public static final Supplier<SimpleParticleType> END_VAULT_CONNECTION = register("end_vault_connection", true);
@@ -40,12 +47,17 @@ public class EnderscapeParticles {
     public static final Supplier<SimpleParticleType> MIRROR_TELEPORT_IN = register("mirror_teleport_in", true);
     public static final Supplier<SimpleParticleType> MIRROR_TELEPORT_OUT = register("mirror_teleport_out", true);
     public static final Supplier<SimpleParticleType> NEBULITE_ORE = register("nebulite_ore", true);
+    public static final Supplier<SimpleParticleType> RUSTLE_CONVERTING = register("rustle_converting", true);
     public static final Supplier<SimpleParticleType> RUSTLE_SLEEPING_BUBBLE = register("rustle_sleeping_bubble", true);
     public static final Supplier<SimpleParticleType> RUSTLE_SLEEPING_BUBBLE_POP = register("rustle_sleeping_bubble_pop", true);
+    public static final Supplier<SimpleParticleType> SNOWFLAKE = register("snowflake", false);
     public static final Supplier<SimpleParticleType> VEILED_LEAVES = register("veiled_leaves", false);
 
+    public static final Supplier<SimpleParticleType> VOID_ENTITY = register("void_entity", false);
     public static final Supplier<SimpleParticleType> VOID_FIRE_FLAME = register("void_fire_flame", false);
     public static final Supplier<SimpleParticleType> VOID_POOF = register("void_poof", true);
+    public static final Supplier<SimpleParticleType> VOID_ENTITY_DESTRUCTION = register("void_entity_destruction", true);
+    public static final Supplier<SimpleParticleType> VOID_SPLASH = register("void_splash", false);
     public static final Supplier<SimpleParticleType> VOID_STARS = register("void_stars", false);
 
     private static Supplier<SimpleParticleType> register(String name, boolean alwaysSpawn) {

@@ -7,8 +7,8 @@ import net.bunten.enderscape.client.sound.EndermanStareSoundInstance;
 import net.bunten.enderscape.client.sound.EndermanStaticSoundInstance;
 import net.bunten.enderscape.network.*;
 import net.bunten.enderscape.registry.EnderscapeBlockSounds;
-import net.bunten.enderscape.registry.EnderscapeItemSounds;
 import net.bunten.enderscape.registry.EnderscapeRegistries;
+import net.bunten.enderscape.registry.EnderscapeUiSounds;
 import net.bunten.enderscape.sound.StructureMusic;
 import net.bunten.enderscape.util.BlockUtil;
 import net.minecraft.client.Minecraft;
@@ -107,10 +107,22 @@ public class EnderscapeClientNetworking {
         });
     }
 
+    public static void receiveHealthVoidPurifySoundPayload(ClientboundHealthVoidPurifySoundPayload payload, IPayloadContext context) {
+        Minecraft client = Minecraft.getInstance();
+        client.execute(() -> {
+            if (client.player != null) client.player.playSound(EnderscapeUiSounds.HEALTH_VOID_PURIFY, 1.0F, 1.0F);
+        });
+    }
+
+    public static void receiveSkipSongPayload(ClientboundSkipSongPayload payload, IPayloadContext context) {
+        Minecraft client = Minecraft.getInstance();
+        client.execute(() -> client.getMusicManager().stopPlaying());
+    }
+
     public static void receiveRubbleShieldCooldownSoundPayload(ClientboundRubbleShieldCooldownSoundPayload payload, IPayloadContext context) {
         Minecraft client = Minecraft.getInstance();
         client.execute(() -> {
-            if (client.player != null) client.getSoundManager().play(SimpleSoundInstance.forUI(EnderscapeItemSounds.RUBBLE_SHIELD_COOLDOWN_OVER, 1));
+            if (client.player != null) client.getSoundManager().play(SimpleSoundInstance.forUI(EnderscapeUiSounds.RUBBLE_SHIELD_COOLDOWN_OVER, 1));
         });
     }
 
@@ -138,7 +150,11 @@ public class EnderscapeClientNetworking {
             if (client.level == null) return;
 
             Registry<StructureMusic> registry = client.level.registryAccess().registryOrThrow(EnderscapeRegistries.STRUCTURE_MUSIC);
-            EnderscapeClient.structureMusic = registry.stream().filter(music -> music.permittedStructures().contains(location)).map(StructureMusic::music).findFirst();
+            boolean none = location.equals(ResourceLocation.withDefaultNamespace("none"));
+            EnderscapeClient.structureMusicLocation = none ? Optional.empty() : Optional.of(location);
+            EnderscapeClient.structureMusic = none
+                    ? Optional.empty()
+                    : registry.stream().filter(music -> music.permittedStructures().contains(location)).map(StructureMusic::music).findFirst();
         });
     }
 

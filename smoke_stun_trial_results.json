@@ -1,0 +1,243 @@
+{
+  "When": "2026-12-14T03:27:29.7586588+02:00",
+  "Verdict": {
+    "stun_effect_id": "enderscape:stunned",
+    "stun_duration_ticks": 55,
+    "stun_default_expected_ticks": 60,
+    "stun_ticks_attachment": "Pig has the following entity data: 39\n",
+    "noai_flag": "Found no elements matching NoAI\n",
+    "motion_samples": [
+      {
+        "X": 0.0,
+        "Y": -0.0784000015258789,
+        "Z": 0.0,
+        "Raw": "Pig has the following entity data: [0.0d, -0.0784000015258789d, 0.0d]\n"
+      },
+      {
+        "X": 0.0,
+        "Y": -0.0784000015258789,
+        "Z": 0.0,
+        "Raw": "Pig has the following entity data: [0.0d, -0.0784000015258789d, 0.0d]\n"
+      },
+      {
+        "X": 0.0,
+        "Y": -0.0784000015258789,
+        "Z": 0.0,
+        "Raw": "Pig has the following entity data: [0.0d, -0.0784000015258789d, 0.0d]\n"
+      },
+      {
+        "X": 0.0,
+        "Y": -0.0784000015258789,
+        "Z": 0.0,
+        "Raw": "Pig has the following entity data: [0.0d, -0.0784000015258789d, 0.0d]\n"
+      },
+      {
+        "X": 0.0,
+        "Y": -0.0784000015258789,
+        "Z": 0.0,
+        "Raw": "Pig has the following entity data: [0.0d, -0.0784000015258789d, 0.0d]\n"
+      }
+    ],
+    "motion_max_abs_xz": 0.0,
+    "stun_immobilized": true,
+    "end_trial_setblock": "Changed the block at 0, 64, 0\n",
+    "end_trial_spawn_data": "0, 64, 0 has the following block data: {normal_config: {loot_tables_to_eject: [{data: \"enderscape:end_city/spawner/key\", weight: 2}, {data: \"enderscape:end_city/spawner/basic\", weight: 1}], simultaneous_mobs: 4.0f, simultaneous_mobs_added_per_player: 1.5f, ticks_between_spawn: 20, spawn_potentials: [{data: {entity: {id: \"minecraft:endermite\"}}, weight: 4}, {data: {entity: {id: \"enderscape:rubblemite\"}}, weight: 1}], total_mobs: 18.0f}, x: 0, y: 64, spawn_data: {entity: {id: \"minecraft:endermite\"}}, z: 0, id: \"minecraft:trial_spawner\"}\n",
+    "end_trial_has_endermite": true,
+    "end_trial_has_rubblemite": true,
+    "vanilla_trial_contrast": "2, 64, 0 has the following block data: {x: 2, y: 64, spawn_data: {entity: {}}, z: 0, id: \"minecraft:trial_spawner\"}\n",
+    "ctrl_motion": "Pig has the following entity data: [0.0d, -0.0784000015258789d, 0.0d]\n",
+    "stun_pos1": "Pig has the following entity data: [1.5d, 64.0d, 0.5d]\n",
+    "stun_pos2": "No entity was found\n",
+    "end_trial_normal_config": "0, 64, 0 has the following block data: {loot_tables_to_eject: [{data: \"enderscape:end_city/spawner/key\", weight: 2}, {data: \"enderscape:end_city/spawner/basic\", weight: 1}], simultaneous_mobs: 4.0f, simultaneous_mobs_added_per_player: 1.5f, ticks_between_spawn: 20, spawn_potentials: [{data: {entity: {id: \"minecraft:endermite\"}}, weight: 4}, {data: {entity: {id: \"enderscape:rubblemite\"}}, weight: 1}], total_mobs: 18.0f}\n",
+    "end_trial_spawn_potentials": "0, 64, 0 has the following block data: [{data: {entity: {id: \"minecraft:endermite\"}}, weight: 4}, {data: {entity: {id: \"enderscape:rubblemite\"}}, weight: 1}]\n",
+    "vanilla_has_endermite": false,
+    "vanilla_has_rubblemite": false
+  },
+  "Results": [
+    {
+      "Label": "weather",
+      "Command": "weather clear",
+      "Response": "Set the weather to clear\n"
+    },
+    {
+      "Label": "time",
+      "Command": "time set day",
+      "Response": "Set the time to 1000\n"
+    },
+    {
+      "Label": "gamerule_day",
+      "Command": "gamerule doDaylightCycle false",
+      "Response": "Gamerule doDaylightCycle is now set to: false\n"
+    },
+    {
+      "Label": "forceload_ow",
+      "Command": "forceload add -1 -1 1 1",
+      "Response": "No chunks were marked for force loading\n"
+    },
+    {
+      "Label": "forceload_end",
+      "Command": "execute in minecraft:the_end run forceload add -1 -1 1 1",
+      "Response": "Marked 3 chunks in The End from [-1, -1] to [0, 0] to be force loaded\n"
+    },
+    {
+      "Label": "platform_ow",
+      "Command": "fill -2 63 -2 2 63 2 minecraft:stone",
+      "Response": "No blocks were filled\n"
+    },
+    {
+      "Label": "platform_end",
+      "Command": "execute in minecraft:the_end run fill -2 63 -2 2 63 2 minecraft:end_stone",
+      "Response": "Successfully filled 25 block(s)\n"
+    },
+    {
+      "Label": "kill_old",
+      "Command": "kill @e[tag=es_stun]",
+      "Response": "No entity was found\n"
+    },
+    {
+      "Label": "kill_old_end",
+      "Command": "execute in minecraft:the_end run kill @e[tag=es_stun]",
+      "Response": "No entity was found\n"
+    },
+    {
+      "Label": "summon_ctrl",
+      "Command": "summon minecraft:pig 0 64 0 {Tags:[\"es_stun\",\"es_stun_ctrl\"],PersistenceRequired:1b}",
+      "Response": "Summoned new Pig\n"
+    },
+    {
+      "Label": "summon_stun",
+      "Command": "summon minecraft:pig 1 64 0 {Tags:[\"es_stun\",\"es_stun_pig\"],PersistenceRequired:1b}",
+      "Response": "Summoned new Pig\n"
+    },
+    {
+      "Label": "baseline_noai",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] NoAI",
+      "Response": "Found no elements matching NoAI\n"
+    },
+    {
+      "Label": "baseline_motion",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] Motion",
+      "Response": "Pig has the following entity data: [0.0d, -0.0784000015258789d, 0.0d]\n"
+    },
+    {
+      "Label": "baseline_effects",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] active_effects",
+      "Response": "Found no elements matching active_effects\n"
+    },
+    {
+      "Label": "baseline_attach",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] neoforge:attachments",
+      "Response": "Pig has the following entity data: {\"enderscape:void_tick_down_delay\": 0, \"enderscape:outer_void_tick_removal_delay\": 0, \"enderscape:voided_health\": 0.0f, \"enderscape:outer_void_ticks\": 0, \"enderscape:void_destruction_ticks\": 0, \"enderscape:void_immunity_ticks\": 0, \"enderscape:void_ticks\": 0, \"enderscape:last_position\": [1.5d, 64.0d, 0.5d]}\n"
+    },
+    {
+      "Label": "effect_give",
+      "Command": "effect give @e[tag=es_stun_pig,limit=1] enderscape:stunned 3",
+      "Response": "Applied effect Stunned to Pig\n"
+    },
+    {
+      "Label": "after_effects",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] active_effects",
+      "Response": "Pig has the following entity data: [{duration: 55, show_icon: 1b, \"neoforge:cures\": [\"milk\", \"protected_by_totem\"], id: \"enderscape:stunned\"}]\n"
+    },
+    {
+      "Label": "after_attach",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] neoforge:attachments",
+      "Response": "Pig has the following entity data: {\"enderscape:stun_ticks\": 39, \"enderscape:void_tick_down_delay\": 0, \"enderscape:outer_void_tick_removal_delay\": 0, \"enderscape:voided_health\": 0.0f, \"enderscape:outer_void_ticks\": 0, \"enderscape:void_destruction_ticks\": 0, \"enderscape:void_immunity_ticks\": 0, \"enderscape:void_ticks\": 0, \"enderscape:last_position\": [1.5d, 64.0d, 0.5d]}\n"
+    },
+    {
+      "Label": "stun_ticks",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] \"neoforge:attachments\".\"enderscape:stun_ticks\"",
+      "Response": "Pig has the following entity data: 39\n"
+    },
+    {
+      "Label": "after_noai",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] NoAI",
+      "Response": "Found no elements matching NoAI\n"
+    },
+    {
+      "Label": "motion_1",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] Motion",
+      "Response": "Pig has the following entity data: [0.0d, -0.0784000015258789d, 0.0d]\n"
+    },
+    {
+      "Label": "motion_2",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] Motion",
+      "Response": "Pig has the following entity data: [0.0d, -0.0784000015258789d, 0.0d]\n"
+    },
+    {
+      "Label": "motion_3",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] Motion",
+      "Response": "Pig has the following entity data: [0.0d, -0.0784000015258789d, 0.0d]\n"
+    },
+    {
+      "Label": "motion_4",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] Motion",
+      "Response": "Pig has the following entity data: [0.0d, -0.0784000015258789d, 0.0d]\n"
+    },
+    {
+      "Label": "motion_5",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] Motion",
+      "Response": "Pig has the following entity data: [0.0d, -0.0784000015258789d, 0.0d]\n"
+    },
+    {
+      "Label": "ctrl_motion",
+      "Command": "data get entity @e[tag=es_stun_ctrl,limit=1] Motion",
+      "Response": "Pig has the following entity data: [0.0d, -0.0784000015258789d, 0.0d]\n"
+    },
+    {
+      "Label": "stun_pos1",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] Pos",
+      "Response": "Pig has the following entity data: [1.5d, 64.0d, 0.5d]\n"
+    },
+    {
+      "Label": "stun_pos2",
+      "Command": "data get entity @e[tag=es_stun_pig,limit=1] Pos",
+      "Response": "No entity was found\n"
+    },
+    {
+      "Label": "set_air_end",
+      "Command": "execute in minecraft:the_end run setblock 0 64 0 minecraft:air",
+      "Response": "Could not set the block\n"
+    },
+    {
+      "Label": "set_end_trial",
+      "Command": "execute in minecraft:the_end run setblock 0 64 0 enderscape:end_trial_spawner",
+      "Response": "Changed the block at 0, 64, 0\n"
+    },
+    {
+      "Label": "end_trial_full",
+      "Command": "execute in minecraft:the_end run data get block 0 64 0",
+      "Response": "0, 64, 0 has the following block data: {normal_config: {loot_tables_to_eject: [{data: \"enderscape:end_city/spawner/key\", weight: 2}, {data: \"enderscape:end_city/spawner/basic\", weight: 1}], simultaneous_mobs: 4.0f, simultaneous_mobs_added_per_player: 1.5f, ticks_between_spawn: 20, spawn_potentials: [{data: {entity: {id: \"minecraft:endermite\"}}, weight: 4}, {data: {entity: {id: \"enderscape:rubblemite\"}}, weight: 1}], total_mobs: 18.0f}, x: 0, y: 64, spawn_data: {entity: {id: \"minecraft:endermite\"}}, z: 0, id: \"minecraft:trial_spawner\"}\n"
+    },
+    {
+      "Label": "end_trial_normal",
+      "Command": "execute in minecraft:the_end run data get block 0 64 0 normal_config",
+      "Response": "0, 64, 0 has the following block data: {loot_tables_to_eject: [{data: \"enderscape:end_city/spawner/key\", weight: 2}, {data: \"enderscape:end_city/spawner/basic\", weight: 1}], simultaneous_mobs: 4.0f, simultaneous_mobs_added_per_player: 1.5f, ticks_between_spawn: 20, spawn_potentials: [{data: {entity: {id: \"minecraft:endermite\"}}, weight: 4}, {data: {entity: {id: \"enderscape:rubblemite\"}}, weight: 1}], total_mobs: 18.0f}\n"
+    },
+    {
+      "Label": "end_trial_spawn_potentials",
+      "Command": "execute in minecraft:the_end run data get block 0 64 0 normal_config.spawn_potentials",
+      "Response": "0, 64, 0 has the following block data: [{data: {entity: {id: \"minecraft:endermite\"}}, weight: 4}, {data: {entity: {id: \"enderscape:rubblemite\"}}, weight: 1}]\n"
+    },
+    {
+      "Label": "set_air_van",
+      "Command": "execute in minecraft:the_end run setblock 2 64 0 minecraft:air",
+      "Response": "Changed the block at 2, 64, 0\n"
+    },
+    {
+      "Label": "set_van_trial",
+      "Command": "execute in minecraft:the_end run setblock 2 64 0 minecraft:trial_spawner",
+      "Response": "Changed the block at 2, 64, 0\n"
+    },
+    {
+      "Label": "van_trial_full",
+      "Command": "execute in minecraft:the_end run data get block 2 64 0",
+      "Response": "2, 64, 0 has the following block data: {x: 2, y: 64, spawn_data: {entity: {}}, z: 0, id: \"minecraft:trial_spawner\"}\n"
+    },
+    {
+      "Label": "cleanup_kill",
+      "Command": "kill @e[tag=es_stun]",
+      "Response": "No entity was found\n"
+    }
+  ]
+}

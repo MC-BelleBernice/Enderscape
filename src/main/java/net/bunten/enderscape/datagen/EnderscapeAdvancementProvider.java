@@ -23,6 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
@@ -36,6 +37,7 @@ import java.util.Optional;
 
 import static net.bunten.enderscape.registry.EnderscapeBlocks.CELESTIAL_CAP;
 import static net.bunten.enderscape.registry.EnderscapeBlocks.END_VAULT;
+import static net.bunten.enderscape.registry.EnderscapeBlocks.MAGNIA_RADIO;
 import static net.bunten.enderscape.registry.EnderscapeCriteria.*;
 import static net.bunten.enderscape.registry.EnderscapeItems.*;
 import static net.minecraft.advancements.CriteriaTriggers.FALL_FROM_HEIGHT;
@@ -49,6 +51,8 @@ public class EnderscapeAdvancementProvider extends AdvancementProvider {
             EnderscapeBiomes.VEILED_WOODLANDS, EnderscapeBiomes.CELESTIAL_GROVE, EnderscapeBiomes.CORRUPT_BARRENS,
             EnderscapeBiomes.VOID_DEPTHS, EnderscapeBiomes.VOID_SKIES, EnderscapeBiomes.VOID_SKY_ISLANDS
     );
+
+    public static final List<ResourceKey<Level>> ALL_DIMENSION_TYPES = List.of(Level.OVERWORLD, Level.NETHER, Level.END);
 
     @SuppressWarnings("removal")
     public EnderscapeAdvancementProvider(GatherDataEvent event) {
@@ -340,30 +344,32 @@ public class EnderscapeAdvancementProvider extends AdvancementProvider {
                                         Optional.empty(),
                                         Optional.empty(),
                                         Optional.empty(),
-                                        Optional.empty(),
-                                        Optional.of(true)
+                                        Optional.of(List.of(
+                                                EntityPredicate.Builder.entity().build()
+                                        )),
+                                        Optional.empty()
                                 ))
                         )
                         .save(consumer, Enderscape.id("stun_attack").toString());
 
-//        Advancement.Builder hearMagniaRadioSongs = Advancement.Builder.advancement()
-//                .parent(endGatewayKey.location())
-//                .display(MAGNIA_RADIO,
-//                        Component.translatable("advancement.enderscape.hear_magnia_radio_songs"),
-//                        Component.translatable("advancement.enderscape.hear_magnia_radio_songs.description"),
-//                        null,
-//                        AdvancementType.GOAL,
-//                        true, true, false)
-//                .rewards(AdvancementRewards.Builder.experience(50));
-//
-//        ALL_DIMENSION_TYPES.forEach(dimension ->
-//                hearMagniaRadioSongs.addCriterion(
-//                        dimension.location().toString(),
-//                        HEAR_MAGNIA_RADIO_SONG.createCriterion(new HearMagniaRadioSongCriterion.Conditions(Optional.empty(), Optional.of(LocationPredicate.Builder.inDimension(dimension).build()), Optional.empty()))
-//                )
-//        );
-//
-//        hearMagniaRadioSongs.save(consumer, Enderscape.id("hear_magnia_radio_songs").toString());
+        Advancement.Builder hearMagniaRadioSongs = Advancement.Builder.advancement()
+                .parent(endGatewayKey.location())
+                .display(MAGNIA_RADIO.get(),
+                        Component.translatable("advancement.enderscape.hear_magnia_radio_songs"),
+                        Component.translatable("advancement.enderscape.hear_magnia_radio_songs.description"),
+                        null,
+                        AdvancementType.GOAL,
+                        true, true, false)
+                .rewards(AdvancementRewards.Builder.experience(50));
+
+        ALL_DIMENSION_TYPES.forEach(dimension ->
+                hearMagniaRadioSongs.addCriterion(
+                        dimension.location().toString(),
+                        HEAR_MAGNIA_RADIO_SONG.createCriterion(new HearMagniaRadioSongCriterion.Conditions(Optional.empty(), Optional.of(LocationPredicate.Builder.inDimension(dimension).build()), Optional.empty()))
+                )
+        );
+
+        hearMagniaRadioSongs.save(consumer, Enderscape.id("hear_magnia_radio_songs").toString());
         }));
     }
 }

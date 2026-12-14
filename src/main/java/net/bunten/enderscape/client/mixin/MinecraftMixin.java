@@ -1,6 +1,7 @@
 package net.bunten.enderscape.client.mixin;
 
 import net.bunten.enderscape.client.EnderscapeClient;
+import net.bunten.enderscape.client.manager.ClientsideVariables;
 import net.bunten.enderscape.registry.EnderscapeItems;
 import net.bunten.enderscape.registry.EnderscapeMobEffects;
 import net.minecraft.Optionull;
@@ -41,6 +42,23 @@ public abstract class MinecraftMixin {
     private boolean Enderscape$shouldPreventAttack() {
         boolean daggerOnCooldown = player != null && player.getMainHandItem().is(EnderscapeItems.DAGGER.get()) && player.getAttackStrengthScale(0.0F) < 1;
         return daggerOnCooldown || EnderscapeMobEffects.isStunned(player);
+    }
+
+    @Inject(method = "disconnect(Lnet/minecraft/client/gui/screens/Screen;)V", at = @At("TAIL"))
+    private void Enderscape$clearLevel(Screen screen, CallbackInfo info) {
+        ClientsideVariables.INSTANCE.reset();
+        for (var element : EnderscapeClient.HUD_ELEMENTS) {
+            element.reset();
+        }
+        EnderscapeClient.displayVoidedTotemEffect = false;
+        EnderscapeClient.lodestoneTeleportationTicks = 0;
+        EnderscapeClient.stareTicks = 0;
+        EnderscapeClient.stareSoundInstance = null;
+        EnderscapeClient.staticSoundInstance = null;
+        EnderscapeClient.structureMusic = Optional.empty();
+        EnderscapeClient.structureMusicLocation = Optional.empty();
+        EnderscapeClient.lodestoneTeleportationOverlayTexture = Optional.empty();
+        EnderscapeClient.lodestoneTeleportationVignetteTexture = Optional.empty();
     }
 
     @Inject(method = "startUseItem", at = @At("HEAD"), cancellable = true)

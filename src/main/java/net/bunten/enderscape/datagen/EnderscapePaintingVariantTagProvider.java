@@ -8,6 +8,7 @@ import net.minecraft.tags.PaintingVariantTags;
 import net.minecraft.world.entity.decoration.PaintingVariant;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
+import static net.bunten.enderscape.registry.EnderscapePaintingVariants.FALLEN_STAR;
 import static net.bunten.enderscape.registry.EnderscapePaintingVariants.GRAPE_STATIC;
 
 public class EnderscapePaintingVariantTagProvider extends TagsProvider<PaintingVariant> {
@@ -18,6 +19,6 @@ public class EnderscapePaintingVariantTagProvider extends TagsProvider<PaintingV
 
     @Override
     protected void addTags(HolderLookup.Provider lookup) {
-        tag(PaintingVariantTags.PLACEABLE).add(GRAPE_STATIC);
+        tag(PaintingVariantTags.PLACEABLE).add(FALLEN_STAR, GRAPE_STATIC);
     }
 }

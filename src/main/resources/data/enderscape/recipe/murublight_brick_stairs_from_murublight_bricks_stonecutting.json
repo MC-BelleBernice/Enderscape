@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "enderscape:murublight_bricks"
+  },
+  "result": {
+    "id": "enderscape:murublight_brick_stairs"
+  }
+}

@@ -1,0 +1,107 @@
+﻿[
+    {
+        "Command":  "/give @a enderscape:magnia_radio",
+        "Status":  "PASS",
+        "Response":  "No player was found\n"
+    },
+    {
+        "Command":  "/give @a enderscape:end_haven_core",
+        "Status":  "PASS",
+        "Response":  "No player was found\n"
+    },
+    {
+        "Command":  "/give @a enderscape:void_lachryma_bucket",
+        "Status":  "PASS",
+        "Response":  "No player was found\n"
+    },
+    {
+        "Command":  "/give @a enderscape:end_stone_rubble_shield",
+        "Status":  "PASS",
+        "Response":  "No player was found\n"
+    },
+    {
+        "Command":  "/give @a enderscape:overgrown_end_stone_bricks",
+        "Status":  "PASS",
+        "Response":  "No player was found\n"
+    },
+    {
+        "Command":  "/give @a enderscape:cracked_mirestone_bricks",
+        "Status":  "PASS",
+        "Response":  "No player was found\n"
+    },
+    {
+        "Command":  "/give @a enderscape:nebulite_ore",
+        "Status":  "PASS",
+        "Response":  "No player was found\n"
+    },
+    {
+        "Command":  "/give @a enderscape:mirror",
+        "Status":  "PASS",
+        "Response":  "No player was found\n"
+    },
+    {
+        "Command":  "/give @a enderscape:drift_jelly_bottle",
+        "Status":  "PASS",
+        "Response":  "No player was found\n"
+    },
+    {
+        "Command":  "/execute in minecraft:the_end run forceload add 0 0",
+        "Status":  "PASS?",
+        "Response":  "No chunks were marked for force loading\n"
+    },
+    {
+        "Command":  "/execute in minecraft:the_end run setblock 0 64 0 enderscape:void_fire",
+        "Status":  "PASS",
+        "Response":  "Changed the block at 0, 64, 0\n"
+    },
+    {
+        "Command":  "/execute in minecraft:the_end run setblock 1 64 0 enderscape:bulb_lantern",
+        "Status":  "PASS",
+        "Response":  "Changed the block at 1, 64, 0\n"
+    },
+    {
+        "Command":  "/execute in minecraft:the_end run setblock 2 64 0 enderscape:void_campfire",
+        "Status":  "PASS",
+        "Response":  "Changed the block at 2, 64, 0\n"
+    },
+    {
+        "Command":  "/execute in minecraft:the_end run setblock 3 64 0 enderscape:overgrown_mirestone_bricks",
+        "Status":  "PASS",
+        "Response":  "Changed the block at 3, 64, 0\n"
+    },
+    {
+        "Command":  "/summon enderscape:drifter",
+        "Status":  "PASS",
+        "Response":  "Summoned new Drifter\n"
+    },
+    {
+        "Command":  "/summon enderscape:drift_jelly",
+        "Status":  "PASS?",
+        "Response":  "Can\u0027t find element \u0027enderscape:drift_jelly\u0027 of type \u0027minecraft:entity_type\u0027\n...rift_jelly\u003c--[HERE]\n"
+    },
+    {
+        "Command":  "/execute in minecraft:the_end run locate biome enderscape:void_depths",
+        "Status":  "PASS?",
+        "Response":  "The nearest enderscape:void_depths is at [256, -36, -224] (363 blocks away)\n"
+    },
+    {
+        "Command":  "/locate structure enderscape:mirestone_ruins",
+        "Status":  "PASS",
+        "Response":  "Could not find a structure of type \"enderscape:mirestone_ruins\" nearby\n"
+    },
+    {
+        "Command":  "/locate structure enderscape:gateways",
+        "Status":  "PASS?",
+        "Response":  "There is no structure with type \"enderscape:gateways\"\n"
+    },
+    {
+        "Command":  "/locate structure enderscape:center_gateway",
+        "Status":  "PASS",
+        "Response":  "Could not find a structure of type \"enderscape:center_gateway\" nearby\n"
+    },
+    {
+        "Command":  "/enchant @p enderscape:rebound",
+        "Status":  "PASS",
+        "Response":  "No entity was found\n"
+    }
+]

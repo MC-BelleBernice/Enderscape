@@ -14,6 +14,7 @@ public class EnderscapeBlockTags {
     public static final TagKey<Block> SHADOLINE_ORES = common("ores/shadoline");
 
     public static final TagKey<Block> ALL_ETCHED_MAGNIA_BLOCKS = register("all_etched_magnia_blocks");
+    public static final TagKey<Block> BASE_STONE_END = register("base_stone_end");
     public static final TagKey<Block> CELESTIAL_BRICK_BLOCKS = register("celestial_brick_blocks");
     public static final TagKey<Block> CELESTIAL_CHANTERELLE_MATURES_ON = register("celestial_chanterelle_matures_on");
     public static final TagKey<Block> CELESTIAL_CORRUPTS_ON = register("celestial_corrupts_on");
@@ -33,6 +34,8 @@ public class EnderscapeBlockTags {
     public static final TagKey<Block> ETCHED_REPULSIVE_MAGNIA_BLOCKS = register("etched_repulsive_magnia_blocks");
     public static final TagKey<Block> FLANGER_BERRY_VINE_PLANTABLE_ON = register("flanger_berry_vine_plantable_on");
     public static final TagKey<Block> FLANGER_BERRY_VINE_SUPPORTS = register("flanger_berry_vine_supports");
+    public static final TagKey<Block> SUPPORTS_PURUBERRY_VINE = register("supports_puruberry_vine");
+    public static final TagKey<Block> PURUBERRY_VINE_SUPPORTS = register("puruberry_vine_supports");
     public static final TagKey<Block> KURODITE_BLOCKS = register("kurodite_blocks");
     public static final TagKey<Block> MAGNIA_ARCH_REPLACEABLE = register("magnia_arch_replaceable");
     public static final TagKey<Block> MAGNIA_BLOCKS = register("magnia_blocks");
@@ -48,6 +51,8 @@ public class EnderscapeBlockTags {
     public static final TagKey<Block> ORE_REPLACEABLE = register("ore_replaceable");
     public static final TagKey<Block> OVERGROWTH_BLOCKS = register("overgrowth_blocks");
     public static final TagKey<Block> OVERHEATS_MAGNIA_SPROUTS = register("overheats_magnia_sprouts");
+    public static final TagKey<Block> POWERS_BULB_FLOWER = register("powers_bulb_flower");
+    public static final TagKey<Block> SUPPORTS_BULB_FLOWER = register("supports_bulb_flower");
     public static final TagKey<Block> PURPUR_TILE_BLOCKS = register("purpur_tile_blocks");
     public static final TagKey<Block> RUBBLEMITE_SPAWNABLE_ON = register("rubblemite_spawnable_on");
     public static final TagKey<Block> RUSTLE_FOOD = register("rustle_food");
@@ -55,10 +60,13 @@ public class EnderscapeBlockTags {
     public static final TagKey<Block> RUSTLE_SPAWNABLE_ON = register("rustle_spawnable_on");
     public static final TagKey<Block> SHADOLINE_BLOCKS = register("shadoline_blocks");
     public static final TagKey<Block> VEILED_LOGS = register("veiled_logs");
+    public static final TagKey<Block> VEILED_LOG_REPLACEABLE = register("veiled_log_replaceable");
     public static final TagKey<Block> VEILED_SAPLING_MATURES_ON = register("veiled_sapling_matures_on");
     public static final TagKey<Block> VEILED_WOODLANDS_VEGETATION_PLANTABLE_ON = register("veiled_woodlands_vegetation_plantable_on");
     public static final TagKey<Block> VEILED_WOOD_BLOCKS = register("veiled_wood_blocks");
     public static final TagKey<Block> VERADITE_BLOCKS = register("veradite_blocks");
+    public static final TagKey<Block> VOID_FIRE_BASE_BLOCKS = register("void_fire_base_blocks");
+    public static final TagKey<Block> VOID_LACHRYMA_TURNS_TO_VOID_SHALE = register("void_lachryma_turns_to_void_shale");
 
     public static final TagKey<Block> RUBBLEMITE_MIRESTONE_VARIANTS_SPAWN_ON = register("rubblemite/mirestone_variants_spawn_on");
     public static final TagKey<Block> RUBBLEMITE_VERADITE_VARIANTS_SPAWN_ON = register("rubblemite/veradite_variants_spawn_on");

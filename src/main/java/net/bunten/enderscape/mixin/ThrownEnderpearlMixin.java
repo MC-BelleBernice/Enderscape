@@ -46,7 +46,7 @@ public abstract class ThrownEnderpearlMixin extends ThrowableItemProjectile {
             double y = random.nextGaussian() * 0.02 + vel.y;
             double z = random.nextGaussian() * 0.02 + vel.z;
 
-            level().addParticle(EnderscapeParticles.ENDER_PEARL.get(), getRandomX(4.0) - (vel.x / 2), getRandomY() - (vel.y / 2) + 0.5, getRandomZ(4.0) - (vel.z / 2), x, y, z);
+            level().addParticle(EnderscapeConfig.getInstance().entityUpdatePortalParticles ? EnderscapeParticles.ENDER_PEARL_ENDERSCAPE.get() : EnderscapeParticles.ENDER_PEARL_VANILLA.get(), getRandomX(4.0) - (vel.x / 2), getRandomY() - (vel.y / 2) + 0.5, getRandomZ(4.0) - (vel.z / 2), x, y, z);
         }
     }
 }

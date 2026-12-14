@@ -19,6 +19,8 @@ public class EnderscapeHudElements {
     static {
         EnderscapeHudElements.register(new DebugHud());
         EnderscapeHudElements.register(new LodestoneTeleportationScreenEffect());
+        EnderscapeHudElements.register(new VoidNoiseScreenEffect());
+        EnderscapeHudElements.register(new OuterVoidWarningScreenEffect());
         EnderscapeHudElements.register(new FueledToolHud());
         EnderscapeHudElements.register(new StareScreenEffect());
     }

@@ -1,0 +1,162 @@
+[
+  {
+    "Label": "locate_void_depths",
+    "Command": "execute in minecraft:the_end run locate biome enderscape:void_depths",
+    "Response": "The nearest enderscape:void_depths is at [256, -36, -224] (363 blocks away)\n"
+  },
+  {
+    "Label": "forceload_biome",
+    "Command": "execute in minecraft:the_end run forceload add 240 -240 272 -208",
+    "Response": "Marked 9 chunks in The End from [15, -15] to [17, -13] to be force loaded\n"
+  },
+  {
+    "Label": "forceload_origin",
+    "Command": "execute in minecraft:the_end run forceload add 0 0",
+    "Response": "No chunks were marked for force loading\n"
+  },
+  {
+    "Label": "platform",
+    "Command": "execute in minecraft:the_end run fill 254 -37 -226 258 -37 -222 minecraft:end_stone",
+    "Response": "Successfully filled 25 block(s)\n"
+  },
+  {
+    "Label": "kill_old",
+    "Command": "execute in minecraft:the_end run kill @e[tag=es_void_probe]",
+    "Response": "No entity was found\n"
+  },
+  {
+    "Label": "kill_old_ow",
+    "Command": "kill @e[tag=es_void_probe]",
+    "Response": "No entity was found\n"
+  },
+  {
+    "Label": "summon_pig",
+    "Command": "execute in minecraft:the_end run summon minecraft:pig 256 -36 -224 {Tags:[\"es_void_probe\",\"es_void_pig\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Silent:1b}",
+    "Response": "Summoned new Pig\n"
+  },
+  {
+    "Label": "summon_armor",
+    "Command": "execute in minecraft:the_end run summon minecraft:armor_stand 256 -36 -224 {Tags:[\"es_void_probe\",\"es_void_armor\"],NoGravity:1b,Marker:0b,PersistenceRequired:1b}",
+    "Response": "Summoned new Armor Stand\n"
+  },
+  {
+    "Label": "tp_pig",
+    "Command": "execute in minecraft:the_end run tp @e[tag=es_void_pig,limit=1] 256 -36 -224",
+    "Response": "No entity was found\n"
+  },
+  {
+    "Label": "tp_armor",
+    "Command": "execute in minecraft:the_end run tp @e[tag=es_void_armor,limit=1] 256 -36 -224",
+    "Response": "No entity was found\n"
+  },
+  {
+    "Label": "confirm_biome_pos",
+    "Command": "execute in minecraft:the_end positioned 256 -36 -224 run locate biome enderscape:void_depths",
+    "Response": "The nearest enderscape:void_depths is at [256, -36, -224] (0 blocks away)\n"
+  },
+  {
+    "Label": "pig_pos",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_pig,limit=1] Pos",
+    "Response": "No entity was found\n"
+  },
+  {
+    "Label": "armor_pos",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_armor,limit=1] Pos",
+    "Response": "No entity was found\n"
+  },
+  {
+    "Label": "baseline_pig_attach",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_pig,limit=1] neoforge:attachments",
+    "Response": "No entity was found\n"
+  },
+  {
+    "Label": "baseline_pig_health",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_pig,limit=1] Health",
+    "Response": "No entity was found\n"
+  },
+  {
+    "Label": "baseline_pig_effects",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_pig,limit=1] active_effects",
+    "Response": "No entity was found\n"
+  },
+  {
+    "Label": "baseline_armor_attach",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_armor,limit=1] neoforge:attachments",
+    "Response": "No entity was found\n"
+  },
+  {
+    "Label": "baseline_effect_query_pig",
+    "Command": "effect query @e[tag=es_void_pig,limit=1]",
+    "Response": "Incorrect argument for command\neffect query @e[tag=es_void_pig,limit=1]<--[HERE]\n"
+  },
+  {
+    "Label": "after_pig_attach",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_pig,limit=1] neoforge:attachments",
+    "Response": "Pig has the following entity data: {\"enderscape:void_tick_down_delay\": 2, \"enderscape:outer_void_tick_removal_delay\": 0, \"enderscape:voided_health\": 0.0f, \"enderscape:outer_void_ticks\": 0, \"enderscape:void_destruction_ticks\": 0, \"enderscape:void_ticks\": 8, \"enderscape:void_immunity_ticks\": 0, \"enderscape:last_position\": [256.5d, -36.0d, -223.5d]}\n"
+  },
+  {
+    "Label": "after_pig_void_ticks",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_pig,limit=1] \"neoforge:attachments\".\"enderscape:void_ticks\"",
+    "Response": "Pig has the following entity data: 8\n"
+  },
+  {
+    "Label": "after_pig_void_delay",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_pig,limit=1] \"neoforge:attachments\".\"enderscape:void_tick_down_delay\"",
+    "Response": "Pig has the following entity data: 2\n"
+  },
+  {
+    "Label": "after_pig_voided_health",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_pig,limit=1] \"neoforge:attachments\".\"enderscape:voided_health\"",
+    "Response": "Pig has the following entity data: 0.0f\n"
+  },
+  {
+    "Label": "after_pig_health",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_pig,limit=1] Health",
+    "Response": "Pig has the following entity data: 10.0f\n"
+  },
+  {
+    "Label": "after_pig_effects",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_pig,limit=1] active_effects",
+    "Response": "Found no elements matching active_effects\n"
+  },
+  {
+    "Label": "after_pig_full",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_pig,limit=1]",
+    "Response": "Pig has the following entity data: {NoGravity: 1b, Brain: {memories: {}}, \"neoforge:attachments\": {\"enderscape:void_tick_down_delay\": 2, \"enderscape:outer_void_tick_removal_delay\": 0, \"enderscape:voided_health\": 0.0f, \"enderscape:outer_void_ticks\": 0, \"enderscape:void_destruction_ticks\": 0, \"enderscape:void_ticks\": 8, \"enderscape:void_immunity_ticks\": 0, \"enderscape:last_position\": [256.5d, -36.0d, -223.5d]}, HurtByTimestamp: 0, Invulnerable: 0b, FallFlying: 0b, ForcedAge: 0, PortalCooldown: 0, AbsorptionAmount: 0.0f, Saddle: 0b, FallDistance: 0.0f, InLove: 0, DeathTime: 0s, HandDropChances: [0.085f, 0.085f], PersistenceRequired: 1b, UUID: [I; -596349730, 15681722, -1360663099, 1650344671], Tags: [\"es_void_pig\", \"es_void_probe\"], Age: 0, Motion: [0.0d, 0.0d, 0.0d], Health: 10.0f, Silent: 1b, LeftHanded: 0b, Air: 300s, OnGround: 0b, NoAI: 1b, Rotation: [0.0f, 0.0f], HandItems: [{}, {}], ArmorDropChances: [0.085f, 0.085f, 0.085f, 0.085f], Pos: [256.5d, -36.0d, -223.5d], Fire: 0s, ArmorItems: [{}, {}, {}, {}], CanPickUpLoot: 0b, attributes: [{id: \"minecraft:generic.movement_speed\", base: 0.25d}, {id: \"minecraft:generic.oxygen_bonus\", base: 0.0d}], HurtTime: 0s}\n"
+  },
+  {
+    "Label": "after_armor_attach",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_armor,limit=1] neoforge:attachments",
+    "Response": "Armor Stand has the following entity data: {\"enderscape:void_tick_down_delay\": 2, \"enderscape:outer_void_tick_removal_delay\": 0, \"enderscape:voided_health\": 0.0f, \"enderscape:outer_void_ticks\": 0, \"enderscape:void_destruction_ticks\": 0, \"enderscape:void_ticks\": 8, \"enderscape:void_immunity_ticks\": 0, \"enderscape:last_position\": [256.5d, -36.0d, -223.5d]}\n"
+  },
+  {
+    "Label": "after_armor_void_ticks",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_armor,limit=1] \"neoforge:attachments\".\"enderscape:void_ticks\"",
+    "Response": "Armor Stand has the following entity data: 8\n"
+  },
+  {
+    "Label": "after_armor_full",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_armor,limit=1]",
+    "Response": "Armor Stand has the following entity data: {NoGravity: 1b, Brain: {memories: {}}, \"neoforge:attachments\": {\"enderscape:void_tick_down_delay\": 2, \"enderscape:outer_void_tick_removal_delay\": 0, \"enderscape:voided_health\": 0.0f, \"enderscape:outer_void_ticks\": 0, \"enderscape:void_destruction_ticks\": 0, \"enderscape:void_ticks\": 8, \"enderscape:void_immunity_ticks\": 0, \"enderscape:last_position\": [256.5d, -36.0d, -223.5d]}, HurtByTimestamp: 0, Invulnerable: 0b, FallFlying: 0b, ShowArms: 0b, PortalCooldown: 0, AbsorptionAmount: 0.0f, FallDistance: 0.0f, DisabledSlots: 0, DeathTime: 0s, Pose: {}, Invisible: 0b, UUID: [I; 702758777, -158120759, -1473872583, -738367333], Tags: [\"es_void_armor\", \"es_void_probe\"], Motion: [0.0d, 0.0d, 0.0d], Small: 0b, Health: 20.0f, Air: 300s, OnGround: 0b, Rotation: [0.0f, 0.0f], HandItems: [{}, {}], Pos: [256.5d, -36.0d, -223.5d], Fire: 0s, ArmorItems: [{}, {}, {}, {}], NoBasePlate: 0b, attributes: [{id: \"minecraft:generic.movement_speed\", base: 0.7d}, {id: \"minecraft:generic.oxygen_bonus\", base: 0.0d}], HurtTime: 0s}\n"
+  },
+  {
+    "Label": "ctrl_effect_give",
+    "Command": "execute in minecraft:the_end run effect give @e[tag=es_void_pig,limit=1] enderscape:void_corruption 5 0 true",
+    "Response": "Applied effect Void Corruption to Pig\n"
+  },
+  {
+    "Label": "ctrl_effect_data",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_pig,limit=1] active_effects",
+    "Response": "Pig has the following entity data: [{duration: 100, show_icon: 0b, \"neoforge:cures\": [\"protected_by_totem\", \"milk\"], id: \"enderscape:void_corruption\", show_particles: 0b}]\n"
+  },
+  {
+    "Label": "ctrl_effect_clear",
+    "Command": "execute in minecraft:the_end run effect clear @e[tag=es_void_pig,limit=1]",
+    "Response": "Removed every effect from Pig\n"
+  },
+  {
+    "Label": "ctrl_after_clear_attach",
+    "Command": "execute in minecraft:the_end run data get entity @e[tag=es_void_pig,limit=1] neoforge:attachments",
+    "Response": "Pig has the following entity data: {\"enderscape:void_tick_down_delay\": 2, \"enderscape:outer_void_tick_removal_delay\": 0, \"enderscape:voided_health\": 0.0f, \"enderscape:outer_void_ticks\": 0, \"enderscape:void_destruction_ticks\": 0, \"enderscape:void_ticks\": 8, \"enderscape:void_immunity_ticks\": 0, \"enderscape:last_position\": [256.5d, -36.0d, -223.5d]}\n"
+  }
+]

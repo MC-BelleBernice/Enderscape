@@ -29,6 +29,8 @@ public abstract class ShulkerBulletMixin extends Projectile {
 
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
     private void isValid(CallbackInfo info) {
+        if (level().isClientSide()) return;
+
         boolean pastTimeLimit = EnderscapeConfig.getInstance().shulkerBulletEnforceTimeLimit > 0 && tickCount > EnderscapeConfig.getInstance().shulkerBulletEnforceTimeLimit * 20;
         boolean pastDistance = EnderscapeConfig.getInstance().shulkerBulletEnforceDistanceLimit > 0 && finalTarget != null && distanceTo(finalTarget) >= EnderscapeConfig.getInstance().shulkerBulletEnforceDistanceLimit;
         boolean ownerInvalid = EnderscapeConfig.getInstance().shulkerBulletEnforceOwnerLimit && (getOwner() == null || !getOwner().isAlive());

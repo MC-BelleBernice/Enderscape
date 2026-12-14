@@ -49,6 +49,7 @@ public class EnderscapeMemory extends MemoryModuleType<Object> {
     public static final Supplier<MemoryModuleType<Boolean>> RUSTLE_SLEEPING_ON_COOLDOWN = register("rustle_sleeping_on_cooldown", Codec.BOOL);
     public static final Supplier<MemoryModuleType<Integer>> RUSTLE_HAIR_REGROWTH_COOLDOWN = register("rustle_hair_regrowth_cooldown", Codec.INT);
     public static final Supplier<MemoryModuleType<Integer>> RUSTLE_SLEEP_TICKS = register("rustle_sleep_ticks", Codec.INT);
+    public static final Supplier<MemoryModuleType<Boolean>> RUSTLE_IS_CONVERTING = register("rustle_is_converting", Codec.BOOL);
 
     public static LivingEntity getAttackTarget(LivingEntity mob) {
         return mob.getBrain().getMemory(ATTACK_TARGET).get();

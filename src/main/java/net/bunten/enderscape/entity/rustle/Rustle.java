@@ -2,6 +2,8 @@ package net.bunten.enderscape.entity.rustle;
 
 import com.mojang.serialization.Dynamic;
 import net.bunten.enderscape.entity.ai.EnderscapeMemory;
+import net.bunten.enderscape.item.crafting.RustleRecipe;
+import net.bunten.enderscape.manager.RustleItemConversionManager;
 import net.bunten.enderscape.registry.*;
 import net.bunten.enderscape.registry.tag.EnderscapeBlockTags;
 import net.bunten.enderscape.registry.tag.EnderscapeItemTags;
@@ -11,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -31,6 +34,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Bucketable;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -54,12 +58,18 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Optional;
+
 public class Rustle extends Animal implements Bucketable, Shearable {
 
     private static final EntityDataAccessor<Byte> DATA_FLAGS_ID = SynchedEntityData.defineId(Rustle.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> FROM_BUCKET = SynchedEntityData.defineId(Rustle.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> SLEEPING = SynchedEntityData.defineId(Rustle.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> SHEARED = SynchedEntityData.defineId(Rustle.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> CONVERSION_PHASE = SynchedEntityData.defineId(Rustle.class, EntityDataSerializers.INT);
+
+    private final SimpleContainer inventory = new SimpleContainer(1);
+    private Optional<RustleRecipe> queuedRecipe = Optional.empty();
 
     public final AnimationState sleepingAnimationState = new AnimationState();
 
@@ -69,6 +79,8 @@ public class Rustle extends Animal implements Bucketable, Shearable {
     public Rustle(EntityType<? extends Rustle> type, Level world) {
         super(type, world);
         setPathfindingMalus(PathType.WATER, -1);
+        setPathfindingMalus(PathType.DAMAGE_FIRE, 4.0F);
+        setPathfindingMalus(PathType.DANGER_OTHER, 0.0F);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -85,6 +97,51 @@ public class Rustle extends Animal implements Bucketable, Shearable {
         builder.define(FROM_BUCKET, false);
         builder.define(SLEEPING, false);
         builder.define(SHEARED, false);
+        builder.define(CONVERSION_PHASE, RustleConversionPhase.INACTIVE.ordinal());
+    }
+
+    public SimpleContainer getInventory() {
+        return inventory;
+    }
+
+    public ItemStack getHeldItem() {
+        return inventory.getItem(0);
+    }
+
+    public boolean hasInventoryItem() {
+        return !getHeldItem().isEmpty();
+    }
+
+    public Optional<RustleRecipe> getQueuedRecipe() {
+        return queuedRecipe;
+    }
+
+    public void setQueuedRecipe(Optional<RustleRecipe> recipe) {
+        this.queuedRecipe = recipe;
+    }
+
+    public Optional<RustleRecipe> getRecipeFor(ItemStack stack) {
+        return RustleItemConversionManager.getRecipeFor(stack);
+    }
+
+    public boolean isCurrently(RustleConversionPhase value) {
+        return getConversionPhase() == value;
+    }
+
+    public RustleConversionPhase getConversionPhase() {
+        return RustleConversionPhase.byId(entityData.get(CONVERSION_PHASE));
+    }
+
+    public void setConversionPhase(RustleConversionPhase value) {
+        entityData.set(CONVERSION_PHASE, value.ordinal());
+    }
+
+    private boolean canConvert(ItemStack stack) {
+        return isCurrently(RustleConversionPhase.INACTIVE)
+                && queuedRecipe.isEmpty()
+                && getRecipeFor(stack).isPresent()
+                && !hasInventoryItem()
+                && inventory.canAddItem(stack);
     }
 
 
@@ -100,6 +157,7 @@ public class Rustle extends Animal implements Bucketable, Shearable {
         tag.putBoolean("FromBucket", fromBucket());
         tag.putBoolean("Sleeping", isSleeping());
         tag.putBoolean("Sheared", isSheared());
+        tag.put("Inventory", inventory.createTag(registryAccess()));
     }
 
     @Override
@@ -109,6 +167,33 @@ public class Rustle extends Animal implements Bucketable, Shearable {
         setFromBucket(tag.getBoolean("FromBucket"));
         setSleeping(tag.getBoolean("Sleeping"));
         setSheared(tag.getBoolean("Sheared"));
+        if (tag.contains("Inventory", Tag.TAG_LIST)) {
+            inventory.fromTag(tag.getList("Inventory", Tag.TAG_COMPOUND), registryAccess());
+        }
+        restartConversion();
+    }
+
+    private void restartConversion() {
+        if (hasInventoryItem()) {
+            Optional<RustleRecipe> recipe = getRecipeFor(getHeldItem());
+            if (recipe.isPresent()) {
+                setQueuedRecipe(recipe);
+                setConversionPhase(RustleConversionPhase.BEGINNING);
+                getBrain().setMemory(EnderscapeMemory.RUSTLE_IS_CONVERTING.get(), true);
+            } else {
+                getBrain().eraseMemory(EnderscapeMemory.RUSTLE_IS_CONVERTING.get());
+                spitOutHeldItem();
+            }
+        }
+    }
+
+    public void spitOutHeldItem() {
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.removeItemNoUpdate(i);
+            if (!stack.isEmpty()) {
+                spawnAtLocation(stack);
+            }
+        }
     }
 
     @Override
@@ -303,6 +388,12 @@ public class Rustle extends Animal implements Bucketable, Shearable {
         return result;
     }
 
+    @Override
+    protected void dropEquipment() {
+        super.dropEquipment();
+        spitOutHeldItem();
+    }
+
     public static void regrowHairWithParticles(ServerLevel level, Rustle mob) {
         Vec3 pos = mob.position();
 
@@ -319,6 +410,27 @@ public class Rustle extends Animal implements Bucketable, Shearable {
         if (isFood(stack) && isSleeping()) return InteractionResult.PASS;
 
         if (isAlive()) {
+            if (!isBaby() && !isSleeping() && canConvert(stack)) {
+                if (level() instanceof ServerLevel server) {
+                    ItemStack copy = stack.copyWithCount(1);
+                    inventory.setItem(0, copy);
+                    stack.shrink(1);
+
+                    getBrain().eraseMemory(EnderscapeMemory.WALK_TARGET);
+                    getBrain().setMemory(EnderscapeMemory.RUSTLE_IS_CONVERTING.get(), true);
+                    setQueuedRecipe(getRecipeFor(copy));
+                    setConversionPhase(RustleConversionPhase.BEGINNING);
+
+                    playEatingSound();
+                    playSound(EnderscapeEntitySounds.RUSTLE_SWALLOW.value(), 1.0F, 1.0F);
+
+                    Vec3 position = getEyePosition();
+                    server.sendParticles(EnderscapeParticles.RUSTLE_CONVERTING.get(), position.x, position.y + 0.4, position.z, 4, 0.2, 0.2, 0.2, 0.2);
+                    return InteractionResult.SUCCESS;
+                }
+                return InteractionResult.CONSUME;
+            }
+
             if (stack.getItem() == Items.BUCKET) {
                 playSound(getPickupSound(), 1, 1);
 
@@ -328,6 +440,7 @@ public class Rustle extends Animal implements Bucketable, Shearable {
                 if (player instanceof ServerPlayer server) CriteriaTriggers.FILLED_BUCKET.trigger(server, bucket);
 
                 if (isLeashed()) dropLeash(true, true);
+                if (level() instanceof ServerLevel) spitOutHeldItem();
 
                 discard();
 

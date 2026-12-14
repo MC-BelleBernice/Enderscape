@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "enderscape:dusk_purpur_block"
+  },
+  "result": {
+    "id": "enderscape:dusk_purpur_pillar"
+  }
+}

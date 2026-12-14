@@ -55,7 +55,27 @@ public class EnderscapeSkybox {
                 (ix, jx, k) -> Vec3.fromRGB24(level.getBiomeManager().getNoiseBiomeAtQuart(ix, jx, k).value().getSkyColor())
         ).scale(gammaFactor());
 
-        return new Vector4f((float) skyColor.x(), (float) skyColor.y(), (float) skyColor.z(), 1.0F);
+        return applyVoidDarkness(level, camera, new Vector4f((float) skyColor.x(), (float) skyColor.y(), (float) skyColor.z(), 1.0F));
+    }
+
+    /**
+     * 3.0.7 uses {@code LevelData.voidDarknessOnsetRange()}; 1.21.1 has no such method.
+     * Mirror its math with {@code -outerVoidHeightTreshold} (same value ClientLevelDataMixin / EntityMixin use).
+     */
+    private static Vector4f applyVoidDarkness(ClientLevel level, Camera camera, Vector4f color) {
+        float voidDarknessOnsetRange = -EnderscapeConfig.getInstance().outerVoidHeightTreshold;
+
+        if (voidDarknessOnsetRange <= 0.0F) {
+            return color;
+        }
+
+        float darkness = Mth.clamp(
+                (voidDarknessOnsetRange + level.getMinBuildHeight() - (float) camera.getPosition().y) / voidDarknessOnsetRange,
+                0.0F,
+                1.0F
+        );
+        float brightness = 1.0F - darkness;
+        return color.mul(brightness, brightness, brightness, 1.0F);
     }
 
     public static void render(PoseStack pose, ClientLevel level, Camera camera, DeltaTracker tracker) {
@@ -63,8 +83,8 @@ public class EnderscapeSkybox {
         float baseSpeed = gameTime * 0.00003F;
 
         renderSkybox(pose, computeSkyColor(camera, level), baseSpeed);
-        renderNebulae(pose, nebulaColor, baseSpeed * 5);
-        renderStars(pose, starColor, baseSpeed * 10);
+        renderNebulae(pose, applyVoidDarkness(level, camera, new Vector4f(nebulaColor)), baseSpeed * 5);
+        renderStars(pose, applyVoidDarkness(level, camera, new Vector4f(starColor)), baseSpeed * 10);
     }
 
     private static void renderSkybox(PoseStack pose, Vector4f color, float angle) {

@@ -1,0 +1,59 @@
+package net.bunten.enderscape.mixin;
+
+import net.bunten.enderscape.entity.magnia.MagniaMoveable;
+import net.bunten.enderscape.entity.magnia.MagniaProperties;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.level.Level;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(AbstractArrow.class)
+public abstract class AbstractArrowMixin extends Entity implements MagniaMoveable {
+
+    @Unique
+    private final AbstractArrow arrow = (AbstractArrow) (Object) this;
+
+    public AbstractArrowMixin(EntityType<?> type, Level world) {
+        super(type, world);
+    }
+
+    @Unique
+    @Override
+    public MagniaProperties createMagniaProperties() {
+        return new MagniaProperties(
+                entity -> true,
+                entity -> 0.25F,
+                entity -> 0.25F,
+                entity -> entity.isAlive() && !((AbstractArrowAccessor) entity).Enderscape$inGround(),
+                entity -> entity.setNoGravity(true),
+                entity -> entity.setNoGravity(false)
+        );
+    }
+
+    @Unique
+    private static final EntityDataAccessor<Integer> MAGNIA_COOLDOWN_DATA = SynchedEntityData.defineId(AbstractArrow.class, EntityDataSerializers.INT);
+
+    @Unique
+    @Override
+    public EntityDataAccessor<Integer> Enderscape$magniaCooldownData() {
+        return MAGNIA_COOLDOWN_DATA;
+    }
+
+    @Inject(at = @At("TAIL"), method = "defineSynchedData")
+    public void Enderscape$defineMagniaData(SynchedEntityData.Builder builder, CallbackInfo ci) {
+        defineMagniaData(builder);
+    }
+
+    @Inject(at = @At("TAIL"), method = "tick")
+    private void Enderscape$tick(CallbackInfo info) {
+        MagniaMoveable.tickMagniaCooldown(arrow);
+    }
+}

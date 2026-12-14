@@ -3,7 +3,9 @@
   "criteria": {
     "stun_attack": {
       "conditions": {
-        "backstab": true
+        "affected_entities": [
+          {}
+        ]
       },
       "trigger": "enderscape:stun_attack"
     }

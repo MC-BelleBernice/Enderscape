@@ -2,8 +2,9 @@
   "placement": {
     "type": "minecraft:random_spread",
     "salt": 69210808,
-    "separation": 20,
-    "spacing": 40
+    "separation": 12,
+    "spacing": 24,
+    "spread_type": "triangular"
   },
   "structures": [
     {
@@ -12,7 +13,11 @@
     },
     {
       "structure": "enderscape:center_gateway",
-      "weight": 6
+      "weight": 4
+    },
+    {
+      "structure": "enderscape:end_haven",
+      "weight": 2
     }
   ]
 }

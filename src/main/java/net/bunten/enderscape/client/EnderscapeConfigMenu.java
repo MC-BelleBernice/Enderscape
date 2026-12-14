@@ -49,10 +49,12 @@ public class EnderscapeConfigMenu {
         ConfigCategory.Builder main = ConfigCategory.createBuilder().name(Component.translatable("option.enderscape.category.serverside"));
 
         addDataPackOptions(config, main);
+        addCreativeModeOptions(config, main);
         addServersideAmbienceOptions(config, main);
         addServersideBlockOptions(config, main);
         addServersideEntityOptions(config, main);
         addServersideItemOptions(config, main);
+        addServersideWorldOptions(config, main);
 
         return main.build();
     }
@@ -66,6 +68,7 @@ public class EnderscapeConfigMenu {
         addClientsideBlockOptions(config, main);
         addClientsideEntityOptions(config, main);
         addClientsideItemOptions(config, main);
+        addClientsideSafetyOptions(config, main);
         if (!IS_DEBUG) addDebugOptions(config, main);
 
         return main.build();
@@ -125,6 +128,69 @@ public class EnderscapeConfigMenu {
         );
     }
 
+    private static void addCreativeModeOptions(EnderscapeConfig config, ConfigCategory.Builder builder) {
+        Option<?> creativeTabEnabled = boolOption(
+                "creative_tab_enabled",
+                true,
+                () -> config.creativeTabEnabled,
+                value -> config.creativeTabEnabled = value,
+                TickBoxControllerBuilder::create
+        );
+
+        Option<?> includeItemsInVanillaCreativeTabs = boolOption(
+                "include_items_in_vanilla_creative_tabs",
+                true,
+                () -> config.includeItemsInVanillaCreativeTabs,
+                value -> config.includeItemsInVanillaCreativeTabs = value,
+                TickBoxControllerBuilder::create
+        );
+
+        Option<?> includeColoredMirrorsInCreativeTabs = boolOption(
+                "include_colored_mirrors_in_creative_tabs",
+                true,
+                () -> config.includeColoredMirrorsInCreativeTabs,
+                value -> config.includeColoredMirrorsInCreativeTabs = value,
+                TickBoxControllerBuilder::create
+        );
+
+        builder.group(OptionGroup.createBuilder()
+                .name(Component.translatable("option.group.enderscape.creative_mode"))
+
+                .option(creativeTabEnabled)
+                .option(includeItemsInVanillaCreativeTabs)
+                .option(includeColoredMirrorsInCreativeTabs)
+
+                .build()
+        );
+    }
+
+    private static void addClientsideSafetyOptions(EnderscapeConfig config, ConfigCategory.Builder builder) {
+        Option<?> editWorldEnderscapeDataPacksButton = boolOption(
+                "edit_world_enderscape_data_packs_button",
+                true,
+                () -> config.editWorldEnderscapeDataPacksButton,
+                value -> config.editWorldEnderscapeDataPacksButton = value,
+                TickBoxControllerBuilder::create
+        );
+
+        Option<?> vanillaWorldWarning = boolOption(
+                "vanilla_world_warning",
+                true,
+                () -> config.vanillaWorldWarning,
+                value -> config.vanillaWorldWarning = value,
+                TickBoxControllerBuilder::create
+        );
+
+        builder.group(OptionGroup.createBuilder()
+                .name(Component.translatable("option.group.enderscape.client"))
+
+                .option(editWorldEnderscapeDataPacksButton)
+                .option(vanillaWorldWarning)
+
+                .build()
+        );
+    }
+
     private static void addDataPackOptions(EnderscapeConfig config, ConfigCategory.Builder builder) {
         Option<?> defaultDataPackFixLevitationAdvancement = boolOption(
                 "default_data_pack_fix_levitation_advancement",
@@ -166,6 +232,30 @@ public class EnderscapeConfigMenu {
                 TickBoxControllerBuilder::create
         );
 
+        Option<?> defaultResourcePackImprovedVisuals = boolOption(
+                "default_resource_pack_improved_visuals",
+                true,
+                () -> config.defaultResourcePackImprovedVisuals,
+                value -> config.defaultResourcePackImprovedVisuals = value,
+                TickBoxControllerBuilder::create
+        );
+
+        Option<?> supplementVanillaEndCityTreasureLoot = boolOption(
+                "supplement_vanilla_end_city_treasure_loot",
+                true,
+                () -> config.supplementVanillaEndCityTreasureLoot,
+                value -> config.supplementVanillaEndCityTreasureLoot = value,
+                TickBoxControllerBuilder::create
+        );
+
+        Option<?> supplementVanillaStrongholdLibraryLoot = boolOption(
+                "supplement_vanilla_stronghold_library_loot",
+                true,
+                () -> config.supplementVanillaStrongholdLibraryLoot,
+                value -> config.supplementVanillaStrongholdLibraryLoot = value,
+                TickBoxControllerBuilder::create
+        );
+
         builder.group(OptionGroup.createBuilder()
                 .name(Component.translatable("option.group.enderscape.data_packs"))
 
@@ -174,6 +264,9 @@ public class EnderscapeConfigMenu {
                 .option(defaultDataPackNewTerrain)
                 .option(defaultDataPackNewEndCities)
                 .option(defaultDataPackNewStrongholds)
+                .option(defaultResourcePackImprovedVisuals)
+                .option(supplementVanillaEndCityTreasureLoot)
+                .option(supplementVanillaStrongholdLibraryLoot)
                 .build()
         );
     }
@@ -628,6 +721,14 @@ public class EnderscapeConfigMenu {
                 TickBoxControllerBuilder::create
         );
 
+        Option<?> endermanLightSensitiveEyes = boolOption(
+                "enderman_light_sensitive_eyes",
+                true,
+                () -> config.endermanLightSensitiveEyes,
+                value -> config.endermanLightSensitiveEyes = value,
+                TickBoxControllerBuilder::create
+        );
+
         Option<?> endermiteEmissiveEyes = boolOption(
                 "endermite_emissive_eyes",
                 true,
@@ -652,6 +753,14 @@ public class EnderscapeConfigMenu {
                 TickBoxControllerBuilder::create
         );
 
+        Option<?> entityUpdatePortalParticles = boolOption(
+                "entity_update_portal_particles",
+                true,
+                () -> config.entityUpdatePortalParticles,
+                value -> config.entityUpdatePortalParticles = value,
+                TickBoxControllerBuilder::create
+        );
+
         Option<?> endermanStaticOverlay = boolOption(
                 "enderman_static_overlay",
                 true,
@@ -665,10 +774,30 @@ public class EnderscapeConfigMenu {
 
                 .option(endermanStaticOverlay)
                 .option(endermanStaticSound)
+                .option(endermanLightSensitiveEyes)
+                .option(entityUpdatePortalParticles)
                 .option(endermiteEmissiveEyes)
                 .option(portalParticleEmissive)
                 .option(shulkerBulletLoopSound)
 
+                .build()
+        );
+    }
+
+    private static void addServersideWorldOptions(EnderscapeConfig config, ConfigCategory.Builder builder) {
+        Option<?> outerVoidHeightTreshold = intOption(
+                "outer_void_height_threshold",
+                -8,
+                () -> config.outerVoidHeightTreshold,
+                value -> config.outerVoidHeightTreshold = value,
+                -64,
+                -1,
+                1
+        );
+
+        builder.group(OptionGroup.createBuilder()
+                .name(Component.translatable("option.group.enderscape.world"))
+                .option(outerVoidHeightTreshold)
                 .build()
         );
     }
@@ -680,6 +809,14 @@ public class EnderscapeConfigMenu {
                 true,
                 () -> config.elytraAddOpenCloseSounds,
                 value -> config.elytraAddOpenCloseSounds = value,
+                TickBoxControllerBuilder::create
+        );
+
+        Option<?> elytraHungerExhaustion = boolOption(
+                "elytra_hunger_exhaustion",
+                true,
+                () -> config.elytraHungerExhaustion,
+                value -> config.elytraHungerExhaustion = value,
                 TickBoxControllerBuilder::create
         );
 
@@ -735,6 +872,7 @@ public class EnderscapeConfigMenu {
                 .name(Component.translatable("option.group.enderscape.item"))
 
                 .option(elytraAddOpenCloseSounds)
+                .option(elytraHungerExhaustion)
                 .option(elytraSneakToStopGliding)
                 .option(elytraUpdateEquipSound)
                 .option(enderPearlBreakParticles)
@@ -768,6 +906,16 @@ public class EnderscapeConfigMenu {
                 100,
                 () -> config.elytraFovEffectIntensity,
                 value -> config.elytraFovEffectIntensity = value,
+                0,
+                200,
+                1
+        );
+
+        Option<?> rubbleShieldFovEffectIntensity = intOption(
+                "rubble_shield_fov_effect_intensity",
+                50,
+                () -> config.rubbleShieldFovEffectIntensity,
+                value -> config.rubbleShieldFovEffectIntensity = value,
                 0,
                 200,
                 1
@@ -883,6 +1031,7 @@ public class EnderscapeConfigMenu {
                 .option(elytraAddFovEffects)
                 .option(elytraFovEffectIntensity)
                 .option(elytraAddGlidingSound)
+                .option(rubbleShieldFovEffectIntensity)
                 .option(enderPearlAddParticles)
                 .option(mirrorTooltipEnabled)
                 .option(mirrorTooltipShiftToDisplay)

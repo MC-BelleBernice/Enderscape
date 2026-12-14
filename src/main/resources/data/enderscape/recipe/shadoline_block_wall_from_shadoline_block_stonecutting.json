@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "enderscape:shadoline_block"
+  },
+  "result": {
+    "id": "enderscape:shadoline_block_wall"
+  }
+}

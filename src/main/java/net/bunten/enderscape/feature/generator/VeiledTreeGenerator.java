@@ -7,6 +7,7 @@ import net.bunten.enderscape.feature.GrowthConfig;
 import net.bunten.enderscape.feature.VeiledLeafPileConfig;
 import net.bunten.enderscape.feature.VeiledTreeConfig;
 import net.bunten.enderscape.registry.EnderscapeBlocks;
+import net.bunten.enderscape.registry.tag.EnderscapeBlockTags;
 import net.bunten.enderscape.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -159,7 +160,10 @@ public class VeiledTreeGenerator {
     }
 
     private static boolean setLog(LevelAccessor level, BlockPos pos) {
-        return place(level, pos, LOG.defaultBlockState());
+        if (level.getBlockState(pos).is(EnderscapeBlockTags.VEILED_LOG_REPLACEABLE)) {
+            return place(level, pos, LOG.defaultBlockState());
+        }
+        return false;
     }
 
     private static float calculateVerticalFactor(RandomSource random, int g) {

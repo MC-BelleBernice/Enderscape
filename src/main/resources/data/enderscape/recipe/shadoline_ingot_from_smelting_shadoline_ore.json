@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "shadoline_ingot",
+  "ingredient": {
+    "item": "enderscape:shadoline_ore"
+  },
+  "result": {
+    "id": "enderscape:shadoline_ingot"
+  }
+}

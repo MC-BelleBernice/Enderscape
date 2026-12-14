@@ -2,12 +2,15 @@ package net.bunten.enderscape.mixin;
 
 import net.bunten.enderscape.item.LodestoneTeleporter;
 import net.bunten.enderscape.item.component.FueledTool;
+import net.bunten.enderscape.item.component.StunAttack;
 import net.bunten.enderscape.item.component.Togglable;
 import net.bunten.enderscape.item.tooltip.FueledToolComponent;
 import net.bunten.enderscape.registry.EnderscapeAttributes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -45,7 +48,29 @@ public class ItemMixin {
 
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
     public void Enderscape$use(Level level, Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResultHolder<ItemStack>> info) {
-        if (Togglable.is(player.getItemInHand(hand))) info.setReturnValue(Togglable.use(level, player, hand));
+        ItemStack stack = player.getItemInHand(hand);
+        if (StunAttack.is(stack) && level instanceof ServerLevel server) {
+            StunAttack.miss(server, player, hand);
+            info.setReturnValue(InteractionResultHolder.success(stack));
+        } else if (Togglable.is(stack)) {
+            info.setReturnValue(Togglable.use(level, player, hand));
+        }
+    }
+
+    @Inject(method = "interactLivingEntity", at = @At("HEAD"), cancellable = true)
+    public void Enderscape$interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand, CallbackInfoReturnable<InteractionResult> info) {
+        if (!StunAttack.is(stack)) {
+            return;
+        }
+
+        if (player.level() instanceof ServerLevel level) {
+            if (StunAttack.apply(level, stack, player, target)) {
+                info.setReturnValue(InteractionResult.SUCCESS);
+            }
+        } else if (StunAttack.isMeleeStun(stack)) {
+            boolean stuns = StunAttack.canUseStun(player.level(), stack, player) && StunAttack.canStunVictim(player, target);
+            info.setReturnValue(stuns ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
+        }
     }
 
 

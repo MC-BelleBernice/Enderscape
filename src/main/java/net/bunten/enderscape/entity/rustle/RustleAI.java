@@ -4,12 +4,16 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.datafixers.util.Pair;
+import net.bunten.enderscape.entity.ai.EnderscapeActivity;
 import net.bunten.enderscape.entity.ai.EnderscapeMemory;
 import net.bunten.enderscape.entity.ai.EnderscapeSensors;
 import net.bunten.enderscape.entity.ai.behavior.CalmDownFromAttacker;
+import net.bunten.enderscape.entity.ai.behavior.ConditionalLookAtTargetSink;
 import net.bunten.enderscape.entity.ai.behavior.RustleEatWhenSheared;
+import net.bunten.enderscape.entity.ai.behavior.RustleItemConversion;
 import net.bunten.enderscape.entity.ai.behavior.RustleGoToSleep;
 import net.bunten.enderscape.entity.ai.behavior.RustleRegrowHairNaturally;
+import net.bunten.enderscape.manager.RustleItemConversionManager;
 import net.bunten.enderscape.registry.EnderscapeEntities;
 import net.bunten.enderscape.registry.tag.EnderscapeItemTags;
 import net.minecraft.core.BlockPos;
@@ -54,6 +58,7 @@ public class RustleAI {
             EnderscapeMemory.RUSTLE_HAIR_REGROWTH_COOLDOWN.get(),
             EnderscapeMemory.RUSTLE_SLEEPING_SPOT.get(),
             EnderscapeMemory.RUSTLE_SLEEP_TICKS.get(),
+            EnderscapeMemory.RUSTLE_IS_CONVERTING.get(),
             EnderscapeMemory.TEMPTATION_COOLDOWN_TICKS,
             EnderscapeMemory.TEMPTING_PLAYER,
             EnderscapeMemory.WALK_TARGET
@@ -77,6 +82,7 @@ public class RustleAI {
 
     public static Brain<?> makeBrain(Brain<Rustle> brain) {
         initCoreActivity(brain);
+        initItemConversionActivity(brain);
         initIdleActivity(brain);
         initRestActivity(brain);
 
@@ -88,7 +94,7 @@ public class RustleAI {
     }
 
     public static void updateActivity(Rustle mob) {
-        mob.getBrain().setActiveActivityToFirstValid(ImmutableList.of(Activity.REST, Activity.IDLE));
+        mob.getBrain().setActiveActivityToFirstValid(ImmutableList.of(Activity.REST, EnderscapeActivity.ITEM_CONVERSION, Activity.IDLE));
     }
 
     private static void initCoreActivity(Brain<Rustle> brain) {
@@ -101,12 +107,23 @@ public class RustleAI {
 
                 new RustleRegrowHairNaturally(),
 
-                new LookAtTargetSink(45, 90),
+                new ConditionalLookAtTargetSink<>(Rustle::isSleeping, 45, 90),
                 new MoveToTargetSink(),
                 new Swim(0.8f),
 
                 SetWalkTargetAwayFrom.entity(EnderscapeMemory.HURT_BY_ENTITY, 1.25F, 12, true)
             )
+        );
+    }
+
+    private static void initItemConversionActivity(Brain<Rustle> brain) {
+        brain.addActivityWithConditions(
+                EnderscapeActivity.ITEM_CONVERSION,
+                ImmutableList.of(Pair.of(0, new RustleItemConversion())),
+                ImmutableSet.of(
+                        Pair.of(EnderscapeMemory.RUSTLE_IS_CONVERTING.get(), MemoryStatus.VALUE_PRESENT),
+                        Pair.of(EnderscapeMemory.RUSTLE_SLEEP_TICKS.get(), MemoryStatus.VALUE_ABSENT)
+                )
         );
     }
 
@@ -127,7 +144,10 @@ public class RustleAI {
                                 Pair.of(new RustleGoToSleep(1.0F), 1)
                         ))
                 )),
-                ImmutableSet.of(Pair.of(EnderscapeMemory.RUSTLE_SLEEP_TICKS.get(), MemoryStatus.VALUE_ABSENT))
+                ImmutableSet.of(
+                        Pair.of(EnderscapeMemory.RUSTLE_IS_CONVERTING.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(EnderscapeMemory.RUSTLE_SLEEP_TICKS.get(), MemoryStatus.VALUE_ABSENT)
+                )
         );
     }
 
@@ -137,6 +157,7 @@ public class RustleAI {
                 Set.of(
                         Pair.of(EnderscapeMemory.RUSTLE_SLEEPING_ON_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT),
                         Pair.of(EnderscapeMemory.IS_PANICKING, MemoryStatus.VALUE_ABSENT),
+                        Pair.of(EnderscapeMemory.RUSTLE_IS_CONVERTING.get(), MemoryStatus.VALUE_ABSENT),
                         Pair.of(EnderscapeMemory.RUSTLE_SLEEP_TICKS.get(), MemoryStatus.VALUE_PRESENT),
                         Pair.of(EnderscapeMemory.WALK_TARGET, MemoryStatus.VALUE_ABSENT)
                 )
@@ -144,7 +165,7 @@ public class RustleAI {
     }
 
     public static Predicate<ItemStack> getTemptations() {
-        return stack -> stack.is(EnderscapeItemTags.RUSTLE_FOOD);
+        return stack -> stack.is(EnderscapeItemTags.RUSTLE_FOOD) || RustleItemConversionManager.getRecipeFor(stack).isPresent();
     }
 
     public static void refreshNaturalHairGrowthCooldown(Rustle mob) {

@@ -1,7 +1,9 @@
 package net.bunten.enderscape.mixin;
 
 import com.mojang.authlib.GameProfile;
+import net.bunten.enderscape.EnderscapeConfig;
 import net.bunten.enderscape.entity.DashJumpUser;
+import net.bunten.enderscape.manager.ElytraManager;
 import net.bunten.enderscape.registry.EnderscapeStats;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -27,9 +29,14 @@ public abstract class ServerPlayerMixin extends Player {
 
     @Inject(at = @At("TAIL"), method = "checkMovementStatistics")
     public void Enderscape$checkMovementStatistics(double x, double y, double z, CallbackInfo ci) {
-        if (!isPassenger() && !didNotMove(x, y, z) && DashJumpUser.is(this) && DashJumpUser.dashed(this)) {
+        if (!isPassenger() && !didNotMove(x, y, z)) {
             int i = Math.round((float) Math.sqrt(x * x + z * z) * 100.0F);
-            if (i > 0) awardStat(EnderscapeStats.RUBBLE_SHIELD_DASH_ONE_CM, i);
+            if (i > 0 && isFallFlying() && EnderscapeConfig.getInstance().elytraHungerExhaustion) {
+                ElytraManager.applyGlidingExhaustion((ServerPlayer) (Object) this, i);
+            }
+            if (i > 0 && DashJumpUser.is(this) && DashJumpUser.dashed(this)) {
+                awardStat(EnderscapeStats.RUBBLE_SHIELD_DASH_ONE_CM, i);
+            }
         }
     }
 }

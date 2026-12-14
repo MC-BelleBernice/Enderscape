@@ -19,7 +19,10 @@ public class EnderscapePoi {
                     ImmutableList.of(
                                     RIPE_FLANGER_BERRY_BLOCK.get(),
                                     UNRIPE_FLANGER_BERRY_BLOCK.get(),
-                                    FLANGER_BERRY_FLOWER.get()
+                                    FLANGER_BERRY_FLOWER.get(),
+                                    RIPE_PURUBERRY_BLOCK.get(),
+                                    UNRIPE_PURUBERRY_BLOCK.get(),
+                                    PURUBERRY_FLOWER.get()
                             )
                             .stream()
                             .flatMap(block -> block.getStateDefinition().getPossibleStates().stream())

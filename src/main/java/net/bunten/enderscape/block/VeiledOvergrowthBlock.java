@@ -5,14 +5,18 @@ import net.bunten.enderscape.block.properties.DirectionSet;
 import net.bunten.enderscape.registry.EnderscapeBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class VeiledOvergrowthBlock extends AbstractOvergrowthBlock {
 
     public static final MapCodec<VeiledOvergrowthBlock> CODEC = simpleCodec(VeiledOvergrowthBlock::new);
+
+    private static final UniformInt MAXIMUM_VEGETATION_GENERATED = UniformInt.of(2, 4);
+    private static final UniformInt BONE_MEAL_VEGETATION_RADIUS = UniformInt.of(2, 4);
 
     public VeiledOvergrowthBlock(Properties settings) {
         super(true, Blocks.END_STONE, null, null, false, DirectionSet.create().up(), settings);
@@ -28,17 +32,23 @@ public class VeiledOvergrowthBlock extends AbstractOvergrowthBlock {
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos origin, BlockState state) {
         super.performBonemeal(level, random, origin, state);
+        generateVegetation(level, random, origin);
+    }
 
-        int i = 0;
-        int max = Mth.nextInt(random, 3, 8);
-        var range = Mth.nextInt(random, 4, 8);
+    public static void generateVegetation(WorldGenLevel level, RandomSource random, BlockPos origin) {
+        int generated = 0;
 
-        for (BlockPos pos : BlockPos.randomInCube(random, 30, origin, range)) {
-            if (i >= max) break;
+        int maximum = MAXIMUM_VEGETATION_GENERATED.sample(random);
+        int radius = BONE_MEAL_VEGETATION_RADIUS.sample(random);
+
+        for (BlockPos pos : BlockPos.randomInCube(random, 15, origin, radius)) {
+            if (generated >= maximum) break;
+
             BlockState plant = EnderscapeBlocks.VEILED_OVERGROWTH_BONEMEAL_PROVIDER.get().getState(random, pos);
-            if (level.isEmptyBlock(pos) && level.getBlockState(pos.below()).is(this)) {
+
+            if (level.isEmptyBlock(pos) && level.getBlockState(pos.below()).is(EnderscapeBlocks.VEILED_END_STONE.get())) {
                 level.setBlock(pos, plant, 2);
-                i++;
+                generated++;
             }
         }
     }

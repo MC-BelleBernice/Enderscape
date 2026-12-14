@@ -1,6 +1,7 @@
 package net.bunten.enderscape.registry;
 
 import net.bunten.enderscape.Enderscape;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 
 import java.util.function.Supplier;
@@ -22,7 +23,10 @@ public class EnderscapeEntitySounds {
     public static final Supplier<SoundEvent> DRIFTLET_JUMP = register("driftlet.jump");
     public static final Supplier<SoundEvent> ENDERMAN_STARE_STEREO = register("enderman.stare_stereo");
     public static final Supplier<SoundEvent> ENDERMAN_STATIC = register("enderman.static");
+    public static final Supplier<SoundEvent> PLAYER_HURT_VOID = register("player.hurt_void");
+    public static final Supplier<SoundEvent> PLAYER_VOIDED_LOOP = register("player.voided_loop");
     public static final Supplier<SoundEvent> ENDERMITE_AMBIENT = register("endermite.ambient");
+
     public static final Supplier<SoundEvent> ENDERMITE_DEATH = register("endermite.death");
     public static final Supplier<SoundEvent> ENDERMITE_HURT = register("endermite.hurt");
     public static final Supplier<SoundEvent> RUBBLEMITE_AMBIENT = register("rubblemite.ambient");
@@ -39,10 +43,22 @@ public class EnderscapeEntitySounds {
     public static final Supplier<SoundEvent> RUSTLE_HURT = register("rustle.hurt");
     public static final Supplier<SoundEvent> RUSTLE_DEATH = register("rustle.death");
     public static final Supplier<SoundEvent> RUSTLE_SHEAR = register("rustle.shear");
+    public static final Holder<SoundEvent> RUSTLE_SPIT = Enderscape.registerSoundEventHolder("entity.rustle.spit");
+    public static final Holder<SoundEvent> RUSTLE_SPIT_MUSIC_DISC_BLISS = Enderscape.registerSoundEventHolder("entity.rustle.spit.music_disc_bliss");
+    public static final Holder<SoundEvent> RUSTLE_SWELL = Enderscape.registerSoundEventHolder("entity.rustle.swell");
+    public static final Holder<SoundEvent> RUSTLE_SWELL_FAST = Enderscape.registerSoundEventHolder("entity.rustle.swell_fast");
+    public static final Holder<SoundEvent> RUSTLE_SWELL_LONG = Enderscape.registerSoundEventHolder("entity.rustle.swell_long");
+    public static final Holder<SoundEvent> RUSTLE_SWALLOW = Enderscape.registerSoundEventHolder("entity.rustle.swallow");
     public static final Supplier<SoundEvent> RUSTLE_STEP = register("rustle.step");
     public static final Supplier<SoundEvent> RUSTLE_SLEEPING_BUBBLE_POP = register("rustle.sleeping_bubble_pop");
     public static final Supplier<SoundEvent> RUSTLE_SNORE = register("rustle.snore");
     public static final Supplier<SoundEvent> SHULKER_BULLET_LOOP = register("shulker_bullet.loop");
+    public static final Holder<SoundEvent> ITEM_VOID_LACHRYMA_CORRUPTION = Enderscape.registerSoundEventHolder("entity.item.void_lachryma_corruption");
+    public static final Supplier<SoundEvent> VOID_CORRUPTION_AMBIENT = register("generic.void_corruption.ambient");
+    public static final Supplier<SoundEvent> VOID_CORRUPTION_DESTRUCTION = register("generic.void_corruption.destruction");
+    public static final Supplier<SoundEvent> VOID_HURT = register("generic.void_hurt");
+    public static final Supplier<SoundEvent> VOID_SPLASH = register("generic.void_splash");
+    public static final Supplier<SoundEvent> VOID_SPLASH_HEAVY = register("generic.heavy_void_splash");
 
     private static Supplier<SoundEvent> register(String name) {
         var event = Enderscape.registerSoundEvent("entity." + name);

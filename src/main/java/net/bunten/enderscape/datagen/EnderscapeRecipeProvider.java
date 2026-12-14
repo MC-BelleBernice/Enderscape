@@ -220,6 +220,16 @@ public class EnderscapeRecipeProvider extends RecipeProvider {
         stonecutterResultFromBase(output, RecipeCategory.DECORATIONS, END_STONE_BRICK_WALL, POLISHED_END_STONE.get());
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, CHISELED_END_STONE.get(), POLISHED_END_STONE.get());
 
+        shapeless(RecipeCategory.BUILDING_BLOCKS, OVERGROWN_END_STONE_BRICKS.get())
+                .requires(END_STONE_BRICKS)
+                .requires(CELESTIAL_GROWTH.get())
+                .unlockedBy("has_celestial_growth", has(CELESTIAL_GROWTH.get()))
+                .save(output, getConversionRecipeName(OVERGROWN_END_STONE_BRICKS.get(), CELESTIAL_GROWTH.get()));
+
+        stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, OVERGROWN_END_STONE_BRICK_SLAB.get(), OVERGROWN_END_STONE_BRICKS.get(), 2);
+        stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, OVERGROWN_END_STONE_BRICK_STAIRS.get(), OVERGROWN_END_STONE_BRICKS.get());
+        stonecutterResultFromBase(output, RecipeCategory.DECORATIONS, OVERGROWN_END_STONE_BRICK_WALL.get(), OVERGROWN_END_STONE_BRICKS.get());
+
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, MIRESTONE_SLAB.get(), MIRESTONE.get(), 2);
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, MIRESTONE_STAIRS.get(), MIRESTONE.get());
         stonecutterResultFromBase(output, RecipeCategory.DECORATIONS, MIRESTONE_WALL.get(), MIRESTONE.get());
@@ -243,6 +253,16 @@ public class EnderscapeRecipeProvider extends RecipeProvider {
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, MIRESTONE_BRICK_SLAB.get(), MIRESTONE_BRICKS.get(), 2);
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, MIRESTONE_BRICK_STAIRS.get(), MIRESTONE_BRICKS.get());
         stonecutterResultFromBase(output, RecipeCategory.DECORATIONS, MIRESTONE_BRICK_WALL.get(), MIRESTONE_BRICKS.get());
+
+        shapeless(RecipeCategory.BUILDING_BLOCKS, OVERGROWN_MIRESTONE_BRICKS.get())
+                .requires(MIRESTONE_BRICKS.get())
+                .requires(CORRUPT_GROWTH.get())
+                .unlockedBy("has_corrupt_growth", has(CORRUPT_GROWTH.get()))
+                .save(output, getConversionRecipeName(OVERGROWN_MIRESTONE_BRICKS.get(), CORRUPT_GROWTH.get()));
+
+        stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, OVERGROWN_MIRESTONE_BRICK_SLAB.get(), OVERGROWN_MIRESTONE_BRICKS.get(), 2);
+        stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, OVERGROWN_MIRESTONE_BRICK_STAIRS.get(), OVERGROWN_MIRESTONE_BRICKS.get());
+        stonecutterResultFromBase(output, RecipeCategory.DECORATIONS, OVERGROWN_MIRESTONE_BRICK_WALL.get(), OVERGROWN_MIRESTONE_BRICKS.get());
 
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, VERADITE_SLAB.get(), VERADITE.get(), 2);
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, VERADITE_STAIRS.get(), VERADITE.get());
@@ -322,18 +342,18 @@ public class EnderscapeRecipeProvider extends RecipeProvider {
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, ETCHED_REPULSIVE_MAGNIA_STAIRS.get(), ETCHED_REPULSIVE_MAGNIA.get());
         stonecutterResultFromBase(output, RecipeCategory.DECORATIONS, ETCHED_REPULSIVE_MAGNIA_WALL.get(), ETCHED_REPULSIVE_MAGNIA.get());
 
-//        shaped(RecipeCategory.BUILDING_BLOCKS, MAGNIA_RADIO)
-//                .define('A', ETCHED_ALLURING_MAGNIA)
-//                .define('R', ETCHED_REPULSIVE_MAGNIA)
-//                .define('!', ALLURING_MAGNIA.get()_SPROUT)
-//                .define('@', REPULSIVE_MAGNIA_SPROUT)
-//                .define('N', NEBULITE)
-//                .pattern("! @")
-//                .pattern("RNR")
-//                .pattern("AAA")
-//                .unlockedBy("has_any_magnia_sprout", has(EnderscapeItemTags.MAGNIA_SPROUTS))
-//                .save(output);
-//
+        shaped(RecipeCategory.BUILDING_BLOCKS, MAGNIA_RADIO.get())
+                .define('A', ETCHED_ALLURING_MAGNIA.get())
+                .define('R', ETCHED_REPULSIVE_MAGNIA.get())
+                .define('!', ALLURING_MAGNIA_SPROUT.get())
+                .define('@', REPULSIVE_MAGNIA_SPROUT.get())
+                .define('N', NEBULITE.get())
+                .pattern("! @")
+                .pattern("RNR")
+                .pattern("AAA")
+                .unlockedBy("has_any_magnia_sprout", has(EnderscapeItemTags.MAGNIA_SPROUTS))
+                .save(output);
+
         shaped(RecipeCategory.BUILDING_BLOCKS, POLARIZED_MAGNIA.get())
                 .define('B', BLISTERED_MAGNIA.get())
                 .define('S', SHADOLINE_INGOT.get())

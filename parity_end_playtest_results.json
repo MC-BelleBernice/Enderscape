@@ -1,0 +1,212 @@
+{
+  "startedAt": "2026-12-14T14:11:43.0112239+02:00",
+  "finishedAt": "2026-12-14T14:11:50.2356159+02:00",
+  "commands": [
+    {
+      "Label": "seed_info",
+      "Command": "seed",
+      "Response": "Seed: [488577630666030836]\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "ow_gamerule_cheats",
+      "Command": "gamerule sendCommandFeedback true",
+      "Response": "Gamerule sendCommandFeedback is now set to: true\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "portal_frame",
+      "Command": "setblock 100 64 100 minecraft:end_portal_frame[facing=south]",
+      "Response": "That position is not loaded\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "portal_eye",
+      "Command": "setblock 100 64 100 minecraft:end_portal_frame[facing=south,eye=true]",
+      "Response": "That position is not loaded\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "end_spawn_forceload",
+      "Command": "execute in minecraft:the_end run forceload add 0 0",
+      "Response": "Marked chunk [0, 0] in The End to be force loaded\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "end_dim_test_block",
+      "Command": "execute in minecraft:the_end run setblock 8 64 8 minecraft:end_stone",
+      "Response": "Changed the block at 8, 64, 8\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "biome_void_depths",
+      "Command": "execute in minecraft:the_end run locate biome enderscape:void_depths",
+      "Response": "The nearest enderscape:void_depths is at [224, -54, 241] (435 blocks away)\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "biome_magnia_fields",
+      "Command": "execute in minecraft:the_end run locate biome enderscape:magnia_fields",
+      "Response": "The nearest enderscape:magnia_fields is at [224, 202, 241] (301 blocks away)\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "biome_veiled_woodlands",
+      "Command": "execute in minecraft:the_end run locate biome enderscape:veiled_woodlands",
+      "Response": "The nearest enderscape:veiled_woodlands is at [-480, 10, 273] (588 blocks away)\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "forceload_biomes",
+      "Command": "execute in minecraft:the_end run forceload add 192 209 256 273",
+      "Response": "Marked 25 chunks in The End from [12, 13] to [16, 17] to be force loaded\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "void_shale_platform",
+      "Command": "execute in minecraft:the_end run fill 223 -55 240 225 -55 242 enderscape:void_shale",
+      "Response": "Successfully filled 9 block(s)\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "void_fire_place",
+      "Command": "execute in minecraft:the_end run setblock 224 -54 241 enderscape:void_fire",
+      "Response": "Changed the block at 224, -54, 241\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "void_lachryma_place",
+      "Command": "execute in minecraft:the_end run setblock 226 -54 243 enderscape:void_lachryma",
+      "Response": "Changed the block at 226, -54, 243\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "struct_enderscape_end_haven",
+      "Command": "execute in minecraft:the_end run locate structure enderscape:end_haven",
+      "Response": "The nearest enderscape:end_haven is at [-272, ~, -304] (445 blocks away)\n",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "Label": "struct_enderscape_center_gateway",
+      "Command": "execute in minecraft:the_end run locate structure enderscape:center_gateway",
+      "Response": "The nearest enderscape:center_gateway is at [-304, ~, -752] (856 blocks away)\n",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "Label": "struct_enderscape_mirestone_ruins",
+      "Command": "execute in minecraft:the_end run locate structure enderscape:mirestone_ruins",
+      "Response": "The nearest enderscape:mirestone_ruins is at [-1088, ~, -2272] (2563 blocks away)\n",
+      "Status": "INCONCLUSIVE"
+    },
+    {
+      "Label": "struct_minecraft_stronghold",
+      "Command": "execute in minecraft:the_end run locate structure minecraft:stronghold",
+      "Response": "Could not find a structure of type \"minecraft:stronghold\" nearby\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "struct_minecraft_end_city",
+      "Command": "execute in minecraft:the_end run locate structure minecraft:end_city",
+      "Response": "Could not find a structure of type \"minecraft:end_city\" nearby\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "registry_void_fire_block",
+      "Command": "execute in minecraft:the_end run setblock 0 70 0 enderscape:void_fire",
+      "Response": "Changed the block at 0, 70, 0\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "registry_puruberry_item",
+      "Command": "give @p enderscape:puruberry 1",
+      "Response": "No player was found\n",
+      "Status": "PASS"
+    },
+    {
+      "Label": "effect_void_corruption",
+      "Command": "execute in minecraft:the_end run effect give @e[type=minecraft:pig,limit=1] enderscape:void_corruption 5 0 true",
+      "Response": "Applied effect Void Corruption to Pig\n",
+      "Status": "PASS"
+    }
+  ],
+  "serverStart": "PASS",
+  "logSnippets": {
+    "enderscape_init": "[14Dec2026 14:11:17.323] [modloading-worker-0/INFO] [net.bunten.enderscape.Enderscape/]: Enderscape initialized!",
+    "done": "[14Dec2026 14:11:27.678] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (6.231s)! For help, type \"help\"",
+    "companion": "\t\tTimemod Companion 0.1.10 (timemodcompanion)\n[14Dec2026 14:11:16.934] [modloading-worker-0/INFO] [com.timemod.timemodcompanion.TimemodCompanion/]: Shulker shell helmet reinvention registered\n[14Dec2026 14:11:16.935] [modloading-worker-0/INFO] [com.timemod.timemodcompanion.TimemodCompanion/]: Enderscape detected; timemodcompanion hard-skip reinventions enabled\n[14Dec2026 14:11:16.935] [modloading-worker-0/INFO] [com.timemod.timemodcompanion.TimemodCompanion/]: Timemod Companion loaded\n[14Dec2026 14:11:21.833] [Server thread/INFO] [com.timemod.timemodcompanion.TimemodCompanion/]: world spawn set to BlockPos{x=0, y=266, z=49}"
+  },
+  "checklist": [
+    {
+      "Item": "Fresh world parity_end_playtest",
+      "Status": "PASS",
+      "Evidence": "server reached Done on new level-name"
+    },
+    {
+      "Item": "Server / End dimension execute",
+      "Status": "PASS",
+      "Evidence": "Changed the block at 8, 64, 8\n"
+    },
+    {
+      "Item": "Enderscape mod init",
+      "Status": "PASS",
+      "Evidence": "log: Enderscape initialized!"
+    },
+    {
+      "Item": "timemodcompanion soft-dep load",
+      "Status": "PASS",
+      "Evidence": "\t\tTimemod Companion 0.1.10 (timemodcompanion) | [14Dec2026 14:11:16.934] [modloading-worker-0/INFO] [com.timemod.timemodcompanion.TimemodCompanion/]: Shulker shell helmet reinvention registered | [14Dec2026 14:11:16.935] [modloading-worker-0/INFO] [com.timemod.timemodcompanion.TimemodCompanion/]: Enderscape detected; timemodcompanion hard-skip reinventions enabled | [14Dec2026 14:11:16.935] [modloading-worker-0/INFO] [com.timemod.timemodcompanion.TimemodCompanion/]: Timemod Companion loaded"
+    },
+    {
+      "Item": "locate biome enderscape:void_depths",
+      "Status": "PASS",
+      "Evidence": "The nearest enderscape:void_depths is at [224, -54, 241] (435 blocks away) "
+    },
+    {
+      "Item": "locate biome enderscape:magnia_fields",
+      "Status": "PASS",
+      "Evidence": "The nearest enderscape:magnia_fields is at [224, 202, 241] (301 blocks away) "
+    },
+    {
+      "Item": "locate biome enderscape:veiled_woodlands",
+      "Status": "PASS",
+      "Evidence": "The nearest enderscape:veiled_woodlands is at [-480, 10, 273] (588 blocks away) "
+    },
+    {
+      "Item": "void_fire placeable",
+      "Status": "PASS",
+      "Evidence": "Changed the block at 224, -54, 241\n"
+    },
+    {
+      "Item": "void_lachryma (lake fluid) placeable",
+      "Status": "PASS",
+      "Evidence": "Changed the block at 226, -54, 243\n"
+    },
+    {
+      "Item": "locate structure enderscape:end_haven",
+      "Status": "PASS",
+      "Evidence": "The nearest enderscape:end_haven is at [-272, ~, -304] (445 blocks away) "
+    },
+    {
+      "Item": "locate structure enderscape:center_gateway",
+      "Status": "PASS",
+      "Evidence": "The nearest enderscape:center_gateway is at [-304, ~, -752] (856 blocks away) "
+    },
+    {
+      "Item": "locate structure enderscape:mirestone_ruins",
+      "Status": "PASS",
+      "Evidence": "The nearest enderscape:mirestone_ruins is at [-1088, ~, -2272] (2563 blocks away) "
+    },
+    {
+      "Item": "locate structure minecraft:stronghold",
+      "Status": "PASS",
+      "Evidence": "Could not find a structure of type \"minecraft:stronghold\" nearby "
+    },
+    {
+      "Item": "locate structure minecraft:end_city",
+      "Status": "PASS",
+      "Evidence": "Could not find a structure of type \"minecraft:end_city\" nearby "
+    }
+  ],
+  "world": "parity_end_playtest",
+  "method": "gradlew runServer + RCON"
+}

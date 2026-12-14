@@ -14,6 +14,8 @@ public class StateProperties extends BlockStateProperties {
     
     public static final EnumProperty<MagniaPolarityProperty> MAGNIA_POLARITY = EnumProperty.create("polarity", MagniaPolarityProperty.class);
     public static final EnumProperty<OptionalMagniaPolarityProperty> OPTIONAL_MAGNIA_POLARITY = EnumProperty.create("polarity", OptionalMagniaPolarityProperty.class);
+    public static final EnumProperty<EndHavenCoreState> END_HAVEN_CORE_STATE = EnumProperty.create("state", EndHavenCoreState.class);
+    public static final EnumProperty<PurifyingPhase> PURIFYING_PHASE = EnumProperty.create("phase", PurifyingPhase.class);
 
     public static final IntegerProperty BLINKLIGHT_BODY_STAGE = IntegerProperty.create("stage", 0, 2);
     public static final IntegerProperty BLINKLIGHT_HEAD_STAGE = IntegerProperty.create("stage", 0, 5);

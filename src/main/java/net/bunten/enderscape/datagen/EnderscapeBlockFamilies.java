@@ -135,6 +135,16 @@ public class EnderscapeBlockFamilies {
             .chiseled(EnderscapeBlocks.CHISELED_END_STONE.get())
             .getFamily();
 
+    public static final BlockFamily END_STONE_BRICKS = build(Blocks.END_STONE_BRICKS)
+            .cracked(EnderscapeBlocks.CRACKED_END_STONE_BRICKS.get())
+            .getFamily();
+
+    public static final BlockFamily OVERGROWN_END_STONE_BRICKS = build(EnderscapeBlocks.OVERGROWN_END_STONE_BRICKS.get())
+            .wall(EnderscapeBlocks.OVERGROWN_END_STONE_BRICK_WALL.get())
+            .stairs(EnderscapeBlocks.OVERGROWN_END_STONE_BRICK_STAIRS.get())
+            .slab(EnderscapeBlocks.OVERGROWN_END_STONE_BRICK_SLAB.get())
+            .getFamily();
+
     public static final BlockFamily PURPUR = build(Blocks.PURPUR_BLOCK)
             .wall(EnderscapeBlocks.PURPUR_WALL.get())
             .stairs(Blocks.PURPUR_STAIRS)
@@ -155,9 +165,16 @@ public class EnderscapeBlockFamilies {
             .getFamily();
 
     public static final BlockFamily POLISHED_MIRESTONE_BRICKS = build(EnderscapeBlocks.MIRESTONE_BRICKS.get())
+            .cracked(EnderscapeBlocks.CRACKED_MIRESTONE_BRICKS.get())
             .wall(EnderscapeBlocks.MIRESTONE_BRICK_WALL.get())
             .stairs(EnderscapeBlocks.MIRESTONE_BRICK_STAIRS.get())
             .slab(EnderscapeBlocks.MIRESTONE_BRICK_SLAB.get())
+            .getFamily();
+
+    public static final BlockFamily OVERGROWN_MIRESTONE_BRICKS = build(EnderscapeBlocks.OVERGROWN_MIRESTONE_BRICKS.get())
+            .wall(EnderscapeBlocks.OVERGROWN_MIRESTONE_BRICK_WALL.get())
+            .stairs(EnderscapeBlocks.OVERGROWN_MIRESTONE_BRICK_STAIRS.get())
+            .slab(EnderscapeBlocks.OVERGROWN_MIRESTONE_BRICK_SLAB.get())
             .getFamily();
 
     public static final BlockFamily ETCHED_ALLURING_MAGNIA = build(EnderscapeBlocks.ETCHED_ALLURING_MAGNIA.get())

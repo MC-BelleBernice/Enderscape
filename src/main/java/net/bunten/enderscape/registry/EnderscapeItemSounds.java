@@ -13,7 +13,10 @@ public class EnderscapeItemSounds {
     public static final Holder<SoundEvent> DAGGER_ATTACK_KNOCKBACK = registerHolder("dagger.attack.knockback");
     public static final Holder<SoundEvent> DAGGER_BACKSTAB = registerHolder("dagger.backstab");
     public static final Holder<SoundEvent> DAGGER_STUN = registerHolder("dagger.stun");
+    public static final Holder<SoundEvent> DAGGER_STUN_MISS = registerHolder("dagger.stun_miss");
+    public static final Holder<SoundEvent> DAGGER_STUN_BURST = registerHolder("dagger.stun_burst");
     public static final Holder<SoundEvent> ELYTRA_EQUIP = registerHolder("elytra.equip");
+    public static final Holder<SoundEvent> GENERIC_VOID_PURIFY = registerHolder("generic.void_purify");
     public static final Holder<SoundEvent> MAGNIA_ATTRACTOR_MOVE = registerHolder("magnia_attractor.move");
     public static final Holder<SoundEvent> MAGNIA_ATTRACTOR_POWER_OFF = registerHolder("magnia_attractor.power_off");
     public static final Holder<SoundEvent> MAGNIA_ATTRACTOR_POWER_ON = registerHolder("magnia_attractor.power_on");
@@ -39,9 +42,13 @@ public class EnderscapeItemSounds {
     public static final SoundEvent ELYTRA_STOP_GLIDING = register("elytra.stop_gliding");
     public static final SoundEvent ENDER_PEARL_LAND = register("ender_pearl.land");
     public static final SoundEvent ENDER_PEARL_THROW = register("ender_pearl.throw");
+    public static final Holder<SoundEvent> RUSTLE_SILK_USE = registerHolder("rustle_silk.use");
     public static final SoundEvent RUSTLE_BUCKET_EMPTY = register("rustle_bucket.empty");
     public static final SoundEvent RUSTLE_BUCKET_FILL = register("rustle_bucket.fill");
+    public static final SoundEvent TOTEM_OF_UNDYING_VOIDED = register("totem_of_undying.voided");
     public static final SoundEvent TRIDENT_WARP = register("trident.warp");
+    public static final SoundEvent VOID_LACHRYMA_BUCKET_FILL = register("void_lachryma_bucket.fill");
+    public static final SoundEvent VOID_LACHRYMA_BUCKET_EMPTY = register("void_lachryma_bucket.empty");
 
     private static SoundEvent register(String name) {
         return Enderscape.registerSoundEvent("item." + name);

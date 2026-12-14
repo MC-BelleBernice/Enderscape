@@ -50,6 +50,10 @@ public class EnderscapeServerNetworking {
         registrar.playToClient(ClientboundStareOverlayPayload.TYPE, ClientboundStareOverlayPayload.STREAM_CODEC, (payload, ctx) -> EnderscapeClientNetworking.receiveStareOverlayPayload(payload, ctx));
         registrar.playToClient(ClientboundStareSoundPayload.TYPE, ClientboundStareSoundPayload.STREAM_CODEC, (payload, ctx) -> EnderscapeClientNetworking.receiveStareSoundPayload(payload, ctx));
         registrar.playToClient(ClientboundStructureChangedPayload.TYPE, ClientboundStructureChangedPayload.STREAM_CODEC, (payload, ctx) -> EnderscapeClientNetworking.receiveStructureChangedPayload(payload, ctx));
+        registrar.playToClient(ClientboundSkipSongPayload.TYPE, ClientboundSkipSongPayload.STREAM_CODEC, (payload, ctx) -> EnderscapeClientNetworking.receiveSkipSongPayload(payload, ctx));
+        registrar.playToClient(ClientboundHealthVoidPurifySoundPayload.TYPE, ClientboundHealthVoidPurifySoundPayload.STREAM_CODEC, (payload, ctx) -> EnderscapeClientNetworking.receiveHealthVoidPurifySoundPayload(payload, ctx));
         registrar.playToClient(ClientboundTransdimensionalTravelSoundPayload.TYPE, ClientboundTransdimensionalTravelSoundPayload.STREAM_CODEC, (payload, ctx) -> EnderscapeClientNetworking.receiveTransdimensionalTravelSoundPayload(payload, ctx));
+        registrar.playToServer(ServerboundRespawnFromEndHavenPayload.TYPE, ServerboundRespawnFromEndHavenPayload.STREAM_CODEC, ServerboundRespawnFromEndHavenPayload::handle);
+        registrar.playToServer(ServerboundSpawnTotemParticlesPayload.TYPE, ServerboundSpawnTotemParticlesPayload.STREAM_CODEC, ServerboundSpawnTotemParticlesPayload::handle);
     }
 }

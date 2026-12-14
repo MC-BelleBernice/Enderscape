@@ -3,6 +3,7 @@ package net.bunten.enderscape;
 import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
+import net.bunten.enderscape.client.EndFlashStyle;
 import net.bunten.enderscape.client.LightingStyle;
 import net.neoforged.fml.loading.FMLPaths;
 
@@ -19,11 +20,22 @@ public class EnderscapeConfig {
     public static EnderscapeConfig getInstance() {
         return HANDLER.instance();
     }
+
+    @SerialEntry public boolean creativeTabEnabled = true;
+    @SerialEntry public boolean includeItemsInVanillaCreativeTabs = true;
+    @SerialEntry public boolean includeColoredMirrorsInCreativeTabs = true;
+
     @SerialEntry public boolean defaultDataPackFixLevitationAdvancement = true;
     @SerialEntry public boolean defaultDataPackFixVanillaRecipes = true;
     @SerialEntry public boolean defaultDataPackNewEndCities = true;
     @SerialEntry public boolean defaultDataPackNewStrongholds = true;
     @SerialEntry public boolean defaultDataPackNewTerrain = true;
+    @SerialEntry public boolean defaultResourcePackImprovedVisuals = true;
+    @SerialEntry public boolean supplementVanillaEndCityTreasureLoot = true;
+    @SerialEntry public boolean supplementVanillaStrongholdLibraryLoot = true;
+
+    @SerialEntry public boolean editWorldEnderscapeDataPacksButton = true;
+    @SerialEntry public boolean vanillaWorldWarning = true;
 
     @SerialEntry public boolean ambienceUpdateAdditionSounds = true;
     @SerialEntry public boolean ambienceUpdateFogColors = true;
@@ -51,11 +63,14 @@ public class EnderscapeConfig {
     @SerialEntry public boolean debugHudMusicInfo = true;
     @SerialEntry public boolean debugHudPlayerInfo = true;
     @SerialEntry public boolean debugMagniaSproutHitboxes = false;
+    @SerialEntry public boolean elytraHungerExhaustion = true;
     @SerialEntry public boolean elytraAddFovEffects = true;
     @SerialEntry public boolean elytraAddGlidingSound = true;
     @SerialEntry public boolean elytraAddOpenCloseSounds = true;
     @SerialEntry public boolean elytraSneakToStopGliding = true;
     @SerialEntry public boolean elytraUpdateEquipSound = true;
+    @SerialEntry public boolean entityUpdatePortalParticles = true;
+    @SerialEntry public boolean endermanLightSensitiveEyes = true;
     @SerialEntry public boolean endermanStaticOverlay = true;
     @SerialEntry public boolean endermanStaticSound = true;
     @SerialEntry public boolean endermanStereoStareSound = true;
@@ -88,6 +103,7 @@ public class EnderscapeConfig {
     @SerialEntry public boolean skyboxAddDynamicFogDensity = true;
     @SerialEntry public boolean skyboxScalesBrightnessWithGamma = true;
     @SerialEntry public boolean skyboxUpdateEnabled = true;
+    @SerialEntry public boolean endFlashInfluencesSkybox = true;
     @SerialEntry public boolean tridentsReturnFromVoid = true;
     @SerialEntry public boolean voidPoofParticlesUponDeath = true;
 
@@ -96,12 +112,17 @@ public class EnderscapeConfig {
     @SerialEntry public int mirrorScreenEffectVignetteIntensity = 50;
     @SerialEntry public int nebuliteToolHudOffset = 13;
     @SerialEntry public int nebuliteToolHudOpacity = 100;
+    @SerialEntry public int rubbleShieldFovEffectIntensity = 50;
     @SerialEntry public int shulkerBulletEnforceCountLimit = 3;
     @SerialEntry public int shulkerBulletEnforceDistanceLimit = 30;
     @SerialEntry public int shulkerBulletEnforceTimeLimit = 30;
+    @SerialEntry public int outerVoidHeightTreshold = -8;
     @SerialEntry public int skyboxBrightnessScaleFactor = 40;
 
+    @SerialEntry public float endFlashFrequency = 2.0F;
+
     @SerialEntry public LightingStyle lightingStyle = LightingStyle.IMPROVED;
+    @SerialEntry public EndFlashStyle endFlashStyle = EndFlashStyle.IMPROVED;
 
     static {
         HANDLER.load();

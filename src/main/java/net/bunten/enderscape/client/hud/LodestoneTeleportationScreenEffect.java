@@ -23,8 +23,9 @@ public class LodestoneTeleportationScreenEffect extends HudElement {
     private float overlayAlpha = 0, previousOverlayAlpha = 0;
     private float vignetteAlpha = 0, previousVignetteAlpha = 0;
 
+    @Override
     public void render(GuiGraphics graphics, DeltaTracker tracker) {
-        if (Minecraft.getInstance().player == null || Minecraft.getInstance().options.hideGui || !Minecraft.getInstance().options.getCameraType().isFirstPerson() || Minecraft.getInstance().player.isSpectator() || lodestoneTeleportationTicks <= 0 || !config.mirrorScreenEffectEnabled) {
+        if (Minecraft.getInstance().player == null || Minecraft.getInstance().options.hideGui || Minecraft.getInstance().player.isSpectator() || lodestoneTeleportationTicks <= 0 || !config.mirrorScreenEffectEnabled) {
             return;
         }
         
@@ -37,7 +38,7 @@ public class LodestoneTeleportationScreenEffect extends HudElement {
         RenderSystem.disableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.enableBlend();
-        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_CONSTANT_ALPHA);
+        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
 
         lodestoneTeleportationOverlayTexture.ifPresent((texture) -> {
             graphics.setColor(1, 1, 1, overlay);
@@ -58,10 +59,21 @@ public class LodestoneTeleportationScreenEffect extends HudElement {
         graphics.pose().popPose();
     }
 
+    @Override
     public void tick() {
         super.tick();
 
-        if (!Minecraft.getInstance().isPaused() && Minecraft.getInstance().level != null && Minecraft.getInstance().player != null && lodestoneTeleportationTicks > 0) {
+        if (lodestoneTeleportationTicks <= 0) {
+            if (overlayAlpha > 0.0F || vignetteAlpha > 0.0F) {
+                previousOverlayAlpha = overlayAlpha;
+                previousVignetteAlpha = vignetteAlpha;
+                overlayAlpha = 0.0F;
+                vignetteAlpha = 0.0F;
+            }
+            return;
+        }
+
+        if (!Minecraft.getInstance().isPaused() && Minecraft.getInstance().level != null && Minecraft.getInstance().player != null) {
             previousOverlayAlpha = overlayAlpha;
             previousVignetteAlpha = vignetteAlpha;
 
@@ -74,5 +86,13 @@ public class LodestoneTeleportationScreenEffect extends HudElement {
             overlayAlpha = Mth.clamp((ticks / 40.0F) * overlayIntensity * lightIntensity, 0.0F, 1.0F);
             vignetteAlpha = Mth.clamp((ticks / 60.0F) * vignetteIntensity * lightIntensity, 0.0F, 1.0F);
         }
+    }
+
+    @Override
+    public void reset() {
+        overlayAlpha = 0.0F;
+        previousOverlayAlpha = 0.0F;
+        vignetteAlpha = 0.0F;
+        previousVignetteAlpha = 0.0F;
     }
 }
